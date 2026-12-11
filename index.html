@@ -189,6 +189,15 @@ main{padding:24px 0 16px}
 
   function escapeHtml(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
+  function notify(msg){
+    const el = $("toast");
+    if(!el)return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>el.classList.remove("show"), 2600);
+  }
+
   function setPlaying(value,status){
     playing=value;
     $("eq").classList.toggle("paused",!value);
@@ -331,6 +340,7 @@ main{padding:24px 0 16px}
       instance.ready.then(()=>{
         if(token!==widgetLoadToken)return;
         widget=instance;widgetReady=true;
+        if(typeof instance.setVolume==="function")Promise.resolve(instance.setVolume(volume)).catch(()=>{});
         if(instance.events?.play?.on)instance.events.play.on(()=>onStationPlaying(token));
         if(instance.events?.pause?.on)instance.events.pause.on(()=>{if(token===widgetLoadToken && !simStartPending)setPlaying(false,"Paused")});
         if(instance.events?.ended?.on)instance.events.ended.on(()=>{if(token===widgetLoadToken)setPlaying(false,"Stream ended")});
@@ -356,8 +366,7 @@ main{padding:24px 0 16px}
     mountWidgetInstance(show,token,(instance)=>{
       $("status").textContent="Tuning into station…";
       if(autoplay){
-        if(!simOffsetApplied)randomStart(instance,show.key,token);
-        else playWithMobileNudge(instance,token).then(()=>onStationPlaying(token)).catch(()=>armMobileGestureResume(token));
+        randomStart(instance,show.key,token);
       }
     });
     if(!autoplay)setPlaying(false,"Station ready to play");
@@ -378,15 +387,19 @@ main{padding:24px 0 16px}
       if(!widget && activeShow){
         await new Promise(resolve=>{
           mountWidgetInstance(activeShow,token,(instance)=>{
-            playWithMobileNudge(instance,token).then(()=>onStationPlaying(token)).catch(()=>armMobileGestureResume(token)).finally(resolve);
+            randomStart(instance,activeShow.key,token).finally(resolve);
           });
-          setTimeout(resolve,1200);
+          setTimeout(resolve,1500);
         });
         return true;
       }
       if(!widget)return false;
-      await playWithMobileNudge(widget, token);
-      if(token===widgetLoadToken)onStationPlaying(token);
+      if(!simOffsetApplied){
+        await randomStart(widget, activeShow?.key, token);
+      }else{
+        await playWithMobileNudge(widget, token);
+        if(token===widgetLoadToken)onStationPlaying(token);
+      }
       return true;
     }catch(_){
       armMobileGestureResume(token);
@@ -402,13 +415,13 @@ main{padding:24px 0 16px}
 
   async function playWithMobileNudge(instance,token){
     if(!instance||token!==widgetLoadToken)return;
-    try{await instance.play()}catch(_){}
-    await new Promise(resolve=>setTimeout(resolve,280));
+    await Promise.resolve(instance.play());
+    await new Promise(resolve=>setTimeout(resolve,300));
     if(token!==widgetLoadToken)return;
-    try{await instance.pause()}catch(_){}
-    await new Promise(resolve=>setTimeout(resolve,220));
+    await Promise.resolve(instance.pause());
+    await new Promise(resolve=>setTimeout(resolve,240));
     if(token!==widgetLoadToken)return;
-    await instance.play();
+    await Promise.resolve(instance.play());
   }
 
   function getClockLoopOffset(durationSeconds, fallbackDurationSeconds=0){
@@ -417,7 +430,6 @@ main{padding:24px 0 16px}
       : Number(fallbackDurationSeconds) || 0;
     if(effectiveDuration <= 0)return 0;
     const elapsedSeconds = Math.floor((Date.now() - BROADCAST_EPOCH_MS) / 1000);
-    // Wrap elapsed seconds continuously across any positive or negative offset relative to the epoch
     const wrappedElapsed = ((elapsedSeconds % effectiveDuration) + effectiveDuration) % effectiveDuration;
     return Math.floor(wrappedElapsed);
   }
@@ -440,20 +452,14 @@ main{padding:24px 0 16px}
       }
       randomizedShowsMap[key]=true;simOffsetApplied=true;
       if(typeof instance.setVolume==="function")await Promise.resolve(instance.setVolume(volume)).catch(()=>{});
-      await instance.play();
+      await playWithMobileNudge(instance,token);
       if(token===widgetLoadToken){
         onStationPlaying(token);
       }
     }catch(error){
       console.warn("Station start/seek failed:",error);
       if(token!==widgetLoadToken)return;
-      try{
-        if(typeof instance.setVolume==="function")await Promise.resolve(instance.setVolume(volume)).catch(()=>{});
-        await playWithMobileNudge(instance,token);
-        if(token===widgetLoadToken)onStationPlaying(token);
-      }catch(_){
-        armMobileGestureResume(token);
-      }
+      armMobileGestureResume(token);
     }finally{if(token===widgetLoadToken)simStartPending=false}
   }
 
@@ -478,8 +484,7 @@ main{padding:24px 0 16px}
       setPlaying(true,"Streaming live radio");
       audio.play().catch(()=>{});
     }else if(widget){
-      if(!simOffsetApplied)randomStart(widget,activeShow?.key,widgetLoadToken);
-      else playWithMobileNudge(widget,widgetLoadToken).then(()=>onStationPlaying(widgetLoadToken)).catch(()=>armMobileGestureResume(widgetLoadToken));
+      randomStart(widget,activeShow?.key,widgetLoadToken);
     }else if(activeShow){
       loadMix(activeShow,true);
     }
@@ -498,14 +503,12 @@ main{padding:24px 0 16px}
   $("volume").addEventListener("input",e=>{volume=Number(e.target.value);audio.volume=volume;$("volume-label").textContent=Math.round(volume*100)+"%";if(widget&&typeof widget.setVolume==="function")widget.setVolume(volume).catch(()=>{})});
   audio.addEventListener("playing",()=>{if(mode==="live")setPlaying(true,"Streaming live radio")});
   audio.addEventListener("pause",()=>{if(mode==="live"&&audio.src)setPlaying(false,"Paused")});
-  audio.addEventListener("waiting",()=>{if(mode==="live")setPlaying(false,"Buffering live stream…")});
-  audio.addEventListener("error",()=>{if(mode==="live")setPlaying(false,"Live stream unavailable · Try again shortly")});
-  window.addEventListener("message",event=>{if(!event.origin.includes("mixcloud.com")||mode!=="mix")return;let data=event.data;try{if(typeof data==="string")data=JSON.parse(data)}catch{return}const type=data?.type||data?.event;if(type==="play")onStationPlaying(widgetLoadToken);else if(type==="progress"){if(!playing)setPlaying(true,"Streaming live radio")}if(type==="pause"||type==="ended"){if(!simStartPending)setPlaying(false,"Paused")}});
-  renderStreamsList();
+  audio.addEventListener("waiting",()=>{if(mode==="live"&&playing)$("status").textContent="Buffering live radio…"});
+  audio.addEventListener("ended",()=>{if(mode==="live")setPlaying(false,"Stream ended")});
+
   fetchShows();
-  window.setInterval(()=>fetchShows({quiet:true}),CATALOGUE_REFRESH_MS);
-  window.setInterval(()=>{if(!document.hidden)fetchShows({quiet:true})}, 60 * 1000);
-  document.addEventListener("visibilitychange",()=>{if(!document.hidden)fetchShows({quiet:true})});
+  setInterval(()=>fetchShows({quiet:true}), CATALOGUE_REFRESH_MS);
 })();
 </script>
-</body></html>
+</body>
+</html>
