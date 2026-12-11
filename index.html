@@ -285,7 +285,8 @@ main{padding:18px 0 12px;flex:1;min-height:0;display:flex;align-items:center}
   function loadMix(show,autoplay=true){
     if(!show)return;
     mode="mix";activeShow=show;playing=false;widgetReady=false;widget=null;
-    simOffsetApplied=!!randomizedShowsMap[show.key];simStartPending=false;
+    delete randomizedShowsMap[show.key];
+    simOffsetApplied=false;simStartPending=false;
     clearTimeout(widgetHideTimer);
     audio.pause();audio.src="";
     setActiveStream(show.key);
@@ -312,6 +313,15 @@ main{padding:18px 0 12px;flex:1;min-height:0;display:flex;align-items:center}
     }else{$("status").textContent="Use the station controls to start listening."}
     if(!autoplay)setPlaying(false,"Station ready to play");
     syncMini();
+  }
+
+  function onStationPlaying(token){
+    if(token!==widgetLoadToken||mode!=="mix")return;
+    setPlaying(true,"On air");
+    clearTimeout(widgetHideTimer);
+    widgetHideTimer=setTimeout(()=>{
+      if(token===widgetLoadToken&&playing){$("widget-dock").classList.add("auto-hidden");$("widget-dock").classList.add("open")}
+    },WIDGET_HIDE_DELAY_MS);
   }
 
   async function playWithMobileNudge(instance,token){
