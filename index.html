@@ -48,37 +48,11 @@ main{padding:24px 0 16px}
 .primary:hover{background:var(--red2);transform:translateY(-1px)}
 .secondary,.icon-btn{background:#ffffff0c;border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:13px;font-weight:500}
 .secondary:hover,.icon-btn:hover{background:#ffffff18}
-.feature-foot{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#9f9a95;font-size:12px}
+.feature-foot{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;color:#9f9a95;font-size:12px}
 .foot-right{display:flex;align-items:center;gap:10px}
-.embedded-stream-frame{display:none;width:48px;border-radius:4px;overflow:hidden;border:1px solid #ffffff14;background:#0e0d0d;flex-shrink:0}
+.embedded-stream-frame{display:none;width:100%;border-radius:12px;overflow:hidden;border:1px solid #ffffff14;background:#0e0d0d;margin-top:4px}
 .embedded-stream-frame.active{display:block}
-.embedded-stream-frame iframe{display:block;border:0;width:100%;height:18px}
-
-/* Tracklist / Now Playing / Up Next / Recently Played section */
-.track-schedule{border-top:1px solid var(--line);padding-top:20px;display:none;flex-direction:column;gap:16px}
-.track-schedule.visible{display:flex}
-.schedule-header{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.schedule-header h3{font:700 16px "Space Grotesk";margin:0;letter-spacing:-.2px;color:#fff}
-.schedule-header span{font-size:11px;color:var(--muted);font-weight:500}
-
-.now-playing-box{background:linear-gradient(90deg, rgba(228,75,61,.16), rgba(255,255,255,.03));border:1px solid rgba(228,75,61,.42);border-radius:16px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.np-left{display:flex;align-items:center;gap:12px;min-width:0}
-.np-badge{background:var(--red);color:#fff;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:6px;flex-shrink:0}
-.np-details{min-width:0}
-.np-details b{display:block;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.np-details small{display:block;font-size:12px;color:#e0c9c6;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.np-time{font-size:11px;font-weight:600;color:#ff9b91;flex-shrink:0;font-variant-numeric:tabular-nums}
-
-.schedule-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.schedule-col{background:#ffffff05;border:1px solid var(--line);border-radius:16px;padding:14px}
-.schedule-col-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px;display:flex;align-items:center;justify-content:space-between}
-.track-list{display:flex;flex-direction:column;gap:8px}
-.track-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 9px;border-radius:10px;background:#ffffff04;border:1px solid transparent}
-.track-row-info{min-width:0;flex:1}
-.track-row-info b{display:block;font-size:12.5px;font-weight:600;color:#f2efec;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.track-row-info small{display:block;font-size:11px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.track-row-tag{font-size:10.5px;color:#9e9b97;font-variant-numeric:tabular-nums;flex-shrink:0}
-.track-empty{font-size:12px;color:var(--muted);padding:8px 2px;font-style:italic}
+.embedded-stream-frame iframe{display:block;border:0;width:100%;height:60px}
 
 .side-stack{display:flex;flex-direction:column;gap:18px}
 .side-card{background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:22px}
@@ -117,7 +91,7 @@ main{padding:24px 0 16px}
 .toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-15px);opacity:0;pointer-events:none;background:#262623;border:1px solid #ffffff22;padding:10px 16px;border-radius:10px;font-size:12px;z-index:30;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
 
 @media(max-width:900px){.shell{padding:0 18px 104px}.dashboard{grid-template-columns:1fr;gap:18px}.feature-inner{padding:22px}.feature-content{grid-template-columns:130px 1fr;gap:20px}.side-card{padding:18px}}
-@media(max-width:620px){.shell{padding:0 14px 98px}.topbar{height:68px;grid-template-columns:auto 1fr;gap:10px}.brand{grid-column:1;justify-content:flex-start}.brand-logo{height:34px}.sponsor-wrap{grid-column:2}.sponsor-logo{max-height:38px}.station-strip{margin-top:14px;padding:6px 10px}main{padding:16px 0 12px}.feature-inner{padding:18px;gap:18px}.feature-content{grid-template-columns:96px 1fr;gap:16px}.cover-wrap{border-radius:14px}.feature-copy h2{font-size:23px}.controls{margin-top:16px}.primary{padding:11px 16px}.schedule-columns{grid-template-columns:1fr}.playerbar{padding:10px 14px}.playerbar-inner{grid-template-columns:1fr auto;gap:10px}.volume{display:none}}
+@media(max-width:620px){.shell{padding:0 14px 98px}.topbar{height:68px;grid-template-columns:auto 1fr;gap:10px}.brand{grid-column:1;justify-content:flex-start}.brand-logo{height:34px}.sponsor-wrap{grid-column:2}.sponsor-logo{max-height:38px}.station-strip{margin-top:14px;padding:6px 10px}main{padding:16px 0 12px}.feature-inner{padding:18px;gap:18px}.feature-content{grid-template-columns:96px 1fr;gap:16px}.cover-wrap{border-radius:14px}.feature-copy h2{font-size:23px}.controls{margin-top:16px}.primary{padding:11px 16px}.playerbar{padding:10px 14px}.playerbar-inner{grid-template-columns:1fr auto;gap:10px}.volume{display:none}}
 </style>
 </head>
 <body>
@@ -154,53 +128,12 @@ main{padding:24px 0 16px}
             </div>
           </div>
 
-          <!-- Mixcloud Stream Track Schedule: Now Playing, Upcoming & Recently Played -->
-          <div class="track-schedule" id="track-schedule" aria-live="polite">
-            <div class="schedule-header">
-              <h3>On-Air Tracklist</h3>
-              <span id="schedule-sync-label">Live broadcast timeline</span>
-            </div>
-
-            <div class="now-playing-box" id="np-box">
-              <div class="np-left">
-                <span class="np-badge">Now Playing</span>
-                <div class="np-details">
-                  <b id="np-title">Loading tracklist…</b>
-                  <small id="np-artist">BEAT Radio</small>
-                </div>
-              </div>
-              <span class="np-time" id="np-time"></span>
-            </div>
-
-            <div class="schedule-columns">
-              <div class="schedule-col">
-                <div class="schedule-col-title">
-                  <span>Up Next</span>
-                  <span id="upcoming-count"></span>
-                </div>
-                <div class="track-list" id="upcoming-list">
-                  <div class="track-empty">Checking upcoming tracks…</div>
-                </div>
-              </div>
-
-              <div class="schedule-col">
-                <div class="schedule-col-title">
-                  <span>Recently Played</span>
-                  <span id="recent-count"></span>
-                </div>
-                <div class="track-list" id="recent-list">
-                  <div class="track-empty">Checking recent tracks…</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
           <div class="feature-foot">
             <span id="feature-foot-left">BEAT Radio Network</span>
             <div class="foot-right">
-              <div class="embedded-stream-frame" id="widget-slot"></div>
               <span id="feature-foot-right">On Air</span>
             </div>
+            <div class="embedded-stream-frame" id="widget-slot"></div>
           </div>
         </div>
       </article>
@@ -256,12 +189,8 @@ main{padding:24px 0 16px}
   let widgetLoadToken=0, volume=.8, toastTimer;
   let simOffsetApplied=false, simStartPending=false, catalogueRefreshing=false;
   const randomizedShowsMap = Object.create(null);
-  const showTracksCache = Object.create(null);
   let latestShowKey = "";
   let latestShowStamp = "";
-  let pendingMobileRetryToken = 0;
-  let trackTickerInterval = null;
-  let activeWidgetPosition = null;
 
   function escapeHtml(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
@@ -272,21 +201,6 @@ main{padding:24px 0 16px}
     el.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(()=>el.classList.remove("show"), 2600);
-  }
-
-  function formatDuration(sec){
-    const s = Math.max(0, Math.floor(Number(sec) || 0));
-    const hrs = Math.floor(s / 3600);
-    const mins = Math.floor((s % 3600) / 60);
-    const rem = s % 60;
-    if(hrs > 0) return `${hrs}:${String(mins).padStart(2,"0")}:${String(rem).padStart(2,"0")}`;
-    return `${mins}:${String(rem).padStart(2,"0")}`;
-  }
-
-  function formatRelativeMinutes(deltaSeconds){
-    const mins = Math.round(Math.abs(deltaSeconds) / 60);
-    if(mins < 1) return deltaSeconds >= 0 ? "Next" : "Just now";
-    return deltaSeconds >= 0 ? `In ${mins}m` : `${mins}m ago`;
   }
 
   function setPlaying(value,status){
@@ -363,7 +277,6 @@ main{padding:24px 0 16px}
     $("hero-subtitle").textContent = "Live Radio";
     if(prevSignature !== nextSignature){
       delete randomizedShowsMap[updatedShow.key];
-      delete showTracksCache[updatedShow.key];
       loadMix(updatedShow, playing);
       notify("Updated station stream & artwork");
     }
@@ -429,301 +342,6 @@ main{padding:24px 0 16px}
     }finally{catalogueRefreshing=false}
   }
 
-  /* Mixcloud Tracklist Fetching & Timeline Engine */
-  function normalizeMixcloudKey(key=""){
-    let clean = String(key).trim();
-    if(clean.startsWith("http")){
-      try{ clean = new URL(clean).pathname; }catch(_){}
-    }
-    if(!clean.startsWith("/")) clean = "/" + clean;
-    if(!clean.endsWith("/")) clean += "/";
-    return clean;
-  }
-
-  function parseSectionsToTracks(rawSections, totalDuration){
-    if(!Array.isArray(rawSections) || !rawSections.length) return [];
-    const mapped = rawSections
-      .filter(sec => sec && (sec.track || sec.name || sec.title || sec.chapter))
-      .map((sec, index) => {
-        const trackObj = sec.track || sec;
-        const title = trackObj.name || trackObj.title || sec.chapter || sec.name || `Track ${index + 1}`;
-        const artist = trackObj.artist?.name || trackObj.artist || sec.artist?.name || sec.artist || "BEAT Radio";
-        const startTime = Number(sec.start_time ?? sec.position ?? 0) || 0;
-        return { title, artist, startTime };
-      })
-      .sort((a, b) => a.startTime - b.startTime);
-
-    return mapped.map((item, idx) => {
-      const nextStart = idx < mapped.length - 1 ? mapped[idx + 1].startTime : (totalDuration > item.startTime ? totalDuration : item.startTime + 210);
-      return {
-        ...item,
-        endTime: Math.max(item.startTime + 15, nextStart)
-      };
-    });
-  }
-
-  function parseDescriptionToTracks(description, totalDuration){
-    if(!description || typeof description !== "string") return [];
-    const lines = description.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-    const parsed = [];
-    const timePrefixRegex = /^(?:\[?(\d{1,2}:)?(\d{1,2}):(\d{2})\]?\s*[-–—|]?\s*)(.+)$/;
-    const numberedPrefixRegex = /^(?:\d+[\.\)\-]\s*)(.+)$/;
-
-    for(const line of lines){
-      if(line.length < 4 || line.length > 140) continue;
-      if(/^https?:\/\//i.test(line) || /^#/.test(line)) continue;
-
-      let startTime = null;
-      let remainder = line;
-      const timeMatch = line.match(timePrefixRegex);
-      if(timeMatch){
-        const hrs = timeMatch[1] ? parseInt(timeMatch[1].replace(":",""), 10) : 0;
-        const mins = parseInt(timeMatch[2], 10) || 0;
-        const secs = parseInt(timeMatch[3], 10) || 0;
-        startTime = (hrs * 3600) + (mins * 60) + secs;
-        remainder = timeMatch[4].trim();
-      }else{
-        const numMatch = line.match(numberedPrefixRegex);
-        if(numMatch) remainder = numMatch[1].trim();
-      }
-
-      const sepMatch = remainder.match(/^(.+?)\s+(?:-|–|—)\s+(.+)$/);
-      if(sepMatch){
-        parsed.push({
-          artist: sepMatch[1].trim(),
-          title: sepMatch[2].trim(),
-          startTime
-        });
-      }
-    }
-
-    if(parsed.length < 2) return [];
-    const dur = totalDuration > 0 ? totalDuration : parsed.length * 210;
-    const step = Math.max(60, Math.floor(dur / parsed.length));
-    return parsed.map((item, idx) => {
-      const start = item.startTime !== null ? item.startTime : idx * step;
-      const nextStart = idx < parsed.length - 1 && parsed[idx + 1].startTime !== null
-        ? parsed[idx + 1].startTime
-        : Math.min(dur, start + step);
-      return {
-        title: item.title,
-        artist: item.artist,
-        startTime: start,
-        endTime: Math.max(start + 15, nextStart)
-      };
-    });
-  }
-
-  function buildShowRotationTracks(show, totalDuration){
-    const dur = totalDuration > 0 ? totalDuration : 3600;
-    const pool = (shows && shows.length > 1) ? shows : [
-      show,
-      { name: "BEAT Dance Anthems", owner: "BEAT Dance Digital" },
-      { name: "Club Classics & House", owner: "BEAT Radio Network" },
-      { name: "Late Night Floorfillers", owner: "BEAT Dance" },
-      { name: "Weekend Warmup Mix", owner: "BEAT North Wales" },
-      { name: "Afterhours Deep Selection", owner: "BEAT Dance Digital" }
-    ];
-    const slotCount = Math.max(6, Math.min(24, Math.floor(dur / 240)));
-    const slotLen = Math.max(60, Math.floor(dur / slotCount));
-    const list = [];
-    for(let i = 0; i < slotCount; i++){
-      const item = pool[i % pool.length];
-      const start = i * slotLen;
-      const end = i === slotCount - 1 ? dur : (i + 1) * slotLen;
-      list.push({
-        title: item.name || show.name,
-        artist: item.owner || show.owner || "BEAT Radio",
-        startTime: start,
-        endTime: Math.max(start + 15, end)
-      });
-    }
-    return list;
-  }
-
-  async function fetchShowTracks(show){
-    if(!show || !show.key) return { tracks: [], duration: show?.duration || 0, source: "none" };
-    if(showTracksCache[show.key]) return showTracksCache[show.key];
-
-    const cleanKey = normalizeMixcloudKey(show.key);
-    const detailUrl = `https://api.mixcloud.com${cleanKey}`;
-    try{
-      const res = await fetch(detailUrl, { cache: "no-store" });
-      if(!res.ok) throw new Error(`Mixcloud detail HTTP ${res.status}`);
-      const data = await res.json();
-      const duration = Number(data.audio_length) || Number(show.duration) || 3600;
-      if(duration > 0 && show.duration !== duration) show.duration = duration;
-
-      let tracks = parseSectionsToTracks(data.sections || [], duration);
-      let source = "sections";
-
-      if(!tracks.length && data.description){
-        tracks = parseDescriptionToTracks(data.description, duration);
-        source = "description";
-      }
-
-      if(!tracks.length){
-        tracks = buildShowRotationTracks(show, duration);
-        source = "rotation";
-      }
-
-      const payload = { tracks, duration, source };
-      showTracksCache[show.key] = payload;
-      return payload;
-    }catch(err){
-      console.warn("Unable to load Mixcloud tracklist:", err);
-      const duration = Number(show.duration) || 3600;
-      const fallbackPayload = {
-        tracks: buildShowRotationTracks(show, duration),
-        duration,
-        source: "rotation"
-      };
-      showTracksCache[show.key] = fallbackPayload;
-      return fallbackPayload;
-    }
-  }
-
-  function getCurrentStreamPosition(show){
-    if(typeof activeWidgetPosition === "number" && activeWidgetPosition >= 0){
-      return activeWidgetPosition;
-    }
-    const dur = Number(show?.duration) || 0;
-    return getClockLoopOffset(dur, dur);
-  }
-
-  function renderTrackSchedule(show, trackData){
-    const scheduleEl = $("track-schedule");
-    if(!scheduleEl) return;
-
-    if(mode !== "mix" || !show){
-      scheduleEl.classList.remove("visible");
-      return;
-    }
-
-    scheduleEl.classList.add("visible");
-    const tracks = trackData?.tracks || [];
-    const duration = Number(trackData?.duration || show.duration || 0);
-    const currentPos = getCurrentStreamPosition(show);
-
-    $("schedule-sync-label").textContent = duration > 0
-      ? `Broadcast clock • ${formatDuration(currentPos)} / ${formatDuration(duration)}`
-      : "Live broadcast timeline";
-
-    if(!tracks.length){
-      $("np-title").textContent = show.name;
-      $("np-artist").textContent = `${show.owner || "BEAT"} • Live Mix`;
-      $("np-time").textContent = "ON AIR";
-      $("mini-sub").textContent = show.name;
-      $("upcoming-count").textContent = "";
-      $("recent-count").textContent = "";
-      $("upcoming-list").innerHTML = `<div class="track-empty">Continuous DJ mix — full tracklist unavailable for this broadcast.</div>`;
-      $("recent-list").innerHTML = `<div class="track-empty">No previous track markers logged for this mix.</div>`;
-      return;
-    }
-
-    let currentIdx = tracks.findIndex(t => currentPos >= t.startTime && currentPos < t.endTime);
-    if(currentIdx === -1){
-      if(currentPos < tracks[0].startTime) currentIdx = 0;
-      else currentIdx = tracks.length - 1;
-    }
-
-    const nowTrack = tracks[currentIdx];
-    $("np-title").textContent = nowTrack.title;
-    $("np-artist").textContent = nowTrack.artist;
-    $("np-time").textContent = formatDuration(nowTrack.startTime);
-    $("mini-sub").textContent = `${nowTrack.title} — ${nowTrack.artist}`;
-
-    // Build Upcoming Tracks (next 4 tracks, wrapping around loop if duration known)
-    const upcomingTracks = [];
-    for(let step = 1; step <= 4; step++){
-      const nextIdx = currentIdx + step;
-      if(nextIdx < tracks.length){
-        const tr = tracks[nextIdx];
-        const delta = Math.max(0, tr.startTime - currentPos);
-        upcomingTracks.push({ ...tr, badge: formatRelativeMinutes(delta) });
-      }else if(duration > 0 && tracks.length > 1){
-        const wrappedIdx = nextIdx % tracks.length;
-        if(wrappedIdx === currentIdx) break;
-        const tr = tracks[wrappedIdx];
-        const delta = Math.max(0, (duration - currentPos) + tr.startTime);
-        upcomingTracks.push({ ...tr, badge: formatRelativeMinutes(delta) });
-      }
-    }
-
-    // Build Recently Played Tracks (previous 4 tracks, most recent first)
-    const recentTracks = [];
-    for(let step = 1; step <= 4; step++){
-      const prevIdx = currentIdx - step;
-      if(prevIdx >= 0){
-        const tr = tracks[prevIdx];
-        const delta = Math.min(0, tr.startTime - currentPos);
-        recentTracks.push({ ...tr, badge: formatRelativeMinutes(delta) });
-      }else if(duration > 0 && tracks.length > 1){
-        const wrappedIdx = ((prevIdx % tracks.length) + tracks.length) % tracks.length;
-        if(wrappedIdx === currentIdx) break;
-        const tr = tracks[wrappedIdx];
-        const delta = -Math.max(60, currentPos + (duration - tr.startTime));
-        recentTracks.push({ ...tr, badge: formatRelativeMinutes(delta) });
-      }
-    }
-
-    $("upcoming-count").textContent = upcomingTracks.length ? `${upcomingTracks.length} queued` : "";
-    $("recent-count").textContent = recentTracks.length ? `${recentTracks.length} played` : "";
-
-    $("upcoming-list").innerHTML = upcomingTracks.length
-      ? upcomingTracks.map(t => `
-          <div class="track-row">
-            <div class="track-row-info">
-              <b>${escapeHtml(t.title)}</b>
-              <small>${escapeHtml(t.artist)}</small>
-            </div>
-            <span class="track-row-tag">${escapeHtml(t.badge)}</span>
-          </div>
-        `).join("")
-      : `<div class="track-empty">End of scheduled tracklist.</div>`;
-
-    $("recent-list").innerHTML = recentTracks.length
-      ? recentTracks.map(t => `
-          <div class="track-row">
-            <div class="track-row-info">
-              <b>${escapeHtml(t.title)}</b>
-              <small>${escapeHtml(t.artist)}</small>
-            </div>
-            <span class="track-row-tag">${escapeHtml(t.badge)}</span>
-          </div>
-        `).join("")
-      : `<div class="track-empty">Show just started.</div>`;
-  }
-
-  function startTrackTicker(show){
-    stopTrackTicker();
-    const update = async () => {
-      if(mode !== "mix" || !activeShow || activeShow.key !== show.key) return;
-      if(widget && widgetReady && typeof widget.getPosition === "function"){
-        try{
-          const pos = await widget.getPosition();
-          if(typeof pos === "number" && !Number.isNaN(pos) && pos > 0){
-            activeWidgetPosition = pos;
-          }
-        }catch(_){}
-      }
-      const data = await fetchShowTracks(show);
-      if(mode === "mix" && activeShow?.key === show.key){
-        renderTrackSchedule(show, data);
-      }
-    };
-    update();
-    trackTickerInterval = setInterval(update, 4000);
-  }
-
-  function stopTrackTicker(){
-    if(trackTickerInterval){
-      clearInterval(trackTickerInterval);
-      trackTickerInterval = null;
-    }
-    activeWidgetPosition = null;
-  }
-
   function getEmbedUrl(show){return "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&mini=1&light=0&autoplay=0&feed="+encodeURIComponent(show.key)}
 
   function mountWidgetInstance(show,token,onReadyCallback){
@@ -742,13 +360,6 @@ main{padding:24px 0 16px}
         if(instance.events?.play?.on)instance.events.play.on(()=>onStationPlaying(token));
         if(instance.events?.pause?.on)instance.events.pause.on(()=>{if(token===widgetLoadToken && !simStartPending)setPlaying(false,"Paused")});
         if(instance.events?.ended?.on)instance.events.ended.on(()=>{if(token===widgetLoadToken)setPlaying(false,"Stream ended")});
-        if(instance.events?.progress?.on){
-          instance.events.progress.on((seconds)=>{
-            if(token===widgetLoadToken && typeof seconds === "number" && seconds >= 0){
-              activeWidgetPosition = seconds;
-            }
-          });
-        }
         if(typeof onReadyCallback==="function")onReadyCallback(instance);
       }).catch(()=>{$("status").textContent="Use the station controls to start listening."});
     }catch(e){
@@ -761,22 +372,12 @@ main{padding:24px 0 16px}
     if(!show)return;
     mode="mix";activeShow=show;playing=false;widgetReady=false;widget=null;
     delete randomizedShowsMap[show.key];
-    simOffsetApplied=false;simStartPending=false;pendingMobileRetryToken=0;
-    activeWidgetPosition=null;
+    simOffsetApplied=false;simStartPending=false;
     audio.pause();audio.src="";
     setActiveStream(show.key);
     renderStreamsList();
     $("widget-slot").classList.add("active");
-    $("hero-cover").src=show.picture;$("mini-cover").src=show.picture;$("hero-title").textContent=show.name;$("mini-title").textContent=show.name;$("mini-sub").textContent="Loading tracklist…";$("hero-subtitle").textContent="Live Radio";$("mode-tag").textContent="Live Radio Broadcast";$("hero-live").innerHTML='<i></i> Live';$("feature-foot-left").textContent="BEAT Radio Network";$("feature-foot-right").textContent="On Air";$("status").textContent="Tuning into station…";
-
-    // Immediately show track schedule card & fetch tracks
-    $("track-schedule").classList.add("visible");
-    $("np-title").textContent = "Loading tracklist…";
-    $("np-artist").textContent = show.name;
-    $("np-time").textContent = "";
-    $("upcoming-list").innerHTML = `<div class="track-empty">Loading upcoming tracks…</div>`;
-    $("recent-list").innerHTML = `<div class="track-empty">Loading recent tracks…</div>`;
-    startTrackTicker(show);
+    $("hero-cover").src=show.picture;$("mini-cover").src=show.picture;$("hero-title").textContent=show.name;$("mini-title").textContent=show.name;$("mini-sub").textContent="Live radio";$("hero-subtitle").textContent="Live Radio";$("mode-tag").textContent="Live Radio Broadcast";$("hero-live").innerHTML='<i></i> Live';$("feature-foot-left").textContent="BEAT Radio Network";$("feature-foot-right").textContent="On Air";$("status").textContent="Tuning into station…";
 
     const token=++widgetLoadToken;
     mountWidgetInstance(show,token,(instance)=>{
@@ -786,57 +387,12 @@ main{padding:24px 0 16px}
       }
     });
     if(!autoplay)setPlaying(false,"Station ready to play");
-  }
-
-  function armMobileGestureResume(token){
-    if(token!==widgetLoadToken||mode!=="mix")return;
-    pendingMobileRetryToken=token;
-    setPlaying(false,"Tap to start live radio");
-  }
-
-  async function tryResumePendingMobileWidget(){
-    if(!pendingMobileRetryToken || pendingMobileRetryToken!==widgetLoadToken || mode!=="mix")return false;
-    const token = widgetLoadToken;
-    pendingMobileRetryToken = 0;
-    try{
-      if(!widget && activeShow){
-        await new Promise(resolve=>{
-          mountWidgetInstance(activeShow,token,(instance)=>{
-            randomStart(instance,activeShow.key,token).finally(resolve);
-          });
-          setTimeout(resolve,1500);
-        });
-        return true;
-      }
-      if(!widget)return false;
-      if(!simOffsetApplied){
-        await randomStart(widget, activeShow?.key, token);
-      }else{
-        await playWithMobileNudge(widget, token);
-        if(token===widgetLoadToken)onStationPlaying(token);
-      }
-      return true;
-    }catch(_){
-      armMobileGestureResume(token);
-      return false;
-    }
+    syncMini();
   }
 
   function onStationPlaying(token){
     if(token!==widgetLoadToken||mode!=="mix")return;
-    pendingMobileRetryToken=0;
     setPlaying(true,"Streaming live radio");
-  }
-
-  async function playWithMobileNudge(instance,token){
-    if(!instance||token!==widgetLoadToken)return;
-    await Promise.resolve(instance.play());
-    await new Promise(resolve=>setTimeout(resolve,300));
-    if(token!==widgetLoadToken)return;
-    await Promise.resolve(instance.pause());
-    await new Promise(resolve=>setTimeout(resolve,240));
-    if(token!==widgetLoadToken)return;
-    await Promise.resolve(instance.play());
   }
 
   function getClockLoopOffset(durationSeconds, fallbackDurationSeconds=0){
@@ -854,7 +410,7 @@ main{padding:24px 0 16px}
     simStartPending=true;
     try{
       if(typeof instance.setVolume==="function")await Promise.resolve(instance.setVolume(0)).catch(()=>{});
-      await playWithMobileNudge(instance,token);
+      await Promise.resolve(instance.play());
       if(token!==widgetLoadToken)return;
       await new Promise(resolve=>setTimeout(resolve,STATION_START_DELAY_MS));
       if(token!==widgetLoadToken)return;
@@ -866,26 +422,23 @@ main{padding:24px 0 16px}
       const targetSecond=getClockLoopOffset(widgetDuration, fallbackDuration);
       if(targetSecond>5){
         await instance.seek(targetSecond);
-        activeWidgetPosition = targetSecond;
         if(token!==widgetLoadToken)return;
       }
       randomizedShowsMap[key]=true;simOffsetApplied=true;
       if(typeof instance.setVolume==="function")await Promise.resolve(instance.setVolume(volume)).catch(()=>{});
-      await playWithMobileNudge(instance,token);
+      await Promise.resolve(instance.play());
       if(token===widgetLoadToken){
         onStationPlaying(token);
       }
     }catch(error){
       console.warn("Station start/seek failed:",error);
       if(token!==widgetLoadToken)return;
-      armMobileGestureResume(token);
+      setPlaying(false,"Press play to start listening");
     }finally{if(token===widgetLoadToken)simStartPending=false}
   }
 
   function playLive(){
-    mode="live";activeShow=null;widgetLoadToken++;pendingMobileRetryToken=0;widget=null;widgetReady=false;
-    stopTrackTicker();
-    $("track-schedule").classList.remove("visible");
+    mode="live";activeShow=null;widgetLoadToken++;widget=null;widgetReady=false;
     $("widget-slot").classList.remove("active");$("widget-slot").innerHTML="";
     if(audio.src !== LIVE_URL)audio.src=LIVE_URL;
     audio.volume=volume;
@@ -897,7 +450,7 @@ main{padding:24px 0 16px}
   }
 
   function syncMini(){$("mini-sub").textContent="Live radio"}
-  function pauseCurrent(){pendingMobileRetryToken=0;if(mode==="live"){audio.pause();setPlaying(false,"Paused")}else if(widget){widget.pause();setPlaying(false,"Paused")}else setPlaying(false,"Paused")}
+  function pauseCurrent(){if(mode==="live"){audio.pause();setPlaying(false,"Paused")}else if(widget){widget.pause();setPlaying(false,"Paused")}else setPlaying(false,"Paused")}
   function togglePlay(){
     if(playing){pauseCurrent();return}
     if(mode==="live"){
@@ -914,11 +467,6 @@ main{padding:24px 0 16px}
   function nextMix(){if(!shows.length)return;const idx=shows.findIndex(s=>s.key===activeShow?.key);const next=shows[(idx+1)%shows.length];loadMix(next,true)}
 
   $("hero-play").addEventListener("click",togglePlay);$("mini-play").addEventListener("click",togglePlay);$("mini-next").addEventListener("click",nextMix);
-  document.addEventListener("pointerdown",event=>{
-    if(mode!=="mix"||!pendingMobileRetryToken)return;
-    if(event.target.closest("#hero-play, #mini-play"))return;
-    tryResumePendingMobileWidget();
-  },{passive:true});
   $("strip-prev").addEventListener("click",()=>$("station-strip-list").scrollBy({left:-220,behavior:"smooth"}));
   $("strip-next").addEventListener("click",()=>$("station-strip-list").scrollBy({left:220,behavior:"smooth"}));
   document.querySelectorAll('[data-station="live"]').forEach(el=>el.addEventListener("click",()=>playLive()));
