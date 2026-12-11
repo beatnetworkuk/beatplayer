@@ -201,7 +201,10 @@ main{padding:24px 0 16px}
   let latestShowKey = "";
   let latestShowStamp = "";
   let peekTimer = null;
+  let pendingMobileRetryToken = 0;
+
   function escapeHtml(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
   function setDropdownOpen(isOpen){
     const bar = $("embedded-stream-bar");
     const toggle = $("stream-dropdown-toggle");
@@ -209,13 +212,15 @@ main{padding:24px 0 16px}
     bar.classList.toggle("open", Boolean(isOpen));
     toggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
   }
-  function peekDropdownBriefly(durationMs=1100){
+
+  function peekDropdownBriefly(durationMs=1200){
     clearTimeout(peekTimer);
     setDropdownOpen(true);
     peekTimer=setTimeout(()=>{
       setDropdownOpen(false);
     },durationMs);
   }
+
   function setPlaying(value,status){
     playing=value;
     $("eq").classList.toggle("paused",!value);
@@ -351,12 +356,13 @@ main{padding:24px 0 16px}
     mode="mix";activeShow=show;playing=false;widgetReady=false;widget=null;
     delete randomizedShowsMap[show.key];
     simOffsetApplied=false;simStartPending=false;
+    pendingMobileRetryToken=0;
     clearTimeout(peekTimer);
     audio.pause();audio.src="";
     setActiveStream(show.key);
     renderStreamsList();
     $("hero-cover").src=show.picture;$("mini-cover").src=show.picture;$("hero-title").textContent=show.name;$("mini-title").textContent=show.name;$("mini-sub").textContent="Live radio";$("hero-subtitle").textContent="Live Radio";$("mode-tag").textContent="Live Radio Broadcast";$("hero-live").innerHTML='<i></i> Live';$("feature-foot-left").textContent="BEAT Radio Network";$("feature-foot-right").textContent="On Air";$("status").textContent="Connecting to station…";$("embedded-stream-bar").classList.add("active");
-    if(autoplay)peekDropdownBriefly(1200);
+    if(autoplay)peekDropdownBriefly(1300);
     else setDropdownOpen(false);
     const token=++widgetLoadToken;
     $("widget-slot").innerHTML=`<iframe title="BEAT station player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" src="${getEmbedUrl(show)}"></iframe>`;
@@ -368,11 +374,11 @@ main{padding:24px 0 16px}
           if(token!==widgetLoadToken)return;
           widget=instance;widgetReady=true;$("status").textContent="Tuning into station…";
           if(instance.events?.play?.on)instance.events.play.on(()=>onStationPlaying(token));
-          if(instance.events?.pause?.on)instance.events.pause.on(()=>{if(token===widgetLoadToken)setPlaying(false,"Paused")});
+          if(instance.events?.pause?.on)instance.events.pause.on(()=>{if(token===widgetLoadToken && !simStartPending)setPlaying(false,"Paused")});
           if(instance.events?.ended?.on)instance.events.ended.on(()=>{if(token===widgetLoadToken)setPlaying(false,"Stream ended")});
           if(autoplay){
             if(!simOffsetApplied)randomStart(instance,show.key,token);
-            else playWithMobileNudge(instance,token).then(()=>onStationPlaying(token)).catch(()=>setPlaying(false,"Tap play to start listening"));
+            else playWithMobileNudge(instance,token).then(()=>onStationPlaying(token)).catch(()=>armMobileGestureResume(token));
           }
         }).catch(()=>{$("status").textContent="Use the station controls to start listening."})
       }catch(e){console.warn(e);$("status").textContent="Station player could not initialise."}
@@ -381,8 +387,30 @@ main{padding:24px 0 16px}
     syncMini();
   }
 
+  function armMobileGestureResume(token){
+    if(token!==widgetLoadToken||mode!=="mix")return;
+    pendingMobileRetryToken=token;
+    setPlaying(false,"Tap to start live radio");
+    peekDropdownBriefly(1400);
+  }
+
+  async function tryResumePendingMobileWidget(){
+    if(!pendingMobileRetryToken || pendingMobileRetryToken!==widgetLoadToken || mode!=="mix" || !widget)return false;
+    const token = widgetLoadToken;
+    pendingMobileRetryToken = 0;
+    try{
+      peekDropdownBriefly(1200);
+      await playWithMobileNudge(widget, token);
+      if(token===widgetLoadToken)onStationPlaying(token);
+      return true;
+    }catch(_){
+      return false;
+    }
+  }
+
   function onStationPlaying(token){
     if(token!==widgetLoadToken||mode!=="mix")return;
+    pendingMobileRetryToken=0;
     setPlaying(true,"Streaming live radio");
     clearTimeout(peekTimer);
     peekTimer=setTimeout(()=>{
@@ -392,11 +420,11 @@ main{padding:24px 0 16px}
 
   async function playWithMobileNudge(instance,token){
     if(!instance||token!==widgetLoadToken)return;
-    await instance.play();
-    await new Promise(resolve=>setTimeout(resolve,350));
+    try{await instance.play()}catch(_){}
+    await new Promise(resolve=>setTimeout(resolve,280));
     if(token!==widgetLoadToken)return;
     try{await instance.pause()}catch(_){}
-    await new Promise(resolve=>setTimeout(resolve,250));
+    await new Promise(resolve=>setTimeout(resolve,220));
     if(token!==widgetLoadToken)return;
     await instance.play();
   }
@@ -436,15 +464,19 @@ main{padding:24px 0 16px}
       }
     }catch(error){
       console.warn("Station start/seek failed:",error);
-      if(token===widgetLoadToken){
-        try{if(typeof instance.setVolume==="function")await Promise.resolve(instance.setVolume(volume)).catch(()=>{});await playWithMobileNudge(instance,token);onStationPlaying(token)}
-        catch(_){setPlaying(false,"Tap play to start listening")}
+      if(token!==widgetLoadToken)return;
+      try{
+        if(typeof instance.setVolume==="function")await Promise.resolve(instance.setVolume(volume)).catch(()=>{});
+        await playWithMobileNudge(instance,token);
+        if(token===widgetLoadToken)onStationPlaying(token);
+      }catch(_){
+        armMobileGestureResume(token);
       }
     }finally{if(token===widgetLoadToken)simStartPending=false}
   }
 
   function playLive(){
-    mode="live";activeShow=null;widgetLoadToken++;widget=null;widgetReady=false;clearTimeout(peekTimer);$("embedded-stream-bar").classList.remove("active");setDropdownOpen(false);$("widget-slot").innerHTML="";
+    mode="live";activeShow=null;widgetLoadToken++;pendingMobileRetryToken=0;widget=null;widgetReady=false;clearTimeout(peekTimer);$("embedded-stream-bar").classList.remove("active");setDropdownOpen(false);$("widget-slot").innerHTML="";
     if(audio.src !== LIVE_URL)audio.src=LIVE_URL;
     audio.volume=volume;
     setActiveStream("live");
@@ -455,27 +487,27 @@ main{padding:24px 0 16px}
   }
 
   function syncMini(){$("mini-sub").textContent="Live radio"}
-  function pauseCurrent(){if(mode==="live"){audio.pause();setPlaying(false,"Paused")}else if(widget){widget.pause();setPlaying(false,"Paused")}else setPlaying(false,"Paused")}
-  function togglePlay(){if(playing){pauseCurrent();return}if(mode==="live"){if(!audio.src)audio.src=LIVE_URL;audio.volume=volume;setPlaying(true,"Streaming live radio");audio.play().catch(()=>{})}else if(widget){peekDropdownBriefly(1100);if(!simOffsetApplied)randomStart(widget,activeShow?.key,widgetLoadToken);else playWithMobileNudge(widget,widgetLoadToken).then(()=>setPlaying(true,"Streaming live radio")).catch(()=>{})}else if(activeShow)loadMix(activeShow,true)}
+  function pauseCurrent(){pendingMobileRetryToken=0;if(mode==="live"){audio.pause();setPlaying(false,"Paused")}else if(widget){widget.pause();setPlaying(false,"Paused")}else setPlaying(false,"Paused")}
+  function togglePlay(){
+    if(playing){pauseCurrent();return}
+    if(mode==="live"){
+      if(!audio.src)audio.src=LIVE_URL;
+      audio.volume=volume;
+      setPlaying(true,"Streaming live radio");
+      audio.play().catch(()=>{});
+    }else if(widget){
+      peekDropdownBriefly(1200);
+      if(!simOffsetApplied)randomStart(widget,activeShow?.key,widgetLoadToken);
+      else playWithMobileNudge(widget,widgetLoadToken).then(()=>onStationPlaying(widgetLoadToken)).catch(()=>armMobileGestureResume(widgetLoadToken));
+    }else if(activeShow){
+      loadMix(activeShow,true);
+    }
+  }
   function nextMix(){if(!shows.length)return;const idx=shows.findIndex(s=>s.key===activeShow?.key);const next=shows[(idx+1)%shows.length];loadMix(next,true)}
 
   $("hero-play").addEventListener("click",togglePlay);$("mini-play").addEventListener("click",togglePlay);$("mini-next").addEventListener("click",nextMix);
-  $("stream-dropdown-toggle").addEventListener("click",()=>{
-    clearTimeout(peekTimer);
-    const isCurrentlyOpen = $("embedded-stream-bar").classList.contains("open");
-    setDropdownOpen(!isCurrentlyOpen);
-  });
-  $("strip-prev").addEventListener("click",()=>$("station-strip-list").scrollBy({left:-220,behavior:"smooth"}));
-  $("strip-next").addEventListener("click",()=>$("station-strip-list").scrollBy({left:220,behavior:"smooth"}));
-  document.querySelectorAll('[data-station="live"]').forEach(el=>el.addEventListener("click",()=>playLive()));
-  $("volume").addEventListener("input",e=>{volume=Number(e.target.value);audio.volume=volume;$("volume-label").textContent=Math.round(volume*100)+"%";if(widget&&typeof widget.setVolume==="function")widget.setVolume(volume).catch(()=>{})});
-  audio.addEventListener("playing",()=>{if(mode==="live")setPlaying(true,"Streaming live radio")});audio.addEventListener("pause",()=>{if(mode==="live"&&audio.src)setPlaying(false,"Paused")});audio.addEventListener("waiting",()=>{if(mode==="live")setPlaying(false,"Buffering audio…")});audio.addEventListener("error",()=>{if(mode==="live")setPlaying(false,"Stream unavailable · Try again shortly")});
-  window.addEventListener("message",event=>{if(!event.origin.includes("mixcloud.com")||mode!=="mix")return;let data=event.data;try{if(typeof data==="string")data=JSON.parse(data)}catch{return}const type=data?.type||data?.event;if(type==="play")onStationPlaying(widgetLoadToken);else if(type==="progress"){if(!playing)setPlaying(true,"Streaming live radio")}if(type==="pause"||type==="ended")setPlaying(false,"Paused")});
-  renderStreamsList();
-  fetchShows();
-  window.setInterval(()=>fetchShows({quiet:true}),CATALOGUE_REFRESH_MS);
-  window.setInterval(()=>{if(!document.hidden)fetchShows({quiet:true})}, 60 * 1000);
-  document.addEventListener("visibilitychange",()=>{if(!document.hidden)fetchShows({quiet:true})});
-})();
-</script>
-</body></html>
+  document.addEventListener("pointerdown",event=>{
+    if(mode!=="mix"||!pendingMobileRetryToken||!widget)return;
+    if(event.target.closest("#hero-play, #mini-play, #stream-dropdown-toggle"))return;
+    tryResumePendingMobileWidget();
+  },{passive:true});
