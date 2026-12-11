@@ -7,75 +7,90 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0e0e0d;--panel:#161614;--panel2:#1d1d1a;--line:#ffffff14;--muted:#989890;--text:#f5f4ef;--red:#e44b3d;--red2:#ff6b5b;--radius:18px}
-*{box-sizing:border-box}html,body{height:100%;overflow:hidden}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;height:100vh;display:flex;flex-direction:column}button,input{font:inherit}button{cursor:pointer;color:inherit}a{color:inherit;text-decoration:none}
-.shell{max-width:1360px;width:100%;margin:0 auto;padding:0 32px;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:84px}
-.topbar{height:68px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);flex-shrink:0}
+:root{--bg:#0c0b0b;--panel:#161414e6;--panel2:#1e1b1b;--line:#ffffff16;--muted:#9e9b97;--text:#f6f5f2;--red:#e44b3d;--red2:#ff6b5b;--radius:18px}
+*{box-sizing:border-box}
+html,body{min-height:100%;overflow-x:hidden;overflow-y:auto}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(circle at 18% 10%, rgba(228,75,61,.11), transparent 46%),radial-gradient(circle at 86% 72%, rgba(228,75,61,.08), transparent 50%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640'%3E%3Cg fill='none' stroke='%23e44b3d' stroke-opacity='0.075' stroke-width='1.4'%3E%3Cpolygon points='120,24 224,84 224,204 120,264 16,204 16,84'/%3E%3Cpolygon points='120,46 205,95 205,193 120,242 35,193 35,95'/%3E%3Cpath d='M224,144 L410,144 L468,202 L640,202'/%3E%3Cpath d='M0,360 L190,360 L256,426 L510,426 L568,484 L640,484'/%3E%3Cpath d='M330,0 L485,155 L640,0'/%3E%3Cpath d='M365,0 L485,120 L605,0'/%3E%3Cpath d='M400,0 L485,85 L570,0'/%3E%3Cpolygon points='490,340 595,445 385,445'/%3E%3Cline x1='380' y1='255' x2='405' y2='280'/%3E%3Cline x1='400' y1='255' x2='425' y2='280'/%3E%3Cline x1='420' y1='255' x2='445' y2='280'/%3E%3Cline x1='440' y1='255' x2='465' y2='280'/%3E%3Cline x1='80' y1='510' x2='240' y2='640'/%3E%3Cline x1='115' y1='510' x2='275' y2='640'/%3E%3C/g%3E%3C/svg%3E");background-attachment:fixed;background-size:auto,auto,640px 640px;color:var(--text);font-family:"DM Sans",sans-serif;display:flex;flex-direction:column}
+button,input{font:inherit}button{cursor:pointer;color:inherit}a{color:inherit;text-decoration:none}
+.shell{max-width:1280px;width:100%;margin:0 auto;padding:0 28px 112px;flex:1}
+.topbar{height:72px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;justify-content:center;height:100%}
-.brand-logo{height:38px;width:auto;max-width:none;display:block;border-radius:8px;object-fit:contain}
-.live-pill{border:1px solid #e44b3d55;color:#ff8b80;background:#e44b3d14;padding:6px 12px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:1.1px;display:inline-flex;align-items:center;gap:6px}
-.live-pill i{width:6px;height:6px;background:var(--red);border-radius:50%;box-shadow:0 0 10px var(--red)}
+.brand-logo{height:40px;width:auto;max-width:none;display:block;border-radius:8px;object-fit:contain}
+.live-pill{border:1px solid #e44b3d55;color:#ff948a;background:#e44b3d18;padding:5px 12px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.03em;display:inline-flex;align-items:center;gap:7px}
+.live-pill i{width:7px;height:7px;background:var(--red);border-radius:50%;box-shadow:0 0 10px var(--red)}
 
 /* Global / Rayo-style quick station strip */
-.station-strip{margin-top:16px;display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 12px;flex-shrink:0}
-.strip-arrow{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#ffffff08;display:grid;place-items:center;font-size:13px;flex-shrink:0}
+.station-strip{margin-top:20px;display:flex;align-items:center;gap:10px;background:var(--panel);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+.strip-arrow{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#ffffff08;display:grid;place-items:center;font-size:15px;flex-shrink:0}
 .strip-arrow:hover{background:#ffffff18}
 .strip-list{display:flex;align-items:center;gap:10px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px 0}.strip-list::-webkit-scrollbar{display:none}
-.pill-station{display:inline-flex;align-items:center;gap:9px;padding:5px 14px 5px 5px;border-radius:999px;border:1px solid var(--line);background:#ffffff06;font-size:12px;font-weight:600;white-space:nowrap;flex-shrink:0;transition:.18s}
+.pill-station{display:inline-flex;align-items:center;gap:9px;padding:6px 15px 6px 6px;border-radius:999px;border:1px solid var(--line);background:#ffffff06;font-size:13px;font-weight:600;white-space:nowrap;flex-shrink:0;transition:.18s}
 .pill-station:hover,.pill-station.active{background:#fff;color:#111;border-color:#fff}
-.pill-station img{width:26px;height:26px;border-radius:50%;object-fit:cover;background:#292825}
+.pill-station img{width:28px;height:28px;border-radius:50%;object-fit:cover;background:#292825}
 
-main{padding:18px 0 12px;flex:1;min-height:0;display:flex;align-items:center}
-.dashboard{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.8fr);gap:18px;width:100%;height:100%;max-height:500px}
-.feature{background:radial-gradient(circle at 75% 18%, #e44b3d24, transparent 48%),linear-gradient(140deg,#23201d,#151513 62%);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
-.feature-inner{padding:24px;display:flex;flex-direction:column;justify-content:space-between;flex:1;min-height:0}
-.feature-top{display:flex;justify-content:space-between;align-items:center}
-.tag{font-size:10px;letter-spacing:1.4px;font-weight:800;color:#f58b80}
-.feature-content{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:24px;align-items:center;margin:auto 0}
-.cover-wrap{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;box-shadow:0 18px 45px #0009;background:#292825}
+main{padding:24px 0 16px}
+.dashboard{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,.9fr);gap:22px;align-items:start}
+.feature{background:radial-gradient(circle at 82% 16%, rgba(228,75,61,.2), transparent 52%),linear-gradient(145deg,#221e1de6,#151313f0 64%);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.feature-inner{padding:28px;display:flex;flex-direction:column;gap:24px}
+.feature-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tag{font-size:12px;font-weight:600;color:#d6cdc9;letter-spacing:.01em}
+.feature-content{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:26px;align-items:center}
+.cover-wrap{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;box-shadow:0 20px 48px #000a;background:#292825;border:1px solid #ffffff14}
 .cover-wrap img{width:100%;height:100%;object-fit:cover;display:block}
-.cover-stamp{position:absolute;left:10px;bottom:10px;background:#111d;color:#fff;border:1px solid #ffffff2b;padding:4px 8px;border-radius:6px;font-size:9px;letter-spacing:1.2px;font-weight:800;backdrop-filter:blur(8px)}
-.feature-copy h2{font:600 clamp(24px,2.8vw,38px)/1.08 "Space Grotesk";letter-spacing:-1.4px;margin:8px 0 0}
-.playing-meta{display:flex;align-items:center;gap:8px;color:#c5c4be;font-size:11px;margin-top:14px}
-.bars{height:18px;display:flex;align-items:end;gap:3px}.bars span{width:3px;height:6px;background:var(--red);border-radius:3px;animation:eq .8s ease-in-out infinite alternate}.bars span:nth-child(2){animation-delay:.2s}.bars span:nth-child(3){animation-delay:.4s}.bars span:nth-child(4){animation-delay:.1s}.bars.paused span{animation-play-state:paused;height:4px}@keyframes eq{to{height:18px}}
-.controls{display:flex;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap}
-.primary{background:var(--red);border:0;border-radius:12px;padding:12px 20px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:9px;box-shadow:0 8px 24px #e44b3d33;transition:.18s}
-.primary:hover{background:var(--red2)}
-.secondary,.icon-btn{background:#ffffff0b;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:12px}
+.feature-copy h2{font:700 clamp(26px,3vw,40px)/1.08 "Space Grotesk";letter-spacing:-1.2px;margin:0}
+.hero-subtitle{margin:6px 0 0;font-size:14px;font-weight:500;color:#c7c2bd}
+.playing-meta{display:flex;align-items:center;gap:10px;color:#d5d2cd;font-size:13px;margin-top:14px}
+.bars{height:18px;display:flex;align-items:end;gap:3px;flex-shrink:0}.bars span{width:3px;height:6px;background:var(--red);border-radius:3px;animation:eq .8s ease-in-out infinite alternate}.bars span:nth-child(2){animation-delay:.2s}.bars span:nth-child(3){animation-delay:.4s}.bars span:nth-child(4){animation-delay:.1s}.bars.paused span{animation-play-state:paused;height:4px}@keyframes eq{to{height:18px}}
+.controls{display:flex;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.primary{background:var(--red);border:0;border-radius:14px;padding:13px 22px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:9px;box-shadow:0 10px 26px #e44b3d3b;transition:.18s}
+.primary:hover{background:var(--red2);transform:translateY(-1px)}
+.secondary,.icon-btn{background:#ffffff0c;border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:13px;font-weight:500}
 .secondary:hover,.icon-btn:hover{background:#ffffff18}
-.feature-foot{border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;color:#85857e;font-size:10px;letter-spacing:.7px}
+.feature-foot{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#9f9a95;font-size:12px}
 
-.side-stack{display:flex;flex-direction:column;gap:16px;min-height:0}
-.side-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;flex:1;display:flex;flex-direction:column;justify-content:center}
-.side-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.side-title h3{font:600 16px "Space Grotesk";margin:0;letter-spacing:-.4px}
-.side-title span{font-size:10px;color:var(--muted);letter-spacing:.8px}
-.station{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
-.station:first-of-type{border-top:0;padding-top:4px}
-.station-art{width:46px;height:46px;border-radius:10px;object-fit:cover;background:#292825}
-.station-info{min-width:0;flex:1}.station-info b{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.station-info small{font-size:10px;color:var(--muted);display:block;margin-top:3px}
-.station-play{border:1px solid var(--line);background:#ffffff08;width:30px;height:30px;border-radius:50%;font-size:11px}
-.station:hover .station-play{background:var(--red);border-color:var(--red)}
+.side-stack{display:flex;flex-direction:column;gap:18px}
+.side-card{background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:22px}
+.side-title{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.side-title h3{font:700 20px "Space Grotesk";margin:0;letter-spacing:-.4px;color:#fff}
+.side-title span{font-size:12px;font-weight:500;color:var(--muted)}
+#streams-list{display:flex;flex-direction:column;gap:8px}
+.station{display:flex;align-items:center;gap:13px;padding:10px 12px;border-radius:15px;border:1px solid transparent;background:#ffffff04;cursor:pointer;transition:.18s}
+.station:hover{background:#ffffff0b;border-color:#ffffff18}
+.station.active{background:linear-gradient(90deg, rgba(228,75,61,.18), rgba(228,75,61,.06));border-color:rgba(228,75,61,.55);box-shadow:0 8px 24px rgba(228,75,61,.12)}
+.station-art{width:50px;height:50px;border-radius:12px;object-fit:cover;background:#292825;flex-shrink:0}
+.station-info{min-width:0;flex:1}
+.station-info b{font-size:14px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.station.active .station-info b{color:#ff9b91}
+.station-info small{font-size:12px;color:var(--muted);display:block;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.station.active .station-info small{color:#e6c4c0}
+.station-action{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#ffffff0a;display:grid;place-items:center;font-size:13px;flex-shrink:0;transition:.18s}
+.station:hover .station-action{background:var(--red);border-color:var(--red);color:#fff}
+.station.active .station-action{background:rgba(228,75,61,.2);border-color:rgba(228,75,61,.55)}
+.row-eq{height:16px;display:flex;align-items:end;gap:2.5px}
+.row-eq span{width:3px;height:5px;background:#ff8377;border-radius:2px;animation:eq .75s ease-in-out infinite alternate}
+.row-eq span:nth-child(2){animation-delay:.18s}
+.row-eq span:nth-child(3){animation-delay:.35s}
+.row-eq.paused span{animation-play-state:paused;height:5px}
 
-.playerbar{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#141412f2;backdrop-filter:blur(18px);border-top:1px solid #ffffff1c;padding:11px 32px}
-.playerbar-inner{max-width:1296px;margin:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
-.mini-track{display:flex;align-items:center;gap:11px;min-width:0}
-.mini-track img{width:42px;height:42px;object-fit:cover;border-radius:8px;background:#333}
-.mini-track b{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini-track small{font-size:10px;color:var(--muted)}
-.mini-controls{display:flex;align-items:center;gap:14px}
-.mini-controls button{background:transparent;border:0;font-size:14px}
-.mini-controls .play-round{width:38px;height:38px;border-radius:50%;background:white;color:#111;font-size:13px;display:grid;place-items:center}
-.volume{display:flex;justify-content:end;align-items:center;gap:10px;color:#aaa;font-size:11px}.volume input{width:92px;accent-color:var(--red)}
+.playerbar{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#141212f2;backdrop-filter:blur(18px);border-top:1px solid #ffffff1c;padding:12px 28px}
+.playerbar-inner{max-width:1224px;margin:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+.mini-track{display:flex;align-items:center;gap:12px;min-width:0}
+.mini-track img{width:44px;height:44px;object-fit:cover;border-radius:10px;background:#333}
+.mini-track b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini-track small{font-size:11px;color:var(--muted)}
+.mini-controls{display:flex;align-items:center;gap:16px}
+.mini-controls button{background:transparent;border:0;font-size:15px;min-width:40px;min-height:40px;display:grid;place-items:center}
+.mini-controls .play-round{width:42px;height:42px;border-radius:50%;background:white;color:#111;font-size:14px;display:grid;place-items:center}
+.volume{display:flex;justify-content:end;align-items:center;gap:10px;color:#aaa;font-size:12px}.volume input{width:92px;accent-color:var(--red)}
 
-.widget-dock{position:fixed;right:16px;bottom:82px;width:min(350px,calc(100vw - 32px));z-index:9;background:#121210;border:1px solid #ffffff24;border-radius:14px;box-shadow:0 18px 60px #000a;padding:10px;display:none;transition:opacity .12s ease,transform .12s ease,visibility .12s}
+.widget-dock{position:fixed;right:16px;bottom:86px;width:min(350px,calc(100vw - 32px));z-index:9;background:#121210;border:1px solid #ffffff24;border-radius:14px;box-shadow:0 18px 60px #000a;padding:10px;display:none;transition:opacity .12s ease,transform .12s ease,visibility .12s}
 .widget-dock.open{display:block}
 .widget-dock.auto-hidden{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px)}
-.widget-head{display:flex;justify-content:space-between;color:#aaa;font-size:10px;letter-spacing:.8px;padding:2px 4px 8px}
+.widget-head{display:flex;justify-content:space-between;color:#aaa;font-size:11px;padding:2px 4px 8px}
 .widget-dock iframe{border:0;width:100%;height:70px;border-radius:8px}
-.toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-15px);opacity:0;pointer-events:none;background:#262623;border:1px solid #ffffff22;padding:10px 16px;border-radius:10px;font-size:11px;z-index:30;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-15px);opacity:0;pointer-events:none;background:#262623;border:1px solid #ffffff22;padding:10px 16px;border-radius:10px;font-size:12px;z-index:30;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
 
-@media(max-width:900px){.shell{padding:0 18px 82px}.dashboard{grid-template-columns:1fr;max-height:none;gap:12px}.feature{min-height:0}.feature-inner{padding:18px}.feature-content{grid-template-columns:110px 1fr;gap:18px;margin:12px 0}.side-card{padding:14px}}
-@media(max-width:620px){.shell{padding:0 14px 78px}.topbar{height:60px}.station-strip{margin-top:10px;padding:6px 10px}main{padding:12px 0 8px}.feature-content{grid-template-columns:88px 1fr;gap:14px}.cover-wrap{border-radius:12px}.feature-copy h2{font-size:21px}.controls{margin-top:12px}.primary{padding:10px 14px}.playerbar{padding:10px 14px}.playerbar-inner{grid-template-columns:1fr auto;gap:10px}.volume{display:none}}
+@media(max-width:900px){.shell{padding:0 18px 104px}.dashboard{grid-template-columns:1fr;gap:18px}.feature-inner{padding:22px}.feature-content{grid-template-columns:130px 1fr;gap:20px}.side-card{padding:18px}}
+@media(max-width:620px){.shell{padding:0 14px 98px}.topbar{height:64px}.station-strip{margin-top:14px;padding:6px 10px}main{padding:16px 0 12px}.feature-inner{padding:18px;gap:18px}.feature-content{grid-template-columns:96px 1fr;gap:16px}.cover-wrap{border-radius:14px}.feature-copy h2{font-size:23px}.controls{margin-top:16px}.primary{padding:11px 16px}.playerbar{padding:10px 14px}.playerbar-inner{grid-template-columns:1fr auto;gap:10px}.volume{display:none}}
 </style>
 </head>
 <body>
@@ -96,28 +111,28 @@ main{padding:18px 0 12px;flex:1;min-height:0;display:flex;align-items:center}
     <section class="dashboard" id="listen">
       <article class="feature">
         <div class="feature-inner">
-          <div class="feature-top"><span class="tag" id="mode-tag">01 / LIVE RADIO</span><span class="live-pill" id="hero-live"><i></i> LIVE NOW</span></div>
+          <div class="feature-top"><span class="tag" id="mode-tag">Live Radio Broadcast</span><span class="live-pill" id="hero-live"><i></i> Live</span></div>
           <div class="feature-content">
-            <div class="cover-wrap"><img id="hero-cover" src="https://brstatic.broadcast.radio/api/image/e3effe26-1fc3-4077-968f-0e9fe106670d.png?g=center&w=600&h=600&c=true" alt="BEAT North Wales artwork"><span class="cover-stamp">BEAT PLAYER</span></div>
+            <div class="cover-wrap"><img id="hero-cover" src="https://brstatic.broadcast.radio/api/image/e3effe26-1fc3-4077-968f-0e9fe106670d.png?g=center&w=600&h=600&c=true" alt="BEAT North Wales artwork"></div>
             <div class="feature-copy">
-              <div class="eyebrow" id="hero-kicker">LIVE STREAM</div>
               <h2 id="hero-title">BEAT North Wales</h2>
-              <div class="playing-meta"><div class="bars paused" id="eq"><span></span><span></span><span></span><span></span></div><span id="status">Ready when you are · Press play to listen</span></div>
+              <p class="hero-subtitle" id="hero-subtitle">Live Radio</p>
+              <div class="playing-meta"><div class="bars paused" id="eq"><span></span><span></span><span></span><span></span></div><span id="status">Press play to start listening</span></div>
               <div class="controls">
                 <button class="primary" id="hero-play">▶ <span>Listen live</span></button>
-                <button class="icon-btn" id="open-widget" title="Toggle station audio">▣</button>
+                <button class="icon-btn" id="open-widget" title="Toggle stream controls">▣</button>
               </div>
             </div>
           </div>
-          <div class="feature-foot"><span id="feature-foot-left">BEAT NORTH WALES</span><span>ON AIR</span></div>
+          <div class="feature-foot"><span id="feature-foot-left">BEAT Radio Network</span><span id="feature-foot-right">On Air</span></div>
         </div>
       </article>
 
       <aside class="side-stack">
         <div class="side-card">
-          <div class="side-title"><h3>Streams</h3><span>SELECT</span></div>
+          <div class="side-title"><h3>Streams</h3><span id="streams-count">Live stations</span></div>
           <div id="streams-list">
-            <div class="station" data-station="live"><img class="station-art" src="https://brstatic.broadcast.radio/api/image/e3effe26-1fc3-4077-968f-0e9fe106670d.png?g=center&w=200&h=200&c=true" alt=""><div class="station-info"><b>BEAT North Wales</b><small>Live radio · On air</small></div><button class="station-play">▶</button></div>
+            <div class="station active" data-station="live"><img class="station-art" src="https://brstatic.broadcast.radio/api/image/e3effe26-1fc3-4077-968f-0e9fe106670d.png?g=center&w=200&h=200&c=true" alt=""><div class="station-info"><b>BEAT North Wales</b><small>Live radio</small></div><button class="station-action" aria-label="Play BEAT North Wales">▶</button></div>
           </div>
         </div>
       </aside>
@@ -129,18 +144,18 @@ main{padding:18px 0 12px;flex:1;min-height:0;display:flex;align-items:center}
   <div class="playerbar-inner">
     <div class="mini-track">
       <img id="mini-cover" src="https://brstatic.broadcast.radio/api/image/e3effe26-1fc3-4077-968f-0e9fe106670d.png?g=center&w=200&h=200&c=true" alt="">
-      <div style="min-width:0"><b id="mini-title">BEAT North Wales</b><small id="mini-sub">Live radio · On air</small></div>
+      <div style="min-width:0"><b id="mini-title">BEAT North Wales</b><small id="mini-sub">Live radio</small></div>
     </div>
     <div class="mini-controls">
       <button class="play-round" id="mini-play">▶</button>
-      <button id="mini-next" title="Next show">⏭</button>
+      <button id="mini-next" title="Next station">⏭</button>
     </div>
-    <div class="volume"><span>VOL</span><input id="volume" type="range" min="0" max="1" step=".01" value=".8"><span id="volume-label">80%</span></div>
+    <div class="volume"><span>Volume</span><input id="volume" type="range" min="0" max="1" step=".01" value=".8"><span id="volume-label">80%</span></div>
   </div>
 </div>
 
 <div class="widget-dock" id="widget-dock">
-  <div class="widget-head"><span>NOW PLAYING FEED</span><button id="close-widget" style="border:0;background:none;color:#aaa">✕</button></div>
+  <div class="widget-head"><span>Stream player</span><button id="close-widget" style="border:0;background:none;color:#aaa">✕</button></div>
   <div id="widget-slot"></div>
 </div>
 <div class="toast" id="toast"></div>
@@ -171,8 +186,15 @@ main{padding:18px 0 12px;flex:1;min-height:0;display:flex;align-items:center}
   let latestShowKey = "";
   let latestShowStamp = "";
   function escapeHtml(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-  function setPlaying(value,status){playing=value;$("eq").classList.toggle("paused",!value);$("hero-play").innerHTML=(value?"Ⅱ":"▶")+` <span>${value?"Pause":"Listen live"}</span>`;$("mini-play").textContent=value?"Ⅱ":"▶";if(status)$("status").textContent=status}
-  function normalize(item,category){return {key:item.key||item.url||"",name:item.name||item.title||"Untitled show",picture:item.pictures?.large||item.pictures?.medium||item.picture||ART,category,owner:item.user?.name||item.owner?.name||"BEAT",url:item.url||"",duration:item.audio_length||0}}
+  function setPlaying(value,status){
+    playing=value;
+    $("eq").classList.toggle("paused",!value);
+    $("hero-play").innerHTML=(value?"Ⅱ":"▶")+` <span>${value?"Pause":"Listen live"}</span>`;
+    $("mini-play").textContent=value?"Ⅱ":"▶";
+    if(status)$("status").textContent=status;
+    renderStreamsList();
+  }
+  function normalize(item,category){return {key:item.key||item.url||"",name:item.name||item.title||"Untitled station",picture:item.pictures?.large||item.pictures?.medium||item.picture||ART,category,owner:item.user?.name||item.owner?.name||"BEAT",url:item.url||"",duration:item.audio_length||0}}
 
   function setActiveStream(key){
     document.querySelectorAll("[data-stream-key]").forEach(el=>el.classList.toggle("active",el.dataset.streamKey===key));
@@ -189,8 +211,19 @@ main{padding:18px 0 12px;flex:1;min-height:0;display:flex;align-items:center}
     const showPillsHtml = shows.map(s=>`<button class="pill-station ${activeKey===s.key?"active":""}" data-stream-key="${escapeHtml(s.key)}"><img src="${escapeHtml(s.picture)}" alt=""><span>${escapeHtml(s.name)}</span></button>`).join("");
     stripList.innerHTML = livePillHtml + showPillsHtml;
 
-    const liveSideHtml = `<div class="station ${activeKey==="live"?"active":""}" data-station="live"><img class="station-art" src="${escapeHtml(ART)}" alt=""><div class="station-info"><b>BEAT North Wales</b><small>Live radio · On air</small></div><button class="station-play">▶</button></div>`;
-    const showSideHtml = shows.map(s=>`<div class="station ${activeKey===s.key?"active":""}" data-stream-key="${escapeHtml(s.key)}"><img class="station-art" src="${escapeHtml(s.picture)}" alt=""><div class="station-info"><b>${escapeHtml(s.name)}</b><small>${escapeHtml(s.owner)} · On air</small></div><button class="station-play">▶</button></div>`).join("");
+    const getActionHtml = (isActive, label) => {
+      if(isActive){
+        return `<button class="station-action" aria-label="${escapeHtml(label)}"><span class="row-eq ${playing?"":"paused"}"><span></span><span></span><span></span></span></button>`;
+      }
+      return `<button class="station-action" aria-label="Play ${escapeHtml(label)}">▶</button>`;
+    };
+
+    const liveSideHtml = `<div class="station ${activeKey==="live"?"active":""}" data-station="live"><img class="station-art" src="${escapeHtml(ART)}" alt=""><div class="station-info"><b>BEAT North Wales</b><small>${activeKey==="live" && playing ? "Now playing" : "Live radio"}</small></div>${getActionHtml(activeKey==="live","BEAT North Wales")}</div>`;
+    const showSideHtml = shows.map(s=>{
+      const isRowActive = activeKey===s.key;
+      const metaText = isRowActive && playing ? "Now playing" : "Live radio";
+      return `<div class="station ${isRowActive?"active":""}" data-stream-key="${escapeHtml(s.key)}"><img class="station-art" src="${escapeHtml(s.picture)}" alt=""><div class="station-info"><b>${escapeHtml(s.name)}</b><small>${escapeHtml(metaText)}</small></div>${getActionHtml(isRowActive,s.name)}</div>`;
+    }).join("");
     sideList.innerHTML = liveSideHtml + showSideHtml;
 
     document.querySelectorAll('[data-station="live"]').forEach(el=>el.addEventListener("click",()=>playLive()));
@@ -213,10 +246,11 @@ main{padding:18px 0 12px;flex:1;min-height:0;display:flex;align-items:center}
     if($("mini-cover").src !== updatedShow.picture)$("mini-cover").src = updatedShow.picture;
     if($("hero-title").textContent !== updatedShow.name)$("hero-title").textContent = updatedShow.name;
     if($("mini-title").textContent !== updatedShow.name)$("mini-title").textContent = updatedShow.name;
+    $("hero-subtitle").textContent = "Live Radio";
     if(prevSignature !== nextSignature){
       delete randomizedShowsMap[updatedShow.key];
       loadMix(updatedShow, playing);
-      notify("Updated show stream & artwork");
+      notify("Updated station stream & artwork");
     }
   }
 
@@ -238,7 +272,7 @@ main{padding:18px 0 12px;flex:1;min-height:0;display:flex;align-items:center}
   async function fetchShows({quiet=false}={}){
     if(catalogueRefreshing)return;
     catalogueRefreshing=true;
-    if(!quiet && !shows.length)$("status").textContent="Loading BEAT streams…";
+    if(!quiet && !shows.length)$("status").textContent="Loading streams…";
     try{
       const results=await Promise.all(API_FEEDS.map(async feed=>{
         try{return await fetchFeedPages(feed)}
@@ -271,12 +305,12 @@ main{padding:18px 0 12px;flex:1;min-height:0;display:flex;align-items:center}
         }
       }
       if(!quiet){
-        if(mode==="live")$("status").textContent="Ready when you are · Press play to listen";
+        if(mode==="live")$("status").textContent="Press play to start listening";
       }
     }catch(error){
       console.warn("Could not refresh station catalogue:",error);
       if(!shows.length)shows=fallback;
-      if(mode==="live")$("status").textContent="Ready when you are · Press play to listen";
+      if(mode==="live")$("status").textContent="Press play to start listening";
     }finally{catalogueRefreshing=false}
   }
 
@@ -290,8 +324,9 @@ main{padding:18px 0 12px;flex:1;min-height:0;display:flex;align-items:center}
     clearTimeout(widgetHideTimer);
     audio.pause();audio.src="";
     setActiveStream(show.key);
+    renderStreamsList();
     $("widget-dock").classList.remove("auto-hidden");
-    $("hero-cover").src=show.picture;$("mini-cover").src=show.picture;$("hero-title").textContent=show.name;$("mini-title").textContent=show.name;$("mini-sub").textContent="On air";$("hero-kicker").textContent=show.owner.toUpperCase();$("mode-tag").textContent="02 / STREAM";$("hero-live").innerHTML='<i></i> ON AIR';$("feature-foot-left").textContent=show.name.toUpperCase();$("status").textContent="Connecting to stream…";$("widget-dock").classList.add("open");
+    $("hero-cover").src=show.picture;$("mini-cover").src=show.picture;$("hero-title").textContent=show.name;$("mini-title").textContent=show.name;$("mini-sub").textContent="Live radio";$("hero-subtitle").textContent="Live Radio";$("mode-tag").textContent="Live Radio Broadcast";$("hero-live").innerHTML='<i></i> Live';$("feature-foot-left").textContent="BEAT Radio Network";$("feature-foot-right").textContent="On Air";$("status").textContent="Connecting to station…";$("widget-dock").classList.add("open");
     const token=++widgetLoadToken;
     $("widget-slot").innerHTML=`<iframe title="BEAT station player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" src="${getEmbedUrl(show)}"></iframe>`;
     const frame=$("widget-slot").querySelector("iframe");
@@ -300,10 +335,10 @@ main{padding:18px 0 12px;flex:1;min-height:0;display:flex;align-items:center}
         const instance=Mixcloud.PlayerWidget(frame);
         instance.ready.then(()=>{
           if(token!==widgetLoadToken)return;
-          widget=instance;widgetReady=true;$("status").textContent="Station ready · tuning in";
+          widget=instance;widgetReady=true;$("status").textContent="Tuning into station…";
           if(instance.events?.play?.on)instance.events.play.on(()=>onStationPlaying(token));
-          if(instance.events?.pause?.on)instance.events.pause.on(()=>{if(token===widgetLoadToken)setPlaying(false,"Station paused")});
-          if(instance.events?.ended?.on)instance.events.ended.on(()=>{if(token===widgetLoadToken)setPlaying(false,"Show ended")});
+          if(instance.events?.pause?.on)instance.events.pause.on(()=>{if(token===widgetLoadToken)setPlaying(false,"Paused")});
+          if(instance.events?.ended?.on)instance.events.ended.on(()=>{if(token===widgetLoadToken)setPlaying(false,"Stream ended")});
           if(autoplay){
             if(!simOffsetApplied)randomStart(instance,show.key,token);
             else playWithMobileNudge(instance,token).then(()=>onStationPlaying(token)).catch(()=>setPlaying(false,"Tap play to start listening"));
@@ -311,13 +346,13 @@ main{padding:18px 0 12px;flex:1;min-height:0;display:flex;align-items:center}
         }).catch(()=>{$("status").textContent="Use the station controls to start listening."})
       }catch(e){console.warn(e);$("status").textContent="Station player could not initialise."}
     }else{$("status").textContent="Use the station controls to start listening."}
-    if(!autoplay)setPlaying(false,"Station ready to play");
+    if(!autoplay)setPlaying(false,"Ready to play");
     syncMini();
   }
 
   function onStationPlaying(token){
     if(token!==widgetLoadToken||mode!=="mix")return;
-    setPlaying(true,"On air");
+    setPlaying(true,"Streaming live radio");
     clearTimeout(widgetHideTimer);
     widgetHideTimer=setTimeout(()=>{
       if(token===widgetLoadToken&&playing){$("widget-dock").classList.add("auto-hidden");$("widget-dock").classList.add("open")}
@@ -371,14 +406,15 @@ main{padding:18px 0 12px;flex:1;min-height:0;display:flex;align-items:center}
     if(audio.src !== LIVE_URL)audio.src=LIVE_URL;
     audio.volume=volume;
     setActiveStream("live");
-    $("hero-cover").src=ART;$("mini-cover").src=ART;$("hero-title").textContent="BEAT North Wales";$("mini-title").textContent="BEAT North Wales";$("mini-sub").textContent="Live radio · On air";$("hero-kicker").textContent="LIVE STREAM";$("mode-tag").textContent="01 / LIVE RADIO";$("hero-live").innerHTML='<i></i> LIVE NOW';$("feature-foot-left").textContent="BEAT NORTH WALES";
-    setPlaying(true,"Live on air · Streaming now");
+    renderStreamsList();
+    $("hero-cover").src=ART;$("mini-cover").src=ART;$("hero-title").textContent="BEAT North Wales";$("mini-title").textContent="BEAT North Wales";$("mini-sub").textContent="Live radio";$("hero-subtitle").textContent="Live Radio";$("mode-tag").textContent="Live Radio Broadcast";$("hero-live").innerHTML='<i></i> Live';$("feature-foot-left").textContent="BEAT Radio Network";$("feature-foot-right").textContent="On Air";
+    setPlaying(true,"Streaming live radio");
     audio.play().catch(()=>{setPlaying(false,"Tap play to start the live stream")});syncMini();
   }
 
-  function syncMini(){$("mini-sub").textContent=mode==="live"?"Live radio · On air":"On air"}
-  function pauseCurrent(){if(mode==="live"){audio.pause();setPlaying(false,"Paused · BEAT North Wales")}else if(widget){widget.pause();setPlaying(false,"Paused")}else setPlaying(false,"Paused")}
-  function togglePlay(){if(playing){pauseCurrent();return}if(mode==="live"){if(!audio.src)audio.src=LIVE_URL;audio.volume=volume;setPlaying(true,"Live on air · Streaming now");audio.play().catch(()=>{})}else if(widget){if(!simOffsetApplied)randomStart(widget,activeShow?.key,widgetLoadToken);else playWithMobileNudge(widget,widgetLoadToken).then(()=>setPlaying(true,"On air")).catch(()=>{})}else if(activeShow)loadMix(activeShow,true)}
+  function syncMini(){$("mini-sub").textContent="Live radio"}
+  function pauseCurrent(){if(mode==="live"){audio.pause();setPlaying(false,"Paused")}else if(widget){widget.pause();setPlaying(false,"Paused")}else setPlaying(false,"Paused")}
+  function togglePlay(){if(playing){pauseCurrent();return}if(mode==="live"){if(!audio.src)audio.src=LIVE_URL;audio.volume=volume;setPlaying(true,"Streaming live radio");audio.play().catch(()=>{})}else if(widget){if(!simOffsetApplied)randomStart(widget,activeShow?.key,widgetLoadToken);else playWithMobileNudge(widget,widgetLoadToken).then(()=>setPlaying(true,"Streaming live radio")).catch(()=>{})}else if(activeShow)loadMix(activeShow,true)}
   function nextMix(){if(!shows.length)return;const idx=shows.findIndex(s=>s.key===activeShow?.key);const next=shows[(idx+1)%shows.length];loadMix(next,true)}
 
   $("hero-play").addEventListener("click",togglePlay);$("mini-play").addEventListener("click",togglePlay);$("mini-next").addEventListener("click",nextMix);
@@ -387,8 +423,8 @@ main{padding:18px 0 12px;flex:1;min-height:0;display:flex;align-items:center}
   $("strip-next").addEventListener("click",()=>$("station-strip-list").scrollBy({left:220,behavior:"smooth"}));
   document.querySelectorAll('[data-station="live"]').forEach(el=>el.addEventListener("click",()=>playLive()));
   $("volume").addEventListener("input",e=>{volume=Number(e.target.value);audio.volume=volume;$("volume-label").textContent=Math.round(volume*100)+"%";if(widget&&typeof widget.setVolume==="function")widget.setVolume(volume).catch(()=>{})});
-  audio.addEventListener("playing",()=>{if(mode==="live")setPlaying(true,"Live on air · Streaming now")});audio.addEventListener("pause",()=>{if(mode==="live"&&audio.src)setPlaying(false,"Paused · BEAT North Wales")});audio.addEventListener("waiting",()=>{if(mode==="live")setPlaying(false,"Buffering live audio…")});audio.addEventListener("error",()=>{if(mode==="live")setPlaying(false,"Live stream unavailable · Try again shortly")});
-  window.addEventListener("message",event=>{if(!event.origin.includes("mixcloud.com")||mode!=="mix")return;let data=event.data;try{if(typeof data==="string")data=JSON.parse(data)}catch{return}const type=data?.type||data?.event;if(type==="play")onStationPlaying(widgetLoadToken);else if(type==="progress"){if(!playing)setPlaying(true,"On air")}if(type==="pause"||type==="ended")setPlaying(false,"Paused")});
+  audio.addEventListener("playing",()=>{if(mode==="live")setPlaying(true,"Streaming live radio")});audio.addEventListener("pause",()=>{if(mode==="live"&&audio.src)setPlaying(false,"Paused")});audio.addEventListener("waiting",()=>{if(mode==="live")setPlaying(false,"Buffering audio…")});audio.addEventListener("error",()=>{if(mode==="live")setPlaying(false,"Stream unavailable · Try again shortly")});
+  window.addEventListener("message",event=>{if(!event.origin.includes("mixcloud.com")||mode!=="mix")return;let data=event.data;try{if(typeof data==="string")data=JSON.parse(data)}catch{return}const type=data?.type||data?.event;if(type==="play")onStationPlaying(widgetLoadToken);else if(type==="progress"){if(!playing)setPlaying(true,"Streaming live radio")}if(type==="pause"||type==="ended")setPlaying(false,"Paused")});
   renderStreamsList();
   fetchShows();
   window.setInterval(()=>fetchShows({quiet:true}),CATALOGUE_REFRESH_MS);
