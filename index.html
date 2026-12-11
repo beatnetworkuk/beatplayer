@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e0e0d">
-<title>BEAT — Radio for the restless</title>
+<title>BEAT Player</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0e0e0d;--panel:#161614;--panel2:#1d1d1a;--line:#ffffff14;--muted:#989890;--text:#f5f4ef;--red:#e44b3d;--red2:#ff6b5b;--radius:18px}
 *{box-sizing:border-box}html,body{height:100%;overflow:hidden}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;height:100vh;display:flex;flex-direction:column}button,input{font:inherit}button{cursor:pointer;color:inherit}a{color:inherit;text-decoration:none}
 .shell{max-width:1360px;width:100%;margin:0 auto;padding:0 32px;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:84px}
-.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);flex-shrink:0}
-.brand{display:flex;align-items:center;height:100%}
+.topbar{height:68px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);flex-shrink:0}
+.brand{display:flex;align-items:center;justify-content:center;height:100%}
 .brand-logo{height:38px;width:auto;max-width:none;display:block;border-radius:8px;object-fit:contain}
 .live-pill{border:1px solid #e44b3d55;color:#ff8b80;background:#e44b3d14;padding:6px 12px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:1.1px;display:inline-flex;align-items:center;gap:6px}
 .live-pill i{width:6px;height:6px;background:var(--red);border-radius:50%;box-shadow:0 0 10px var(--red)}
@@ -105,7 +105,6 @@ main{padding:18px 0 12px;flex:1;min-height:0;display:flex;align-items:center}
               <div class="playing-meta"><div class="bars paused" id="eq"><span></span><span></span><span></span><span></span></div><span id="status">Ready when you are · Press play to listen</span></div>
               <div class="controls">
                 <button class="primary" id="hero-play">▶ <span>Listen live</span></button>
-                <button class="secondary" id="back-live" hidden>↶ Back to live</button>
                 <button class="icon-btn" id="open-widget" title="Toggle station audio">▣</button>
               </div>
             </div>
@@ -133,7 +132,6 @@ main{padding:18px 0 12px;flex:1;min-height:0;display:flex;align-items:center}
       <div style="min-width:0"><b id="mini-title">BEAT North Wales</b><small id="mini-sub">Live radio · On air</small></div>
     </div>
     <div class="mini-controls">
-      <button id="mini-back" title="Back to live">↶</button>
       <button class="play-round" id="mini-play">▶</button>
       <button id="mini-next" title="Next show">⏭</button>
     </div>
@@ -292,7 +290,7 @@ main{padding:18px 0 12px;flex:1;min-height:0;display:flex;align-items:center}
     audio.pause();audio.src="";
     setActiveStream(show.key);
     $("widget-dock").classList.remove("auto-hidden");
-    $("hero-cover").src=show.picture;$("mini-cover").src=show.picture;$("hero-title").textContent=show.name;$("mini-title").textContent=show.name;$("mini-sub").textContent="On air";$("hero-kicker").textContent=show.owner.toUpperCase();$("mode-tag").textContent="02 / STREAM";$("hero-live").innerHTML='<i></i> ON AIR';$("feature-foot-left").textContent=show.name.toUpperCase();$("back-live").hidden=false;$("status").textContent="Connecting to stream…";$("widget-dock").classList.add("open");
+    $("hero-cover").src=show.picture;$("mini-cover").src=show.picture;$("hero-title").textContent=show.name;$("mini-title").textContent=show.name;$("mini-sub").textContent="On air";$("hero-kicker").textContent=show.owner.toUpperCase();$("mode-tag").textContent="02 / STREAM";$("hero-live").innerHTML='<i></i> ON AIR';$("feature-foot-left").textContent=show.name.toUpperCase();$("status").textContent="Connecting to stream…";$("widget-dock").classList.add("open");
     const token=++widgetLoadToken;
     $("widget-slot").innerHTML=`<iframe title="BEAT station player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" src="${getEmbedUrl(show)}"></iframe>`;
     const frame=$("widget-slot").querySelector("iframe");
@@ -307,7 +305,7 @@ main{padding:18px 0 12px;flex:1;min-height:0;display:flex;align-items:center}
           if(instance.events?.ended?.on)instance.events.ended.on(()=>{if(token===widgetLoadToken)setPlaying(false,"Show ended")});
           if(autoplay){
             if(!simOffsetApplied)randomStart(instance,show.key,token);
-            else instance.play().then(()=>onStationPlaying(token)).catch(()=>setPlaying(false,"Tap play to start listening"));
+            else playWithMobileNudge(instance,token).then(()=>onStationPlaying(token)).catch(()=>setPlaying(false,"Tap play to start listening"));
           }
         }).catch(()=>{$("status").textContent="Use the station controls to start listening."})
       }catch(e){console.warn(e);$("status").textContent="Station player could not initialise."}
@@ -316,13 +314,15 @@ main{padding:18px 0 12px;flex:1;min-height:0;display:flex;align-items:center}
     syncMini();
   }
 
-  function onStationPlaying(token){
-    if(token!==widgetLoadToken||mode!=="mix")return;
-    setPlaying(true,"Live station · On air");
-    clearTimeout(widgetHideTimer);
-    widgetHideTimer=setTimeout(()=>{
-      if(token===widgetLoadToken&&playing){$("widget-dock").classList.add("auto-hidden");$("widget-dock").classList.add("open")}
-    },WIDGET_HIDE_DELAY_MS);
+  async function playWithMobileNudge(instance,token){
+    if(!instance||token!==widgetLoadToken)return;
+    await instance.play();
+    await new Promise(resolve=>setTimeout(resolve,350));
+    if(token!==widgetLoadToken)return;
+    try{await instance.pause()}catch(_){}
+    await new Promise(resolve=>setTimeout(resolve,250));
+    if(token!==widgetLoadToken)return;
+    await instance.play();
   }
 
   async function randomStart(instance,key,token){
@@ -330,7 +330,7 @@ main{padding:18px 0 12px;flex:1;min-height:0;display:flex;align-items:center}
     simStartPending=true;
     try{
       if(typeof instance.setVolume==="function")await Promise.resolve(instance.setVolume(0)).catch(()=>{});
-      await instance.play();
+      await playWithMobileNudge(instance,token);
       if(token!==widgetLoadToken)return;
       await new Promise(resolve=>setTimeout(resolve,STATION_START_DELAY_MS));
       if(token!==widgetLoadToken)return;
@@ -350,7 +350,7 @@ main{padding:18px 0 12px;flex:1;min-height:0;display:flex;align-items:center}
     }catch(error){
       console.warn("Station start/seek failed:",error);
       if(token===widgetLoadToken){
-        try{if(typeof instance.setVolume==="function")await Promise.resolve(instance.setVolume(volume)).catch(()=>{});await instance.play();onStationPlaying(token)}
+        try{if(typeof instance.setVolume==="function")await Promise.resolve(instance.setVolume(volume)).catch(()=>{});await playWithMobileNudge(instance,token);onStationPlaying(token)}
         catch(_){setPlaying(false,"Tap play to start listening")}
       }
     }finally{if(token===widgetLoadToken)simStartPending=false}
@@ -361,17 +361,17 @@ main{padding:18px 0 12px;flex:1;min-height:0;display:flex;align-items:center}
     if(audio.src !== LIVE_URL)audio.src=LIVE_URL;
     audio.volume=volume;
     setActiveStream("live");
-    $("hero-cover").src=ART;$("mini-cover").src=ART;$("hero-title").textContent="BEAT North Wales";$("mini-title").textContent="BEAT North Wales";$("mini-sub").textContent="Live radio · On air";$("hero-kicker").textContent="LIVE STREAM";$("mode-tag").textContent="01 / LIVE RADIO";$("hero-live").innerHTML='<i></i> LIVE NOW';$("feature-foot-left").textContent="BEAT NORTH WALES";$("back-live").hidden=true;
+    $("hero-cover").src=ART;$("mini-cover").src=ART;$("hero-title").textContent="BEAT North Wales";$("mini-title").textContent="BEAT North Wales";$("mini-sub").textContent="Live radio · On air";$("hero-kicker").textContent="LIVE STREAM";$("mode-tag").textContent="01 / LIVE RADIO";$("hero-live").innerHTML='<i></i> LIVE NOW';$("feature-foot-left").textContent="BEAT NORTH WALES";
     setPlaying(true,"Live on air · Streaming now");
     audio.play().catch(()=>{setPlaying(false,"Tap play to start the live stream")});syncMini();
   }
 
   function syncMini(){$("mini-sub").textContent=mode==="live"?"Live radio · On air":"On air"}
   function pauseCurrent(){if(mode==="live"){audio.pause();setPlaying(false,"Paused · BEAT North Wales")}else if(widget){widget.pause();setPlaying(false,"Paused")}else setPlaying(false,"Paused")}
-  function togglePlay(){if(playing){pauseCurrent();return}if(mode==="live"){if(!audio.src)audio.src=LIVE_URL;audio.volume=volume;setPlaying(true,"Live on air · Streaming now");audio.play().catch(()=>{})}else if(widget){if(!simOffsetApplied)randomStart(widget,activeShow?.key,widgetLoadToken);else widget.play().then(()=>setPlaying(true,"On air")).catch(()=>{})}else if(activeShow)loadMix(activeShow,true)}
+  function togglePlay(){if(playing){pauseCurrent();return}if(mode==="live"){if(!audio.src)audio.src=LIVE_URL;audio.volume=volume;setPlaying(true,"Live on air · Streaming now");audio.play().catch(()=>{})}else if(widget){if(!simOffsetApplied)randomStart(widget,activeShow?.key,widgetLoadToken);else playWithMobileNudge(widget,widgetLoadToken).then(()=>setPlaying(true,"On air")).catch(()=>{})}else if(activeShow)loadMix(activeShow,true)}
   function nextMix(){if(!shows.length)return;const idx=shows.findIndex(s=>s.key===activeShow?.key);const next=shows[(idx+1)%shows.length];loadMix(next,true)}
 
-  $("hero-play").addEventListener("click",togglePlay);$("mini-play").addEventListener("click",togglePlay);$("mini-back").addEventListener("click",playLive);$("back-live").addEventListener("click",playLive);$("mini-next").addEventListener("click",nextMix);
+  $("hero-play").addEventListener("click",togglePlay);$("mini-play").addEventListener("click",togglePlay);$("mini-next").addEventListener("click",nextMix);
   $("open-widget").addEventListener("click",()=>{const dock=$("widget-dock");dock.classList.remove("auto-hidden");dock.classList.toggle("open")});$("close-widget").addEventListener("click",()=>$("widget-dock").classList.remove("open"));
   $("strip-prev").addEventListener("click",()=>$("station-strip-list").scrollBy({left:-220,behavior:"smooth"}));
   $("strip-next").addEventListener("click",()=>$("station-strip-list").scrollBy({left:220,behavior:"smooth"}));
