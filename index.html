@@ -47,6 +47,17 @@ main{padding:24px 0 16px}
 .secondary,.icon-btn{background:#ffffff0c;border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:13px;font-weight:500}
 .secondary:hover,.icon-btn:hover{background:#ffffff18}
 .feature-foot{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#9f9a95;font-size:12px}
+.foot-right{display:flex;align-items:center;gap:10px}
+.stream-dropdown{display:none;position:relative;align-items:center}
+.stream-dropdown.active{display:inline-flex}
+.stream-dropdown-toggle{display:inline-flex;align-items:center;gap:5px;background:#ffffff08;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:600;color:#cfc9c4;transition:.18s}
+.stream-dropdown-toggle:hover{background:#ffffff14;color:#fff}
+.stream-dropdown-chevron{transition:transform .2s ease;font-size:10px;color:var(--muted)}
+.stream-dropdown.open .stream-dropdown-chevron{transform:rotate(180deg);color:#ff948a}
+.stream-dropdown-panel{display:none;position:absolute;right:0;top:calc(100% + 6px);width:120px;z-index:20;background:#141212f5;border:1px solid #ffffff24;border-radius:10px;padding:4px;box-shadow:0 12px 28px #000b}
+.stream-dropdown.open .stream-dropdown-panel{display:block}
+.embedded-stream-frame{width:100%;border-radius:7px;overflow:hidden;border:1px solid #ffffff16;background:#0e0d0d}
+.embedded-stream-frame iframe{display:block;border:0;width:100%;height:44px}
 
 .side-stack{display:flex;flex-direction:column;gap:18px}
 .side-card{background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:22px}
@@ -82,11 +93,6 @@ main{padding:24px 0 16px}
 .mini-controls .play-round{width:42px;height:42px;border-radius:50%;background:white;color:#111;font-size:14px;display:grid;place-items:center}
 .volume{display:flex;justify-content:end;align-items:center;gap:10px;color:#aaa;font-size:12px}.volume input{width:92px;accent-color:var(--red)}
 
-.widget-dock{position:fixed;right:16px;bottom:86px;width:min(350px,calc(100vw - 32px));z-index:9;background:#121210;border:1px solid #ffffff24;border-radius:14px;box-shadow:0 18px 60px #000a;padding:10px;display:none;transition:opacity .12s ease,transform .12s ease,visibility .12s}
-.widget-dock.open{display:block}
-.widget-dock.auto-hidden{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px)}
-.widget-head{display:flex;justify-content:space-between;color:#aaa;font-size:11px;padding:2px 4px 8px}
-.widget-dock iframe{border:0;width:100%;height:70px;border-radius:8px}
 .toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-15px);opacity:0;pointer-events:none;background:#262623;border:1px solid #ffffff22;padding:10px 16px;border-radius:10px;font-size:12px;z-index:30;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
 
 @media(max-width:900px){.shell{padding:0 18px 104px}.dashboard{grid-template-columns:1fr;gap:18px}.feature-inner{padding:22px}.feature-content{grid-template-columns:130px 1fr;gap:20px}.side-card{padding:18px}}
@@ -120,11 +126,24 @@ main{padding:24px 0 16px}
               <div class="playing-meta"><div class="bars paused" id="eq"><span></span><span></span><span></span><span></span></div><span id="status">Press play to start listening</span></div>
               <div class="controls">
                 <button class="primary" id="hero-play">▶ <span>Listen live</span></button>
-                <button class="icon-btn" id="open-widget" title="Toggle stream controls">▣</button>
               </div>
             </div>
           </div>
-          <div class="feature-foot"><span id="feature-foot-left">BEAT Radio Network</span><span id="feature-foot-right">On Air</span></div>
+          <div class="feature-foot">
+            <span id="feature-foot-left">BEAT Radio Network</span>
+            <div class="foot-right">
+              <div class="stream-dropdown" id="embedded-stream-bar">
+                <button type="button" class="stream-dropdown-toggle" id="stream-dropdown-toggle" aria-expanded="false" aria-controls="widget-slot">
+                  <span>Source</span>
+                  <span class="stream-dropdown-chevron">▾</span>
+                </button>
+                <div class="stream-dropdown-panel" id="stream-dropdown-panel">
+                  <div class="embedded-stream-frame" id="widget-slot"></div>
+                </div>
+              </div>
+              <span id="feature-foot-right">On Air</span>
+            </div>
+          </div>
         </div>
       </article>
 
@@ -154,10 +173,6 @@ main{padding:24px 0 16px}
   </div>
 </div>
 
-<div class="widget-dock" id="widget-dock">
-  <div class="widget-head"><span>Stream player</span><button id="close-widget" style="border:0;background:none;color:#aaa">✕</button></div>
-  <div id="widget-slot"></div>
-</div>
 <div class="toast" id="toast"></div>
 <audio id="live-audio" preload="none" crossorigin="anonymous"></audio>
 <script src="https://widget.mixcloud.com/media/js/widgetApi.js"></script>
@@ -171,7 +186,8 @@ main{padding:24px 0 16px}
   ];
   const CATALOGUE_REFRESH_MS = 5 * 60 * 1000;
   const STATION_START_DELAY_MS = 700;
-  const WIDGET_HIDE_DELAY_MS = 100;
+  // Epoch anchor: Friday 11 December 2026 00:00:00 UTC
+  const BROADCAST_EPOCH_MS = Date.UTC(2026, 11, 11, 0, 0, 0);
   const fallback = [
     {key:"/beatdancedigital/beat-dance/",name:"BEAT Dance Show",picture:ART,category:"dance",owner:"BEAT Dance"}
   ];
@@ -182,10 +198,24 @@ main{padding:24px 0 16px}
   let widgetLoadToken=0, volume=.8, toastTimer;
   let simOffsetApplied=false, simStartPending=false, catalogueRefreshing=false;
   const randomizedShowsMap = Object.create(null);
-  let widgetHideTimer = null;
   let latestShowKey = "";
   let latestShowStamp = "";
+  let peekTimer = null;
   function escapeHtml(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+  function setDropdownOpen(isOpen){
+    const bar = $("embedded-stream-bar");
+    const toggle = $("stream-dropdown-toggle");
+    if(!bar || !toggle)return;
+    bar.classList.toggle("open", Boolean(isOpen));
+    toggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
+  }
+  function peekDropdownBriefly(durationMs=1100){
+    clearTimeout(peekTimer);
+    setDropdownOpen(true);
+    peekTimer=setTimeout(()=>{
+      setDropdownOpen(false);
+    },durationMs);
+  }
   function setPlaying(value,status){
     playing=value;
     $("eq").classList.toggle("paused",!value);
@@ -314,19 +344,20 @@ main{padding:24px 0 16px}
     }finally{catalogueRefreshing=false}
   }
 
-  function getEmbedUrl(show){return "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&mini=1&light=1&autoplay=0&feed="+encodeURIComponent(show.key)}
+  function getEmbedUrl(show){return "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&mini=1&light=0&autoplay=0&feed="+encodeURIComponent(show.key)}
 
   function loadMix(show,autoplay=true){
     if(!show)return;
     mode="mix";activeShow=show;playing=false;widgetReady=false;widget=null;
     delete randomizedShowsMap[show.key];
     simOffsetApplied=false;simStartPending=false;
-    clearTimeout(widgetHideTimer);
+    clearTimeout(peekTimer);
     audio.pause();audio.src="";
     setActiveStream(show.key);
     renderStreamsList();
-    $("widget-dock").classList.remove("auto-hidden");
-    $("hero-cover").src=show.picture;$("mini-cover").src=show.picture;$("hero-title").textContent=show.name;$("mini-title").textContent=show.name;$("mini-sub").textContent="Live radio";$("hero-subtitle").textContent="Live Radio";$("mode-tag").textContent="Live Radio Broadcast";$("hero-live").innerHTML='<i></i> Live';$("feature-foot-left").textContent="BEAT Radio Network";$("feature-foot-right").textContent="On Air";$("status").textContent="Connecting to station…";$("widget-dock").classList.add("open");
+    $("hero-cover").src=show.picture;$("mini-cover").src=show.picture;$("hero-title").textContent=show.name;$("mini-title").textContent=show.name;$("mini-sub").textContent="Live radio";$("hero-subtitle").textContent="Live Radio";$("mode-tag").textContent="Live Radio Broadcast";$("hero-live").innerHTML='<i></i> Live';$("feature-foot-left").textContent="BEAT Radio Network";$("feature-foot-right").textContent="On Air";$("status").textContent="Connecting to station…";$("embedded-stream-bar").classList.add("active");
+    if(autoplay)peekDropdownBriefly(1200);
+    else setDropdownOpen(false);
     const token=++widgetLoadToken;
     $("widget-slot").innerHTML=`<iframe title="BEAT station player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" src="${getEmbedUrl(show)}"></iframe>`;
     const frame=$("widget-slot").querySelector("iframe");
@@ -346,17 +377,17 @@ main{padding:24px 0 16px}
         }).catch(()=>{$("status").textContent="Use the station controls to start listening."})
       }catch(e){console.warn(e);$("status").textContent="Station player could not initialise."}
     }else{$("status").textContent="Use the station controls to start listening."}
-    if(!autoplay)setPlaying(false,"Ready to play");
+    if(!autoplay)setPlaying(false,"Station ready to play");
     syncMini();
   }
 
   function onStationPlaying(token){
     if(token!==widgetLoadToken||mode!=="mix")return;
     setPlaying(true,"Streaming live radio");
-    clearTimeout(widgetHideTimer);
-    widgetHideTimer=setTimeout(()=>{
-      if(token===widgetLoadToken&&playing){$("widget-dock").classList.add("auto-hidden");$("widget-dock").classList.add("open")}
-    },WIDGET_HIDE_DELAY_MS);
+    clearTimeout(peekTimer);
+    peekTimer=setTimeout(()=>{
+      if(token===widgetLoadToken&&playing)setDropdownOpen(false);
+    },1100);
   }
 
   async function playWithMobileNudge(instance,token){
@@ -370,6 +401,17 @@ main{padding:24px 0 16px}
     await instance.play();
   }
 
+  function getClockLoopOffset(durationSeconds, fallbackDurationSeconds=0){
+    const effectiveDuration = Number(durationSeconds) > 0
+      ? Number(durationSeconds)
+      : Number(fallbackDurationSeconds) || 0;
+    if(effectiveDuration <= 0)return 0;
+    const elapsedSeconds = Math.floor((Date.now() - BROADCAST_EPOCH_MS) / 1000);
+    // Wrap elapsed seconds continuously across any positive or negative offset relative to the epoch
+    const wrappedElapsed = ((elapsedSeconds % effectiveDuration) + effectiveDuration) % effectiveDuration;
+    return Math.floor(wrappedElapsed);
+  }
+
   async function randomStart(instance,key,token){
     if(!instance||token!==widgetLoadToken||simStartPending)return;
     simStartPending=true;
@@ -379,11 +421,11 @@ main{padding:24px 0 16px}
       if(token!==widgetLoadToken)return;
       await new Promise(resolve=>setTimeout(resolve,STATION_START_DELAY_MS));
       if(token!==widgetLoadToken)return;
-      const duration=Number(await instance.getDuration())||0;
-      const maxRandomTime=duration>900?duration-600:(duration>300?duration/2:0);
-      const randomSecond=maxRandomTime>0?Math.floor(Math.random()*maxRandomTime):0;
-      if(randomSecond>30){
-        await instance.seek(randomSecond);
+      const widgetDuration=Number(await instance.getDuration())||0;
+      const fallbackDuration=activeShow?.key===key ? Number(activeShow?.duration)||0 : 0;
+      const targetSecond=getClockLoopOffset(widgetDuration, fallbackDuration);
+      if(targetSecond>5){
+        await instance.seek(targetSecond);
         if(token!==widgetLoadToken)return;
       }
       randomizedShowsMap[key]=true;simOffsetApplied=true;
@@ -402,7 +444,7 @@ main{padding:24px 0 16px}
   }
 
   function playLive(){
-    mode="live";activeShow=null;widgetLoadToken++;widget=null;widgetReady=false;clearTimeout(widgetHideTimer);$("widget-dock").classList.remove("auto-hidden","open");$("widget-slot").innerHTML="";
+    mode="live";activeShow=null;widgetLoadToken++;widget=null;widgetReady=false;clearTimeout(peekTimer);$("embedded-stream-bar").classList.remove("active");setDropdownOpen(false);$("widget-slot").innerHTML="";
     if(audio.src !== LIVE_URL)audio.src=LIVE_URL;
     audio.volume=volume;
     setActiveStream("live");
@@ -414,11 +456,15 @@ main{padding:24px 0 16px}
 
   function syncMini(){$("mini-sub").textContent="Live radio"}
   function pauseCurrent(){if(mode==="live"){audio.pause();setPlaying(false,"Paused")}else if(widget){widget.pause();setPlaying(false,"Paused")}else setPlaying(false,"Paused")}
-  function togglePlay(){if(playing){pauseCurrent();return}if(mode==="live"){if(!audio.src)audio.src=LIVE_URL;audio.volume=volume;setPlaying(true,"Streaming live radio");audio.play().catch(()=>{})}else if(widget){if(!simOffsetApplied)randomStart(widget,activeShow?.key,widgetLoadToken);else playWithMobileNudge(widget,widgetLoadToken).then(()=>setPlaying(true,"Streaming live radio")).catch(()=>{})}else if(activeShow)loadMix(activeShow,true)}
+  function togglePlay(){if(playing){pauseCurrent();return}if(mode==="live"){if(!audio.src)audio.src=LIVE_URL;audio.volume=volume;setPlaying(true,"Streaming live radio");audio.play().catch(()=>{})}else if(widget){peekDropdownBriefly(1100);if(!simOffsetApplied)randomStart(widget,activeShow?.key,widgetLoadToken);else playWithMobileNudge(widget,widgetLoadToken).then(()=>setPlaying(true,"Streaming live radio")).catch(()=>{})}else if(activeShow)loadMix(activeShow,true)}
   function nextMix(){if(!shows.length)return;const idx=shows.findIndex(s=>s.key===activeShow?.key);const next=shows[(idx+1)%shows.length];loadMix(next,true)}
 
   $("hero-play").addEventListener("click",togglePlay);$("mini-play").addEventListener("click",togglePlay);$("mini-next").addEventListener("click",nextMix);
-  $("open-widget").addEventListener("click",()=>{const dock=$("widget-dock");dock.classList.remove("auto-hidden");dock.classList.toggle("open")});$("close-widget").addEventListener("click",()=>$("widget-dock").classList.remove("open"));
+  $("stream-dropdown-toggle").addEventListener("click",()=>{
+    clearTimeout(peekTimer);
+    const isCurrentlyOpen = $("embedded-stream-bar").classList.contains("open");
+    setDropdownOpen(!isCurrentlyOpen);
+  });
   $("strip-prev").addEventListener("click",()=>$("station-strip-list").scrollBy({left:-220,behavior:"smooth"}));
   $("strip-next").addEventListener("click",()=>$("station-strip-list").scrollBy({left:220,behavior:"smooth"}));
   document.querySelectorAll('[data-station="live"]').forEach(el=>el.addEventListener("click",()=>playLive()));
