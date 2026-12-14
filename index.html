@@ -1,483 +1,2551 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0e0e0d">
-<title>BEAT Player</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BEAT Player">
+<meta name="theme-color" content="#d42b24">
+<link rel="icon" type="image/png" href="https://i.ibb.co/yc1tRcrT/dance.png">
+<link rel="shortcut icon" type="image/png" href="https://i.ibb.co/yc1tRcrT/dance.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://i.ibb.co/yc1tRcrT/dance.png">
+<link rel="apple-touch-icon" href="https://i.ibb.co/yc1tRcrT/dance.png">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0c0b0b;--panel:#161414e6;--panel2:#1e1b1b;--line:#ffffff16;--muted:#9e9b97;--text:#f6f5f2;--red:#e44b3d;--red2:#ff6b5b;--radius:18px}
-*{box-sizing:border-box}
-html,body{min-height:100%;overflow-x:hidden;overflow-y:auto}
-body{margin:0;background-color:var(--bg);background-image:radial-gradient(circle at 18% 10%, rgba(228,75,61,.11), transparent 46%),radial-gradient(circle at 86% 72%, rgba(228,75,61,.08), transparent 50%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640'%3E%3Cg fill='none' stroke='%23e44b3d' stroke-opacity='0.075' stroke-width='1.4'%3E%3Cpolygon points='120,24 224,84 224,204 120,264 16,204 16,84'/%3E%3Cpolygon points='120,46 205,95 205,193 120,242 35,193 35,95'/%3E%3Cpath d='M224,144 L410,144 L468,202 L640,202'/%3E%3Cpath d='M0,360 L190,360 L256,426 L510,426 L568,484 L640,484'/%3E%3Cpath d='M330,0 L485,155 L640,0'/%3E%3Cpath d='M365,0 L485,120 L605,0'/%3E%3Cpath d='M400,0 L485,85 L570,0'/%3E%3Cpolygon points='490,340 595,445 385,445'/%3E%3Cline x1='380' y1='255' x2='405' y2='280'/%3E%3Cline x1='400' y1='255' x2='425' y2='280'/%3E%3Cline x1='420' y1='255' x2='445' y2='280'/%3E%3Cline x1='440' y1='255' x2='465' y2='280'/%3E%3Cline x1='80' y1='510' x2='240' y2='640'/%3E%3Cline x1='115' y1='510' x2='275' y2='640'/%3E%3C/g%3E%3C/svg%3E");background-attachment:fixed;background-size:auto,auto,640px 640px;color:var(--text);font-family:"DM Sans",sans-serif;display:flex;flex-direction:column}
-button,input{font:inherit}button{cursor:pointer;color:inherit}a{color:inherit;text-decoration:none}
-.shell{max-width:1280px;width:100%;margin:0 auto;padding:0 28px 112px;flex:1}
-.topbar{height:76px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
-.brand{grid-column:2;display:flex;align-items:center;justify-content:center;height:100%}
-.brand-logo{height:40px;width:auto;max-width:none;display:block;border-radius:8px;object-fit:contain}
-.sponsor-wrap{grid-column:3;display:flex;align-items:center;justify-content:flex-end;height:100%;min-width:0}
-.sponsor-logo{max-height:46px;max-width:100%;width:auto;height:auto;display:block;object-fit:contain;border-radius:6px}
-.live-pill{border:1px solid #e44b3d55;color:#ff948a;background:#e44b3d18;padding:5px 12px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.03em;display:inline-flex;align-items:center;gap:7px}
-.live-pill i{width:7px;height:7px;background:var(--red);border-radius:50%;box-shadow:0 0 10px var(--red)}
+  :root {
+    --bg: #0c0c0e;
+    --surface: rgba(22, 22, 26, 0.78);
+    --surface-elevated: rgba(30, 30, 36, 0.92);
+    --border: rgba(255, 255, 255, 0.09);
+    --border-bright: rgba(255, 255, 255, 0.2);
+    --text: #f7f7f9;
+    --text-secondary: #b6b5c2;
+    --text-muted: #8a8998;
+    --primary: #c84b28;
+    --primary-bright: #e55a32;
+    --secondary: #1e9e9a;
+    --accent-purple: #7c5cff;
+    --accent: #c84b28;
+    --accent-alt: #e55a32;
+    --accent-glow: rgba(229, 90, 50, 0.36);
+    --accent-soft: rgba(200, 75, 40, 0.16);
+    --radius-xl: 26px;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --dial-radius: 300px;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  body {
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 14% 48%, rgba(200, 75, 40, 0.15) 0%, transparent 45%),
+      radial-gradient(circle at 82% 24%, rgba(30, 158, 154, 0.08) 0%, transparent 44%),
+      radial-gradient(circle at 64% 88%, rgba(124, 92, 255, 0.07) 0%, transparent 48%),
+      linear-gradient(rgba(255, 255, 255, 0.016) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.016) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input {
+    font: inherit;
+  }
+  button {
+    cursor: pointer;
+    color: inherit;
+  }
+  button:focus-visible, input:focus-visible, a:focus-visible {
+    outline: 2px solid var(--primary-bright);
+    outline-offset: 2px;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-/* Global / Rayo-style quick station strip */
-.station-strip{margin-top:20px;display:flex;align-items:center;gap:10px;background:var(--panel);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:7px 12px}
-.strip-arrow{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#ffffff08;display:grid;place-items:center;font-size:15px;flex-shrink:0}
-.strip-arrow:hover{background:#ffffff18}
-.strip-list{display:flex;align-items:center;gap:10px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px 0}.strip-list::-webkit-scrollbar{display:none}
-.pill-station{display:inline-flex;align-items:center;gap:9px;padding:6px 15px 6px 6px;border-radius:999px;border:1px solid var(--line);background:#ffffff06;font-size:13px;font-weight:600;white-space:nowrap;flex-shrink:0;transition:.18s}
-.pill-station:hover,.pill-station.active{background:#fff;color:#111;border-color:#fff}
-.pill-station img{width:28px;height:28px;border-radius:50%;object-fit:cover;background:#292825}
+  /* =========================================================
+     BALANCED STATION SELECTOR HUB (Left-Edge on Desktop, Top-Center on Mobile)
+     ========================================================= */
+  .orbital-corner {
+    position: fixed;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: calc(var(--dial-radius) + 120px);
+    height: calc(var(--dial-radius) * 2 + 150px);
+    z-index: 25;
+    pointer-events: none;
+    user-select: none;
+    touch-action: none;
+  }
+  .orbital-hub {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: var(--dial-radius);
+    height: calc(var(--dial-radius) * 2);
+    background:
+      radial-gradient(circle at 28% 50%, rgba(255, 112, 64, 0.42) 0%, rgba(235, 58, 38, 0.16) 44%, transparent 72%),
+      radial-gradient(circle at 86% 24%, rgba(255, 68, 56, 0.28) 0%, transparent 48%),
+      radial-gradient(circle at 84% 78%, rgba(168, 22, 28, 0.45) 0%, transparent 52%),
+      linear-gradient(148deg, #ef442f 0%, #d42b24 44%, #9c181a 82%, #680d12 100%);
+    border-radius: 0 calc(var(--dial-radius) * 2) calc(var(--dial-radius) * 2) 0;
+    border-right: 2px solid rgba(255, 168, 148, 0.42);
+    box-shadow:
+      22px 0 64px rgba(224, 42, 34, 0.34),
+      0 0 28px rgba(255, 64, 48, 0.16),
+      inset -6px 0 26px rgba(28, 4, 8, 0.48),
+      inset 0 1px 0 rgba(255, 204, 192, 0.36);
+    pointer-events: auto;
+    cursor: grab;
+    overflow: hidden;
+  }
+  .orbital-hub:active {
+    cursor: grabbing;
+  }
+  .orbital-hub::before {
+    content: "";
+    position: absolute;
+    top: 7%;
+    left: -86%;
+    width: 170%;
+    height: 86%;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 232, 224, 0.18);
+    pointer-events: none;
+  }
+  .orbital-hub::after {
+    content: "";
+    position: absolute;
+    top: 16%;
+    left: -76%;
+    width: 148%;
+    height: 68%;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 232, 224, 0.2);
+    pointer-events: none;
+  }
+  .hub-brand-stack {
+    position: absolute;
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 11px;
+    z-index: 3;
+    max-width: 68%;
+  }
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    transition: transform 0.22s ease;
+  }
+  .brand-link:hover {
+    transform: scale(1.02);
+  }
+  .brand-logo {
+    height: 44px;
+    width: auto;
+    max-width: 100%;
+    display: block;
+    object-fit: contain;
+    filter: brightness(0) invert(1) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.38));
+  }
+  .sponsor-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #141418;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    padding: 4px 10px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
+    overflow: hidden;
+  }
+  .sponsor-logo {
+    max-height: 28px;
+    max-width: 150px;
+    width: auto;
+    height: auto;
+    border-radius: 9px;
+    display: block;
+    object-fit: contain;
+  }
+  .dial-guide-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-width: 165px;
+  }
+  .dial-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+    background: rgba(12, 12, 15, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+  .dial-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.92);
+  }
+  .legend-chip {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    background: rgba(12, 12, 15, 0.36);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .legend-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+  .legend-dot.live { background: #1e9e9a; }
+  .legend-dot.channel { background: var(--primary-bright); }
 
-main{padding:24px 0 16px}
-.dashboard{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,.9fr);gap:22px;align-items:start}
-.feature{background:radial-gradient(circle at 82% 16%, rgba(228,75,61,.2), transparent 52%),linear-gradient(145deg,#221e1de6,#151313f0 64%);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;overflow:hidden}
-.feature-inner{padding:28px;display:flex;flex-direction:column;gap:24px}
-.feature-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.tag{font-size:12px;font-weight:600;color:#d6cdc9;letter-spacing:.01em}
-.feature-content{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:26px;align-items:center}
-.cover-wrap{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;box-shadow:0 20px 48px #000a;background:#292825;border:1px solid #ffffff14}
-.cover-wrap img{width:100%;height:100%;object-fit:cover;display:block}
-.feature-copy h2{font:700 clamp(26px,3vw,40px)/1.08 "Space Grotesk";letter-spacing:-1.2px;margin:0}
-.hero-subtitle{margin:6px 0 0;font-size:14px;font-weight:500;color:#c7c2bd}
-.playing-meta{display:flex;align-items:center;gap:10px;color:#d5d2cd;font-size:13px;margin-top:14px}
-.bars{height:18px;display:flex;align-items:end;gap:3px;flex-shrink:0}.bars span{width:3px;height:6px;background:var(--red);border-radius:3px;animation:eq .8s ease-in-out infinite alternate}.bars span:nth-child(2){animation-delay:.2s}.bars span:nth-child(3){animation-delay:.4s}.bars span:nth-child(4){animation-delay:.1s}.bars.paused span{animation-play-state:paused;height:4px}@keyframes eq{to{height:18px}}
-.controls{display:flex;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
-.primary{background:var(--red);border:0;border-radius:14px;padding:13px 22px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:9px;box-shadow:0 10px 26px #e44b3d3b;transition:.18s}
-.primary:hover{background:var(--red2);transform:translateY(-1px)}
-.secondary,.icon-btn{background:#ffffff0c;border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:13px;font-weight:500}
-.secondary:hover,.icon-btn:hover{background:#ffffff18}
-.feature-foot{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;color:#9f9a95;font-size:12px}
-.foot-right{display:flex;align-items:center;gap:10px}
-.embedded-stream-frame{display:none;width:100%;border-radius:12px;overflow:hidden;border:1px solid #ffffff14;background:#0e0d0d;margin-top:4px}
-.embedded-stream-frame.active{display:block}
-.embedded-stream-frame iframe{display:block;border:0;width:100%;height:60px}
+  /* Orbiting Station Nodes Ring */
+  .orbital-ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .orb-node {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 118px;
+    height: 118px;
+    margin-left: -59px;
+    margin-top: -59px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #191920 0%, #0a0a0d 84%);
+    border: 2px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+      0 14px 32px rgba(0, 0, 0, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px;
+    pointer-events: auto;
+    cursor: pointer;
+    overflow: visible;
+    will-change: transform, opacity;
+    transition: border-color 0.24s ease, box-shadow 0.24s ease, opacity 0.28s ease;
+  }
+  .orb-node[data-station-type="live"] {
+    border-color: rgba(30, 158, 154, 0.55);
+  }
+  .orb-node[data-station-type="mix"] {
+    border-color: rgba(229, 90, 50, 0.55);
+  }
+  .orb-node:hover {
+    border-color: #ffffff;
+    box-shadow:
+      0 18px 38px rgba(0, 0, 0, 0.85),
+      0 0 22px rgba(229, 90, 50, 0.36);
+  }
+  .orb-node.is-focal {
+    border-width: 3.5px;
+    border-color: #ffffff;
+    box-shadow:
+      0 0 0 4px var(--primary-bright),
+      0 22px 48px rgba(0, 0, 0, 0.92),
+      0 0 34px rgba(229, 90, 50, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+  .orb-node.is-focal::before {
+    content: "";
+    position: absolute;
+    inset: -9px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 214, 198, 0.72);
+    pointer-events: none;
+  }
+  .orb-node-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    opacity: 0.92;
+    transition: opacity 0.25s ease, transform 0.35s ease;
+    pointer-events: none;
+  }
+  .orb-node:hover .orb-node-bg,
+  .orb-node.is-focal .orb-node-bg {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  .orb-node-label {
+    display: none;
+  }
+  .orb-node-tag {
+    display: none;
+  }
+  .orb-node.is-void {
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.9);
+  }
 
-.side-stack{display:flex;flex-direction:column;gap:18px}
-.side-card{background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:22px}
-.side-title{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
-.side-title h3{font:700 20px "Space Grotesk";margin:0;letter-spacing:-.4px;color:#fff}
-.side-title span{font-size:12px;font-weight:500;color:var(--muted)}
-#streams-list{display:flex;flex-direction:column;gap:8px}
-.station{display:flex;align-items:center;gap:13px;padding:10px 12px;border-radius:15px;border:1px solid transparent;background:#ffffff04;cursor:pointer;transition:.18s}
-.station:hover{background:#ffffff0b;border-color:#ffffff18}
-.station.active{background:linear-gradient(90deg, rgba(228,75,61,.18), rgba(228,75,61,.06));border-color:rgba(228,75,61,.55);box-shadow:0 8px 24px rgba(228,75,61,.12)}
-.station-art{width:50px;height:50px;border-radius:12px;object-fit:cover;background:#292825;flex-shrink:0}
-.station-info{min-width:0;flex:1}
-.station-info b{font-size:14px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
-.station.active .station-info b{color:#ff9b91}
-.station-info small{font-size:12px;color:var(--muted);display:block;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.station.active .station-info small{color:#e6c4c0}
-.station-action{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#ffffff0a;display:grid;place-items:center;font-size:13px;flex-shrink:0;transition:.18s}
-.station:hover .station-action{background:var(--red);border-color:var(--red);color:#fff}
-.station.active .station-action{background:rgba(228,75,61,.2);border-color:rgba(228,75,61,.55)}
-.row-eq{height:16px;display:flex;align-items:end;gap:2.5px}
-.row-eq span{width:3px;height:5px;background:#ff8377;border-radius:2px;animation:eq .75s ease-in-out infinite alternate}
-.row-eq span:nth-child(2){animation-delay:.18s}
-.row-eq span:nth-child(3){animation-delay:.35s}
-.row-eq.paused span{animation-play-state:paused;height:5px}
+  /* Layout Shell — Main Player Centered as Clear Focal Point */
+  .shell {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 36px 32px 128px calc(var(--dial-radius) + 84px);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
 
-.playerbar{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#141212f2;backdrop-filter:blur(18px);border-top:1px solid #ffffff1c;padding:12px 28px}
-.playerbar-inner{max-width:1224px;margin:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
-.mini-track{display:flex;align-items:center;gap:12px;min-width:0}
-.mini-track img{width:44px;height:44px;object-fit:cover;border-radius:10px;background:#333}
-.mini-track b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini-track small{font-size:11px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mini-controls{display:flex;align-items:center;gap:16px}
-.mini-controls button{background:transparent;border:0;font-size:15px;min-width:40px;min-height:40px;display:grid;place-items:center}
-.mini-controls .play-round{width:42px;height:42px;border-radius:50%;background:white;color:#111;font-size:14px;display:grid;place-items:center}
-.volume{display:flex;justify-content:end;align-items:center;gap:10px;color:#aaa;font-size:12px}.volume input{width:92px;accent-color:var(--red)}
+  /* Live Status Pill */
+  .live-pill {
+    border: 1px solid rgba(30, 158, 154, 0.5);
+    color: #7ee7e3;
+    background: rgba(30, 158, 154, 0.14);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .live-pill.is-show {
+    border-color: rgba(124, 92, 255, 0.52);
+    color: #c6b8ff;
+    background: rgba(124, 92, 255, 0.15);
+  }
+  .live-pill i {
+    width: 7px;
+    height: 7px;
+    background: var(--secondary);
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(30, 158, 154, 0.7);
+    animation: pulse-dot 2s infinite ease-in-out;
+  }
+  .live-pill.is-show i {
+    background: var(--accent-purple);
+    box-shadow: 0 0 8px rgba(124, 92, 255, 0.7);
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.8); }
+  }
 
-.toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-15px);opacity:0;pointer-events:none;background:#262623;border:1px solid #ffffff22;padding:10px 16px;border-radius:10px;font-size:12px;z-index:30;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+  /* Main Hero Stage */
+  main {
+    width: 100%;
+    max-width: 740px;
+    margin: 0 auto;
+  }
+  .feature {
+    position: relative;
+    background:
+      radial-gradient(circle at 88% 14%, rgba(200, 75, 40, 0.15), transparent 54%),
+      linear-gradient(160deg, rgba(24, 24, 29, 0.9), rgba(14, 14, 18, 0.95));
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--border-bright);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow:
+      0 24px 64px rgba(0, 0, 0, 0.56),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  .feature-inner {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .feature-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .select-prompt {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+  .feature-content {
+    display: grid;
+    grid-template-columns: minmax(165px, 216px) 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+  .cover-wrap {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: #17171d;
+    border: 1px solid var(--border-bright);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.62);
+  }
+  .cover-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .feature:hover .cover-wrap img {
+    transform: scale(1.03);
+  }
+  .feature-copy h2 {
+    font-family: "Anton", "Space Grotesk", sans-serif;
+    font-weight: 400;
+    font-size: clamp(32px, 3.8vw, 48px);
+    line-height: 1.04;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin: 0;
+    color: #ffffff;
+  }
+  .station-subline {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+  }
+  .primary {
+    background: linear-gradient(135deg, var(--primary-bright) 0%, var(--primary) 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 210, 196, 0.28);
+    border-radius: 999px;
+    padding: 13px 28px;
+    min-height: 46px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 10px 26px var(--accent-glow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
+  .primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 32px rgba(229, 90, 50, 0.48);
+    filter: brightness(1.05);
+  }
+  .primary:active {
+    transform: translateY(0);
+  }
+  .dial-step-btns {
+    display: none;
+  }
+  .dial-step-btn {
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-bright);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  .dial-step-btn:hover {
+    background: rgba(255, 255, 255, 0.13);
+    border-color: var(--primary-bright);
+    transform: translateY(-1px);
+  }
+  .feature-foot {
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .foot-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #d7d6e2;
+  }
+  .foot-right::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--secondary);
+    box-shadow: 0 0 8px rgba(30, 158, 154, 0.65);
+  }
 
-@media(max-width:900px){.shell{padding:0 18px 104px}.dashboard{grid-template-columns:1fr;gap:18px}.feature-inner{padding:22px}.feature-content{grid-template-columns:130px 1fr;gap:20px}.side-card{padding:18px}}
-@media(max-width:620px){.shell{padding:0 14px 98px}.topbar{height:68px;grid-template-columns:auto 1fr;gap:10px}.brand{grid-column:1;justify-content:flex-start}.brand-logo{height:34px}.sponsor-wrap{grid-column:2}.sponsor-logo{max-height:38px}.station-strip{margin-top:14px;padding:6px 10px}main{padding:16px 0 12px}.feature-inner{padding:18px;gap:18px}.feature-content{grid-template-columns:96px 1fr;gap:16px}.cover-wrap{border-radius:14px}.feature-copy h2{font-size:23px}.controls{margin-top:16px}.primary{padding:11px 16px}.playerbar{padding:10px 14px}.playerbar-inner{grid-template-columns:1fr auto;gap:10px}.volume{display:none}}
+  /* =========================================================
+     MIXCLOUD COMPACT CORNER POPUP
+     ========================================================= */
+  .mc-popup-backdrop {
+    position: fixed;
+    right: 24px;
+    bottom: 98px;
+    z-index: 60;
+    width: auto;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(14px) scale(0.95);
+    transition:
+      opacity 0.24s cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1),
+      visibility 0.24s ease;
+  }
+  .mc-popup-backdrop.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+  }
+  .mc-popup-card {
+    width: fit-content;
+    background: rgba(18, 18, 22, 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-bright);
+    border-radius: 18px;
+    padding: 8px;
+    box-shadow:
+      0 18px 44px rgba(0, 0, 0, 0.78),
+      0 0 24px rgba(200, 75, 40, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .mc-iframe-shell {
+    width: 112px;
+    height: 60px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #0c0c10;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+  .mc-iframe-shell iframe {
+    width: 340px;
+    height: 60px;
+    margin-left: -12px;
+    border: 0;
+    display: block;
+  }
+  .mc-iphone-note {
+    display: none;
+    margin-top: 6px;
+    max-width: 168px;
+    font-size: 11px;
+    line-height: 1.3;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-align: center;
+  }
+  .mc-popup-backdrop.show-iphone-guide .mc-iphone-note {
+    display: block;
+  }
+
+  /* Full-Screen iPhone Play Overlay (Clears as soon as playback begins) */
+  @media (max-width: 1020px) {
+    .mc-popup-backdrop.is-iphone-fullscreen {
+      inset: 0;
+      right: 0;
+      bottom: 0;
+      width: 100vw;
+      height: 100dvh;
+      padding: max(24px, env(safe-area-inset-top, 24px)) 20px max(24px, env(safe-area-inset-bottom, 24px));
+      background: rgba(8, 8, 12, 0.9);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: none;
+    }
+    .mc-popup-backdrop.is-iphone-fullscreen.is-visible {
+      transform: none;
+    }
+    .mc-popup-backdrop.is-iphone-fullscreen .mc-popup-card {
+      width: min(360px, 100%);
+      padding: 22px 18px;
+      border-radius: 24px;
+      gap: 14px;
+      background: linear-gradient(165deg, rgba(28, 28, 35, 0.98), rgba(14, 14, 18, 0.99));
+    }
+    .mc-popup-backdrop.is-iphone-fullscreen .mc-iframe-shell {
+      width: 112px;
+      height: 60px;
+      border-radius: 14px;
+    }
+    .mc-popup-backdrop.is-iphone-fullscreen .mc-iphone-note {
+      display: block;
+      max-width: 260px;
+      margin-top: 0;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #ffffff;
+    }
+  }
+
+  /* Consolidated Floating Dock Player Bar (Single Volume Control) */
+  .playerbar {
+    position: fixed;
+    z-index: 40;
+    bottom: max(18px, env(safe-area-inset-bottom, 18px));
+    left: calc(50% + (var(--dial-radius) + 42px) * 0.5);
+    transform: translateX(-50%);
+    width: min(680px, calc(100vw - var(--dial-radius) - 130px));
+    min-width: 320px;
+    max-width: calc(100vw - 32px);
+    background: rgba(18, 18, 23, 0.94);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--border-bright);
+    border-radius: 999px;
+    padding: 10px 22px 10px 12px;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72);
+    overflow: hidden;
+  }
+  .playerbar-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, auto);
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+  }
+  .mini-track {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .mini-track img {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 50%;
+    background: #22222a;
+    border: 1px solid var(--border-bright);
+    flex-shrink: 0;
+  }
+  .mini-track b {
+    font-family: "Anton", "Space Grotesk", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #ffffff;
+  }
+  .mini-track small {
+    font-size: 12px;
+    color: var(--text-secondary);
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mini-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .mini-controls button {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid transparent;
+    font-size: 15px;
+    min-width: 44px;
+    min-height: 44px;
+    display: grid;
+    place-items: center;
+    color: var(--text-secondary);
+    border-radius: 50%;
+    transition: all 0.2s ease;
+  }
+  .mini-controls button:hover:not(.play-round) {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--border-bright);
+    color: #ffffff;
+  }
+  .mini-controls .play-round {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--primary-bright);
+    color: #ffffff;
+    font-size: 14px;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 4px 16px var(--accent-glow);
+  }
+  .mini-controls .play-round:hover {
+    transform: scale(1.05);
+    background: var(--primary-bright);
+  }
+  .volume {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .volume input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 88px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    outline: none;
+    cursor: pointer;
+  }
+  .volume input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid var(--primary-bright);
+    box-shadow: 0 0 8px var(--accent-glow);
+    cursor: pointer;
+  }
+  .volume input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid var(--primary-bright);
+    box-shadow: 0 0 8px var(--accent-glow);
+    cursor: pointer;
+  }
+  #volume-label {
+    min-width: 36px;
+    text-align: right;
+    color: #f7f7f9;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Toast Notification */
+  .toast {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    transform: translateY(-16px);
+    opacity: 0;
+    pointer-events: none;
+    background: rgba(22, 22, 28, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-bright);
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    z-index: 45;
+    transition: all 0.25s ease;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .mobile-dial-toggle {
+    display: none;
+  }
+
+  /* iPhone / Mobile Home Screen Install Banner & Sheet */
+  .ios-install-banner {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-140%);
+    z-index: 65;
+    width: min(560px, calc(100vw - 24px));
+    background: rgba(20, 20, 26, 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 168, 148, 0.34);
+    border-radius: 18px;
+    padding: 10px 12px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+  }
+  .ios-install-banner.is-visible {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .ios-install-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .ios-install-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid var(--border-bright);
+    flex-shrink: 0;
+  }
+  .ios-install-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .ios-install-copy b {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+  .ios-install-copy small {
+    font-size: 11px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ios-install-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .ios-install-btn {
+    background: linear-gradient(135deg, #ef442f 0%, #c84b28 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 210, 196, 0.28);
+    border-radius: 999px;
+    padding: 7px 12px;
+    min-height: 34px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .ios-install-dismiss {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-secondary);
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+  }
+  .ios-guide-sheet {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(6, 6, 9, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+  }
+  .ios-guide-sheet.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .ios-guide-card {
+    width: min(460px, 100%);
+    background: #16161c;
+    border: 1px solid var(--border-bright);
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .ios-guide-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .ios-guide-head h3 {
+    font-family: "Anton", "Space Grotesk", sans-serif;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+  .ios-guide-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+  .ios-guide-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+  .ios-step-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(239, 68, 47, 0.2);
+    border: 1px solid rgba(239, 68, 47, 0.55);
+    color: #ff9d80;
+    font-size: 12px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .ios-guide-step b {
+    color: #ffffff;
+  }
+
+  /* Tablet & Medium Desktop Breakpoint */
+  @media (max-width: 1180px) {
+    :root {
+      --dial-radius: 250px;
+    }
+    .hub-brand-stack {
+      left: 16px;
+      gap: 8px;
+    }
+    .brand-logo {
+      height: 36px;
+    }
+    .sponsor-pill {
+      padding: 3px 8px;
+      border-radius: 10px;
+    }
+    .sponsor-logo {
+      max-height: 22px;
+      max-width: 122px;
+      border-radius: 7px;
+    }
+    .orb-node {
+      width: 102px;
+      height: 102px;
+      margin-left: -51px;
+      margin-top: -51px;
+    }
+    .shell {
+      padding: 28px 28px 124px calc(var(--dial-radius) + 74px);
+    }
+    .playerbar {
+      left: calc(50% + (var(--dial-radius) + 36px) * 0.5);
+      width: min(620px, calc(100vw - var(--dial-radius) - 110px));
+    }
+    .volume input[type="range"] {
+      width: 72px;
+    }
+  }
+
+  /* Stacked Top Selector + Main Player on Narrow / Split-Screen / Mobile */
+  @media (max-width: 1020px) {
+    :root {
+      --dial-radius: 152px;
+      --safe-top: max(22px, env(safe-area-inset-top, 22px));
+      --safe-bottom: max(14px, env(safe-area-inset-bottom, 14px));
+    }
+    body {
+      background-image:
+        radial-gradient(circle at 50% 6%, rgba(200, 75, 40, 0.2) 0%, transparent 46%),
+        radial-gradient(circle at 82% 35%, rgba(30, 158, 154, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 55% 100%, rgba(124, 92, 255, 0.08) 0%, transparent 52%),
+        linear-gradient(rgba(255, 255, 255, 0.016) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.016) 1px, transparent 1px);
+    }
+    .orbital-corner {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(var(--dial-radius) * 2 + 110px);
+      height: calc(var(--dial-radius) + 68px + var(--safe-top));
+      z-index: 35;
+      transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1), height 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .orbital-hub {
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(var(--dial-radius) * 2);
+      height: calc(var(--dial-radius) + var(--safe-top));
+      background:
+        radial-gradient(circle at 50% 28%, rgba(255, 112, 64, 0.42) 0%, rgba(235, 58, 38, 0.16) 46%, transparent 74%),
+        radial-gradient(circle at 22% 84%, rgba(168, 22, 28, 0.42) 0%, transparent 52%),
+        radial-gradient(circle at 78% 84%, rgba(255, 68, 56, 0.28) 0%, transparent 52%),
+        linear-gradient(178deg, #ef442f 0%, #d42b24 46%, #9c181a 84%, #680d12 100%);
+      border-radius: 0 0 calc(var(--dial-radius) * 2) calc(var(--dial-radius) * 2);
+      border-right: 0;
+      border-bottom: 2px solid rgba(255, 168, 148, 0.44);
+      box-shadow:
+        0 20px 56px rgba(224, 42, 34, 0.36),
+        0 0 26px rgba(255, 64, 48, 0.16),
+        inset 0 -6px 22px rgba(28, 4, 8, 0.45),
+        inset 0 1px 0 rgba(255, 204, 192, 0.36);
+    }
+    .orbital-hub::before {
+      top: -82%;
+      left: 6%;
+      width: 88%;
+      height: 170%;
+    }
+    .orbital-hub::after {
+      top: -74%;
+      left: 13%;
+      width: 74%;
+      height: 152%;
+    }
+    .hub-brand-stack {
+      top: calc(10px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      max-width: 88%;
+    }
+    .brand-logo {
+      height: 24px;
+    }
+    .sponsor-pill {
+      padding: 2px 7px;
+      border-radius: 8px;
+    }
+    .sponsor-logo {
+      max-height: 18px;
+      max-width: 112px;
+      border-radius: 6px;
+    }
+    .dial-guide-copy {
+      align-items: center;
+      max-width: none;
+    }
+    .dial-hint {
+      font-size: 11px;
+      padding: 3px 10px;
+    }
+    .dial-legend {
+      display: none;
+    }
+    .orb-node {
+      width: 74px;
+      height: 74px;
+      margin-left: -37px;
+      margin-top: -37px;
+    }
+    .orb-node-tag {
+      bottom: 5px;
+      font-size: 9px;
+      padding: 1px 7px;
+    }
+    .mobile-dial-toggle {
+      display: none !important;
+    }
+    .shell,
+    body.dial-open .shell {
+      padding: calc(246px + var(--safe-top)) 20px calc(116px + var(--safe-bottom));
+      align-items: center;
+      justify-content: flex-start;
+    }
+    main {
+      max-width: 640px;
+    }
+    .feature-inner {
+      padding: 20px;
+      gap: 16px;
+    }
+    .feature-content {
+      grid-template-columns: 112px 1fr;
+      gap: 18px;
+    }
+    .playerbar {
+      position: fixed;
+      left: 50%;
+      right: auto;
+      bottom: var(--safe-bottom);
+      width: min(640px, calc(100vw - 24px));
+      max-width: calc(100vw - 24px);
+      transform: translateX(-50%);
+      z-index: 40;
+    }
+  }
+
+  @media (max-width: 560px) {
+    :root {
+      --dial-radius: 144px;
+      --safe-top: max(22px, env(safe-area-inset-top, 22px));
+      --safe-bottom: max(12px, env(safe-area-inset-bottom, 12px));
+    }
+    .orbital-corner {
+      width: calc(var(--dial-radius) * 2 + 114px);
+      height: calc(var(--dial-radius) + 72px + var(--safe-top));
+    }
+    .orb-node {
+      width: 68px;
+      height: 68px;
+      margin-left: -34px;
+      margin-top: -34px;
+    }
+    .shell,
+    body.dial-open .shell {
+      padding: calc(232px + var(--safe-top)) 14px calc(112px + var(--safe-bottom));
+    }
+    .feature-inner {
+      padding: 16px;
+      gap: 14px;
+    }
+    .feature-content {
+      grid-template-columns: 92px 1fr;
+      gap: 14px;
+    }
+    .feature-copy h2 {
+      font-size: 24px;
+    }
+    .controls {
+      margin-top: 14px;
+      gap: 8px;
+    }
+    .primary {
+      padding: 11px 18px;
+      min-height: 44px;
+      font-size: 13px;
+    }
+    .dial-step-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 11px;
+    }
+    .playerbar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: var(--safe-bottom);
+      padding: 8px 14px 8px 10px;
+      width: calc(100vw - 24px);
+      max-width: calc(100vw - 24px);
+      transform: none;
+      z-index: 40;
+    }
+    .mc-popup-backdrop {
+      right: 12px;
+      bottom: calc(74px + var(--safe-bottom));
+      width: min(280px, calc(100vw - 24px));
+    }
+    .playerbar-inner {
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+    .mini-track img {
+      width: 38px;
+      height: 38px;
+    }
+    .volume {
+      display: none;
+    }
+  }
 </style>
 </head>
 <body>
-<div class="shell">
-  <header class="topbar">
-    <a class="brand" href="#"><img class="brand-logo" src="https://i.ibb.co/TBf0XtWG/2010s-1.png" alt="BEAT Player logo"></a>
-    <div class="sponsor-wrap">
-      <img class="sponsor-logo" src=https://i.ibb.co/Kz2WM6kL/Untitled-design.png" alt="Sponsored by">
-    </div>
-  </header>
 
-  <div class="station-strip" aria-label="Station switcher">
-    <button class="strip-arrow" id="strip-prev" aria-label="Scroll stations left">‹</button>
-    <div class="strip-list" id="station-strip-list">
-      <button class="pill-station active" data-station="live"><img src="https://brstatic.broadcast.radio/api/image/e3effe26-1fc3-4077-968f-0e9fe106670d.png?g=center&w=200&h=200&c=true" alt=""><span>BEAT North Wales</span></button>
+<!-- iPhone / Mobile Get App Banner -->
+<div class="ios-install-banner" id="ios-install-banner" role="region" aria-label="Install BEAT Player App">
+  <div class="ios-install-left">
+    <img class="ios-install-icon" src="https://i.ibb.co/yc1tRcrT/dance.png" alt="BEAT Player icon">
+    <div class="ios-install-copy">
+      <b>BEAT Player App</b>
+      <small id="ios-install-subtitle">Add to your iPhone Home Screen</small>
     </div>
-    <button class="strip-arrow" id="strip-next" aria-label="Scroll stations right">›</button>
   </div>
+  <div class="ios-install-actions">
+    <button type="button" class="ios-install-btn" id="ios-install-open">Get App</button>
+    <button type="button" class="ios-install-dismiss" id="ios-install-dismiss" title="Dismiss" aria-label="Dismiss app prompt">✕</button>
+  </div>
+</div>
 
+<!-- iPhone Add to Home Screen Instructions Sheet -->
+<div class="ios-guide-sheet" id="ios-guide-sheet" role="dialog" aria-modal="true" aria-labelledby="ios-guide-title" aria-hidden="true">
+  <div class="ios-guide-card">
+    <div class="ios-guide-head">
+      <h3 id="ios-guide-title">Add to iPhone Home Screen</h3>
+      <button type="button" class="mc-popup-close" id="ios-guide-close" title="Close" aria-label="Close instructions">✕</button>
+    </div>
+    <div class="ios-guide-steps" id="ios-guide-steps">
+      <div class="ios-guide-step">
+        <span class="ios-step-badge">1</span>
+        <div>Tap the <b>Share</b> icon (box with up arrow) in Safari's toolbar.</div>
+      </div>
+      <div class="ios-guide-step">
+        <span class="ios-step-badge">2</span>
+        <div>Scroll down and tap <b>Add to Home Screen</b>.</div>
+      </div>
+      <div class="ios-guide-step">
+        <span class="ios-step-badge">3</span>
+        <div>Tap <b>Add</b> in the top-right corner to launch <b>BEAT Player</b> like an app.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Balanced Station Selector Hub (Always Visible) -->
+<aside class="orbital-corner" id="orbital-corner" aria-label="Station selector wheel">
+  <div class="orbital-hub" id="orbital-hub">
+    <div class="hub-brand-stack">
+      <a class="brand-link" href="#" title="BEAT Player Home">
+        <img class="brand-logo" src="https://i.ibb.co/TBf0XtWG/2010s-1.png" alt="BEAT Player logo">
+      </a>
+      <div class="sponsor-pill">
+        <img class="sponsor-logo" src="https://i.ibb.co/Kz2WM6kL/Untitled-design.png" alt="Sponsor logo">
+      </div>
+      <div class="dial-guide-copy">
+        <span class="dial-hint">Click, drag or scroll stations</span>
+        <div class="dial-legend" aria-label="Station streams">
+          <span class="legend-chip"><span class="legend-dot live"></span>Live Stream</span>
+          <span class="legend-chip"><span class="legend-dot channel"></span>BEAT Channel</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="orbital-ring" id="orbital-ring"></div>
+</aside>
+
+<!-- Main Layout Shell -->
+<div class="shell">
   <main>
     <section class="dashboard" id="listen">
       <article class="feature">
         <div class="feature-inner">
-          <div class="feature-top"><span class="tag" id="mode-tag">Live Radio Broadcast</span><span class="live-pill" id="hero-live"><i></i> Live</span></div>
+          <div class="feature-top">
+            <span class="select-prompt" id="select-prompt">Select a station to listen</span>
+            <span class="live-pill" id="hero-live"><i></i> Live</span>
+          </div>
           <div class="feature-content">
-            <div class="cover-wrap"><img id="hero-cover" src="https://brstatic.broadcast.radio/api/image/e3effe26-1fc3-4077-968f-0e9fe106670d.png?g=center&w=600&h=600&c=true" alt="BEAT North Wales artwork"></div>
+            <div class="cover-wrap">
+              <img id="hero-cover" src="https://brstatic.broadcast.radio/api/image/e3effe26-1fc3-4077-968f-0e9fe106670d.png?g=center&w=600&h=600&c=true" alt="BEAT North Wales artwork">
+            </div>
             <div class="feature-copy">
               <h2 id="hero-title">BEAT North Wales</h2>
-              <p class="hero-subtitle" id="hero-subtitle">Live Radio</p>
-              <div class="playing-meta"><div class="bars paused" id="eq"><span></span><span></span><span></span><span></span></div><span id="status">Press play to start listening</span></div>
+              <p class="station-subline" id="station-subline">Live Radio • Ready to play</p>
               <div class="controls">
-                <button class="primary" id="hero-play">▶ <span>Listen live</span></button>
+                <button class="primary" id="hero-play" type="button">▶ <span>Listen live</span></button>
               </div>
             </div>
           </div>
-
           <div class="feature-foot">
             <span id="feature-foot-left">BEAT Radio Network</span>
             <div class="foot-right">
               <span id="feature-foot-right">On Air</span>
             </div>
-            <div class="embedded-stream-frame" id="widget-slot"></div>
           </div>
         </div>
       </article>
-
-      <aside class="side-stack">
-        <div class="side-card">
-          <div class="side-title"><h3>Streams</h3><span id="streams-count">Live stations</span></div>
-          <div id="streams-list">
-            <div class="station active" data-station="live"><img class="station-art" src="https://brstatic.broadcast.radio/api/image/e3effe26-1fc3-4077-968f-0e9fe106670d.png?g=center&w=200&h=200&c=true" alt=""><div class="station-info"><b>BEAT North Wales</b><small>Live radio</small></div><button class="station-action" aria-label="Play BEAT North Wales">▶</button></div>
-          </div>
-        </div>
-      </aside>
     </section>
   </main>
 </div>
 
-<div class="playerbar">
+<!-- Mixcloud Compact Corner Popup (Appears briefly on tune-in, disappears after ~2.4s of confirmed audio playback) -->
+<div class="mc-popup-backdrop" id="mc-popup-backdrop" aria-hidden="true">
+  <div class="mc-popup-card" role="dialog" aria-label="Start Mixcloud Stream">
+    <div class="mc-iframe-shell" id="mc-iframe-shell"></div>
+    <p class="mc-iphone-note" id="mc-iphone-note">iPhone: Tap play on the image to start audio</p>
+  </div>
+</div>
+
+<!-- Consolidated Floating Dock Player Bar -->
+<div class="playerbar" role="region" aria-label="Playback bar">
   <div class="playerbar-inner">
     <div class="mini-track">
       <img id="mini-cover" src="https://brstatic.broadcast.radio/api/image/e3effe26-1fc3-4077-968f-0e9fe106670d.png?g=center&w=200&h=200&c=true" alt="">
-      <div style="min-width:0"><b id="mini-title">BEAT North Wales</b><small id="mini-sub">Live radio</small></div>
+      <div style="min-width:0">
+        <b id="mini-title">BEAT North Wales</b>
+        <small id="mini-sub">Live Radio • Ready</small>
+      </div>
     </div>
     <div class="mini-controls">
-      <button class="play-round" id="mini-play">▶</button>
-      <button id="mini-next" title="Next station">⏭</button>
+      <button class="play-round" id="mini-play" type="button" title="Play or pause current station" aria-label="Play or pause">▶</button>
+      <button id="mini-next" type="button" title="Switch to next station" aria-label="Next station">⏭</button>
     </div>
-    <div class="volume"><span>Volume</span><input id="volume" type="range" min="0" max="1" step=".01" value=".8"><span id="volume-label">80%</span></div>
+    <div class="volume">
+      <label for="volume">Volume</label>
+      <input id="volume" type="range" min="0" max="1" step=".01" value=".8" aria-label="Master volume">
+      <span id="volume-label">80%</span>
+    </div>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
-<audio id="live-audio" preload="none" crossorigin="anonymous"></audio>
+<audio id="live-audio" preload="none"></audio>
+
 <script src="https://widget.mixcloud.com/media/js/widgetApi.js"></script>
 <script>
 (() => {
   "use strict";
   const LIVE_URL = "https://stream.rcs.revma.com/2h8r7b5mqtpwv";
   const ART = "https://brstatic.broadcast.radio/api/image/e3effe26-1fc3-4077-968f-0e9fe106670d.png?g=center&w=600&h=600&c=true";
+  const APP_ICON = "https://i.ibb.co/yc1tRcrT/dance.png";
+
   const API_FEEDS = [
-    {key:"dance",url:"https://api.mixcloud.com/beatdancedigital/cloudcasts/"}
+    { key: "dance", url: "https://api.mixcloud.com/beatdancedigital/cloudcasts/" },
+    { key: "anthems", url: "https://api.mixcloud.com/beatdancedigital/beat-anthems/cloudcasts/" }
   ];
   const CATALOGUE_REFRESH_MS = 5 * 60 * 1000;
   const STATION_START_DELAY_MS = 700;
-  // Epoch anchor: Friday 11 December 2026 00:00:00 UTC
+  const IOS_POPUP_DISMISS_AFTER_PLAY_MS = 2400;
+  const DESKTOP_POPUP_DISMISS_AFTER_PLAY_MS = 1200;
+
+  // Continuous broadcast loop anchor: 00:00:00 UTC on Friday 11 December 2026
   const BROADCAST_EPOCH_MS = Date.UTC(2026, 11, 11, 0, 0, 0);
+
   const fallback = [
-    {key:"/beatdancedigital/beat-dance/",name:"BEAT Dance Show",picture:ART,category:"dance",owner:"BEAT Dance"}
+    { key: "/beatdancedigital/beat-dance/", name: "BEAT Dance", picture: ART, category: "dance", owner: "BEAT Dance" },
+    { key: "/beatdancedigital/beat-anthems/", name: "BEAT Anthems", picture: ART, category: "anthems", owner: "BEAT Anthems" }
   ];
+
   const $ = id => document.getElementById(id);
   const audio = $("live-audio");
   audio.preload = "auto";
-  let shows = [], mode="live", playing=false, activeShow=null, widget=null, widgetReady=false;
-  let widgetLoadToken=0, volume=.8, toastTimer;
-  let simOffsetApplied=false, simStartPending=false, catalogueRefreshing=false;
-  const randomizedShowsMap = Object.create(null);
-  let latestShowKey = "";
-  let latestShowStamp = "";
 
-  function escapeHtml(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+  // Core Player State
+  let shows = [];
+  let mode = "live";
+  let playing = false;
+  let buffering = false;
+  let activeShow = null;
+  let volume = 0.8;
+  let toastTimer = null;
+  let catalogueRefreshing = false;
 
-  function notify(msg){
+  // Mixcloud Engine State
+  let mixcloudWidget = null;
+  let mixcloudReady = false;
+  let mixcloudSyncInterval = null;
+  let lastMixcloudPosition = -1;
+  let connectingTimeout = null;
+  let popupAutoHideTimer = null;
+  let popupAutoHideScheduled = false;
+  let popupDismissedManually = false;
+  let mixcloudLoadToken = 0;
+  let confirmedAudioFrames = 0;
+
+  function isIOSDevice() {
+    return /iPhone|iPad|iPod/i.test(navigator.userAgent || "") ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+
+  function isStandaloneMode() {
+    return Boolean(window.navigator.standalone) ||
+      window.matchMedia("(display-mode: standalone)").matches;
+  }
+
+  // Orbital Dial State
+  const STEP_ANGLE_DEG = 34;
+  let dialStations = [];
+  let dialAngle = 0;
+  let targetDialAngle = 0;
+  let activeDialIndex = 0;
+  let wheelTuneTimer = null;
+  let isDraggingDial = false;
+  let dragStartPointerAngle = 0;
+  let dragStartDialAngle = 0;
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let dragMoved = false;
+
+  function isCompactDomeViewport() {
+    return window.matchMedia("(max-width: 1080px)").matches;
+  }
+
+  function getFocalAngleDeg() {
+    return isCompactDomeViewport() ? 90 : 0;
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function showToast(msg) {
     const el = $("toast");
-    if(!el)return;
+    if (!el || !msg) return;
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(()=>el.classList.remove("show"), 2600);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
   }
 
-  function setPlaying(value,status){
-    playing=value;
-    $("eq").classList.toggle("paused",!value);
-    $("hero-play").innerHTML=(value?"Ⅱ":"▶")+` <span>${value?"Pause":"Listen live"}</span>`;
-    $("mini-play").textContent=value?"Ⅱ":"▶";
-    if(status)$("status").textContent=status;
+  function normalize(item, category = "dance") {
+    const pictures = item?.pictures || {};
+    const pic = pictures.extra_large || pictures.large || pictures.medium || pictures.thumbnail || ART;
+    const rawName = String(item?.name || "").trim();
+    const cleanName = rawName || (category === "anthems" ? "BEAT Anthems" : "BEAT Dance");
+    return {
+      key: String(item.key),
+      name: cleanName,
+      picture: pic,
+      category,
+      owner: item?.user?.name || "BEAT Radio Network"
+    };
+  }
+
+  function buildDialStations() {
+    const list = [
+      {
+        id: "live",
+        name: "BEAT North Wales",
+        shortLabel: "BEAT",
+        picture: ART,
+        type: "live",
+        show: null
+      }
+    ];
+    const sourceShows = Array.isArray(shows) && shows.length ? shows : fallback;
+    sourceShows.forEach((show, i) => {
+      if (!show || !show.key) return;
+      const isAnthems = show.category === "anthems" || /anthem/i.test(show.name || "");
+      list.push({
+        id: show.key,
+        name: show.name || (isAnthems ? "BEAT Anthems" : "BEAT Dance"),
+        shortLabel: isAnthems ? "ANTHEMS" : `DANCE ${i + 1}`,
+        picture: show.picture || ART,
+        type: "mix",
+        show
+      });
+    });
+    return list;
+  }
+
+  function setActiveStream(id) {
+    const ring = $("orbital-ring");
+    if (!ring) return;
+    ring.querySelectorAll(".orb-node").forEach(btn => {
+      const idx = Number(btn.dataset.dialIdx);
+      const st = dialStations[idx];
+      btn.classList.toggle("is-active-stream", Boolean(st && st.id === id));
+    });
+  }
+
+  function keepDialOpen() {
+    const corner = $("orbital-corner");
+    if (corner) {
+      corner.classList.remove("is-retracted");
+    }
+    document.body.classList.add("dial-open");
+  }
+
+  function snapDialToIndex(index) {
+    const total = dialStations.length;
+    if (!total) return;
+    const normIdx = ((index % total) + total) % total;
+    activeDialIndex = normIdx;
+    const focalDeg = getFocalAngleDeg();
+    targetDialAngle = focalDeg - normIdx * STEP_ANGLE_DEG;
+    const ring = $("orbital-ring");
+    if (ring) {
+      ring.querySelectorAll(".orb-node").forEach((btn, idx) => {
+        btn.classList.toggle("is-focal", idx === normIdx);
+      });
+    }
+  }
+
+  function activateDialStation(index, shouldPlay = true) {
+    const total = dialStations.length;
+    if (!total) return;
+    const normIdx = ((index % total) + total) % total;
+    snapDialToIndex(normIdx);
+    const station = dialStations[normIdx];
+    if (!station) return;
+    if (station.type === "live") {
+      if (mode !== "live" || !playing) {
+        playLive(shouldPlay);
+      }
+      showToast(station.name);
+    } else if (station.show) {
+      if (mode !== "mix" || activeShow?.key !== station.show.key || !playing) {
+        loadMix(station.show, shouldPlay);
+      }
+      showToast(station.name);
+    }
+  }
+
+  function stepDial(delta) {
+    const total = dialStations.length;
+    if (!total) return;
+    const nextIdx = (((activeDialIndex + delta) % total) + total) % total;
+    activateDialStation(nextIdx, true);
+  }
+
+  function getContinuousSeekSeconds(durationSeconds) {
+    const dur = Number(durationSeconds);
+    if (!Number.isFinite(dur) || dur <= 0) return 0;
+    const elapsedSec = Math.max(0, (Date.now() - BROADCAST_EPOCH_MS) / 1000);
+    return elapsedSec % dur;
+  }
+
+  function sendMixcloudIframeCommand(cmd, value) {
+    const iframe = $("mc-iframe-shell")?.querySelector("iframe");
+    if (!iframe || !iframe.contentWindow) return;
+    try {
+      const payload = typeof value === "undefined"
+        ? JSON.stringify({ command: cmd })
+        : JSON.stringify({ command: cmd, value });
+      iframe.contentWindow.postMessage(payload, "*");
+    } catch (_) {}
+  }
+
+  function seekWidgetToOffset(widget, seconds) {
+    const targetSec = Math.max(0, Number(seconds) || 0);
+    if (targetSec <= 0) return Promise.resolve(false);
+    return new Promise(resolve => {
+      let settled = false;
+      const done = ok => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve(Boolean(ok));
+      };
+      const timer = setTimeout(() => {
+        sendMixcloudIframeCommand("seek", targetSec);
+        done(false);
+      }, 900);
+      try {
+        if (widget && typeof widget.seek === "function") {
+          const res = widget.seek(targetSec);
+          if (res && typeof res.then === "function") {
+            res.then(() => done(true), () => {
+              sendMixcloudIframeCommand("seek", targetSec);
+              done(false);
+            });
+            return;
+          }
+          sendMixcloudIframeCommand("seek", targetSec);
+          done(true);
+          return;
+        }
+      } catch (_) {}
+      sendMixcloudIframeCommand("seek", targetSec);
+      done(false);
+    });
+  }
+
+  function handleContinuousLoopSeekAndPlay(widget, showKey, token) {
+    if (!widget || token !== mixcloudLoadToken) return;
+    let didStart = false;
+    const startPlay = () => {
+      if (didStart || token !== mixcloudLoadToken || !widget) return;
+      didStart = true;
+      try {
+        if (typeof widget.setVolume === "function") {
+          widget.setVolume(volume).catch(() => {});
+        }
+      } catch (e) {}
+      try {
+        if (typeof widget.play === "function") {
+          const playRes = widget.play();
+          if (playRes && typeof playRes.then === "function") {
+            playRes.catch(() => sendMixcloudIframeCommand("play"));
+          }
+        } else {
+          sendMixcloudIframeCommand("play");
+        }
+      } catch (e) {
+        sendMixcloudIframeCommand("play");
+      }
+      if (isIOSDevice()) {
+        setTimeout(() => {
+          if (token !== mixcloudLoadToken || !widget) return;
+          try {
+            if (typeof widget.play === "function") {
+              widget.play().catch(() => {});
+            }
+          } catch (e) {}
+        }, 280);
+      }
+    };
+
+    const applySeekThenPlay = async dur => {
+      if (token !== mixcloudLoadToken) return;
+      const numericDur = Number(dur);
+      if (Number.isFinite(numericDur) && numericDur > 0) {
+        const seekSec = getContinuousSeekSeconds(numericDur);
+        if (seekSec > 0) {
+          await seekWidgetToOffset(widget, seekSec);
+          setTimeout(async () => {
+            if (token !== mixcloudLoadToken || !widget || typeof widget.getPosition !== "function") return;
+            try {
+              const curPos = Number(await widget.getPosition());
+              const expectedSec = getContinuousSeekSeconds(numericDur);
+              if (Number.isFinite(curPos) && curPos < Math.min(3, expectedSec * 0.5) && expectedSec > 5) {
+                await seekWidgetToOffset(widget, expectedSec);
+              }
+            } catch (_) {}
+          }, 650);
+        }
+      }
+      startPlay();
+    };
+
+    const resolveDurationAndSeek = (attemptsLeft = 6) => {
+      if (token !== mixcloudLoadToken) return;
+      if (widget && typeof widget.getDuration === "function") {
+        widget.getDuration().then(dur => {
+          if (token !== mixcloudLoadToken) return;
+          const numericDur = Number(dur);
+          if (Number.isFinite(numericDur) && numericDur > 0) {
+            applySeekThenPlay(numericDur);
+          } else if (attemptsLeft > 0) {
+            setTimeout(() => resolveDurationAndSeek(attemptsLeft - 1), 350);
+          } else {
+            startPlay();
+          }
+        }, () => {
+          if (token !== mixcloudLoadToken) return;
+          if (attemptsLeft > 0) {
+            setTimeout(() => resolveDurationAndSeek(attemptsLeft - 1), 350);
+          } else {
+            startPlay();
+          }
+        });
+      } else {
+        startPlay();
+      }
+    };
+    resolveDurationAndSeek(6);
+  }
+
+  function isIphoneFullscreenMode() {
+    return (isIOSDevice() || isStandaloneMode()) && window.matchMedia("(max-width: 1020px)").matches;
+  }
+
+  function showMixcloudPopup(showName = "BEAT Station", statusLabel = "Tuning In", hintText = "Starting stream…", isLiveAudio = false) {
+    if (popupDismissedManually) return;
+    const backdrop = $("mc-popup-backdrop");
+    if (!backdrop) return;
+    const useIphoneFullscreen = isIphoneFullscreenMode();
+    backdrop.classList.toggle("is-iphone-fullscreen", useIphoneFullscreen);
+    backdrop.classList.toggle("show-iphone-guide", isIOSDevice());
+    backdrop.classList.add("is-visible");
+    backdrop.setAttribute("aria-hidden", "false");
+  }
+
+  function clearIphonePopupGuide() {
+    const backdrop = $("mc-popup-backdrop");
+    if (!backdrop) return;
+    backdrop.classList.remove("show-iphone-guide");
+  }
+
+  function cancelPopupAutoHide() {
+    clearTimeout(popupAutoHideTimer);
+    popupAutoHideTimer = null;
+    popupAutoHideScheduled = false;
+  }
+
+  function hideMixcloudPopup(delayMs = 250) {
+    clearTimeout(popupAutoHideTimer);
+    popupAutoHideTimer = setTimeout(() => {
+      popupAutoHideScheduled = false;
+      const backdrop = $("mc-popup-backdrop");
+      if (!backdrop) return;
+      backdrop.classList.remove("is-visible");
+      backdrop.classList.remove("is-iphone-fullscreen");
+      backdrop.classList.remove("show-iphone-guide");
+      backdrop.setAttribute("aria-hidden", "true");
+    }, delayMs);
+  }
+
+  function schedulePopupDismissAfterConfirmedAudio() {
+    clearIphonePopupGuide();
+    if (popupDismissedManually || popupAutoHideScheduled || mode !== "mix") return;
+    const backdrop = $("mc-popup-backdrop");
+    if (!backdrop || !backdrop.classList.contains("is-visible")) return;
+
+    popupAutoHideScheduled = true;
+
+    const dismissDelay = backdrop.classList.contains("is-iphone-fullscreen")
+      ? 0
+      : ((isIOSDevice() || isStandaloneMode())
+          ? IOS_POPUP_DISMISS_AFTER_PLAY_MS
+          : DESKTOP_POPUP_DISMISS_AFTER_PLAY_MS);
+    hideMixcloudPopup(dismissDelay);
+  }
+
+  function confirmRealMixcloudAudioProgress(deltaSeconds = 0) {
+    if (mode !== "mix") return;
+    if (deltaSeconds > 0.08) {
+      confirmedAudioFrames += 1;
+      clearIphonePopupGuide();
+    }
+    if (!playing || buffering) {
+      setPlaybackVisuals(true, false, "Live Radio • Playing now");
+    }
+    const requiredFrames = isIphoneFullscreenMode()
+      ? 1
+      : ((isIOSDevice() || isStandaloneMode()) ? 2 : 1);
+    if (confirmedAudioFrames >= requiredFrames) {
+      schedulePopupDismissAfterConfirmedAudio();
+    }
+  }
+
+  function checkMixcloudPlayingState() {
+    if (mode !== "mix" || !mixcloudWidget || typeof mixcloudWidget.isPlaying !== "function") return;
+    try {
+      mixcloudWidget.isPlaying().then(isNow => {
+        if (mode !== "mix") return;
+        if (isNow) {
+          if (!playing || buffering) {
+            setPlaybackVisuals(true, false, "Live Radio • Playing now");
+          }
+          if (!isIOSDevice() && !isStandaloneMode()) {
+            schedulePopupDismissAfterConfirmedAudio();
+          }
+        }
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
+  function mountFreshMixcloudIframe(showKey, autoplay, token) {
+    const shell = $("mc-iframe-shell");
+    if (!shell) return;
+    clearInterval(mixcloudSyncInterval);
+    mixcloudSyncInterval = null;
+    lastMixcloudPosition = -1;
+    confirmedAudioFrames = 0;
+    cancelPopupAutoHide();
+    mixcloudReady = false;
+    mixcloudWidget = null;
+
+    const cleanKey = String(showKey || "").startsWith("/")
+      ? String(showKey)
+      : "/" + String(showKey || "");
+    const encodedFeed = encodeURIComponent(cleanKey);
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&mini=1&light=0&autoplay=${autoplay ? 1 : 0}&feed=${encodedFeed}`;
+    iframe.allow = "autoplay; encrypted-media; fullscreen; microphone";
+    iframe.style.pointerEvents = "auto";
+    iframe.title = "BEAT Station Player";
+    shell.innerHTML = "";
+    shell.appendChild(iframe);
+
+    const initApiWidget = () => {
+      if (token !== mixcloudLoadToken) return;
+      if (!window.Mixcloud || typeof window.Mixcloud.PlayerWidget !== "function") return;
+      try {
+        const widget = window.Mixcloud.PlayerWidget(iframe);
+        mixcloudWidget = widget;
+        let triggeredInitialSeek = false;
+        const triggerSeekOnce = () => {
+          if (triggeredInitialSeek || !autoplay || token !== mixcloudLoadToken) return;
+          triggeredInitialSeek = true;
+          mixcloudReady = true;
+          setTimeout(() => {
+            if (token === mixcloudLoadToken) {
+              handleContinuousLoopSeekAndPlay(widget, cleanKey, token);
+            }
+          }, STATION_START_DELAY_MS);
+        };
+
+        if (widget && widget.events && typeof widget.events.ready?.on === "function") {
+          widget.events.ready.on(() => {
+            if (token !== mixcloudLoadToken) return;
+            mixcloudReady = true;
+            triggerSeekOnce();
+          });
+        }
+
+        setTimeout(() => {
+          if (token === mixcloudLoadToken && autoplay && !triggeredInitialSeek) {
+            triggerSeekOnce();
+          }
+        }, 1400);
+
+        if (widget && widget.events && typeof widget.events.progress?.on === "function") {
+          widget.events.progress.on((seconds) => {
+            if (token !== mixcloudLoadToken || mode !== "mix") return;
+            const numericPos = Number(seconds);
+            if (Number.isFinite(numericPos) && numericPos >= 0) {
+              const delta = lastMixcloudPosition >= 0 ? (numericPos - lastMixcloudPosition) : 0;
+              lastMixcloudPosition = numericPos;
+              if (delta > 0.08 && delta < 5) {
+                confirmRealMixcloudAudioProgress(delta);
+              }
+            }
+          });
+        }
+
+        if (widget && widget.events && typeof widget.events.play?.on === "function") {
+          widget.events.play.on(() => {
+            if (token !== mixcloudLoadToken || mode !== "mix") return;
+            clearIphonePopupGuide();
+            setPlaybackVisuals(true, false, "Live Radio • Playing now");
+            if (isIphoneFullscreenMode()) {
+              confirmedAudioFrames = Math.max(confirmedAudioFrames, 1);
+              schedulePopupDismissAfterConfirmedAudio();
+            } else if (!isIOSDevice() && !isStandaloneMode()) {
+              schedulePopupDismissAfterConfirmedAudio();
+            }
+          });
+        }
+
+        if (widget && widget.events && typeof widget.events.pause?.on === "function") {
+          widget.events.pause.on(() => {
+            if (token !== mixcloudLoadToken || mode !== "mix") return;
+            confirmedAudioFrames = 0;
+            cancelPopupAutoHide();
+            if (!buffering) {
+              setPlaybackVisuals(false, false, "Paused");
+            }
+          });
+        }
+
+        if (widget && widget.events && typeof widget.events.ended?.on === "function") {
+          widget.events.ended.on(() => {
+            if (token !== mixcloudLoadToken || mode !== "mix") return;
+            confirmedAudioFrames = 0;
+            cancelPopupAutoHide();
+            stepDial(1);
+          });
+        }
+      } catch (err) {
+        console.warn("Mixcloud widget init warning:", err);
+      }
+    };
+
+    initApiWidget();
+
+    mixcloudSyncInterval = setInterval(() => {
+      if (token !== mixcloudLoadToken || mode !== "mix") return;
+      if (mixcloudWidget && typeof mixcloudWidget.getPosition === "function") {
+        Promise.all([
+          mixcloudWidget.getPosition().catch(() => null),
+          typeof mixcloudWidget.getDuration === "function"
+            ? mixcloudWidget.getDuration().catch(() => null)
+            : Promise.resolve(null)
+        ]).then(([pos, dur]) => {
+          if (token !== mixcloudLoadToken || mode !== "mix") return;
+          const numericPos = Number(pos);
+          const numericDur = Number(dur);
+          if (Number.isFinite(numericPos) && numericPos >= 0) {
+            const delta = lastMixcloudPosition >= 0 ? (numericPos - lastMixcloudPosition) : 0;
+            if (delta > 0.08 && delta < 5) {
+              confirmRealMixcloudAudioProgress(delta);
+            }
+            if (
+              Number.isFinite(numericDur) &&
+              numericDur > 5 &&
+              numericPos >= numericDur - 0.75 &&
+              lastMixcloudPosition < numericDur - 0.75
+            ) {
+              lastMixcloudPosition = numericPos;
+              stepDial(1);
+              return;
+            }
+            lastMixcloudPosition = numericPos;
+          }
+        });
+      }
+      checkMixcloudPlayingState();
+    }, 550);
+  }
+
+  function handleMixcloudPostMessage(event) {
+    if (!event || typeof event.data !== "string") return;
+    if (event.origin && !/mixcloud\.com/i.test(event.origin)) return;
+    try {
+      const payload = JSON.parse(event.data);
+      const evtName = String(payload?.event || payload?.type || "").toLowerCase();
+      if (mode !== "mix") return;
+      if (evtName.includes("ended") || evtName.includes("finish") || evtName.includes("complete")) {
+        confirmedAudioFrames = 0;
+        cancelPopupAutoHide();
+        stepDial(1);
+      } else if (evtName.includes("progress")) {
+        const pos = Number(payload?.data?.position ?? payload?.position);
+        if (Number.isFinite(pos) && pos >= 0) {
+          const delta = lastMixcloudPosition >= 0 ? (pos - lastMixcloudPosition) : 0;
+          lastMixcloudPosition = pos;
+          if (delta > 0.08 && delta < 5) {
+            confirmRealMixcloudAudioProgress(delta);
+          }
+        }
+      } else if (evtName.includes("play") && !evtName.includes("pause")) {
+        clearIphonePopupGuide();
+        setPlaybackVisuals(true, false, "Live Radio • Playing now");
+        if (isIphoneFullscreenMode()) {
+          confirmedAudioFrames = Math.max(confirmedAudioFrames, 1);
+          schedulePopupDismissAfterConfirmedAudio();
+        } else if (!isIOSDevice() && !isStandaloneMode()) {
+          schedulePopupDismissAfterConfirmedAudio();
+        }
+      } else if (evtName.includes("pause")) {
+        confirmedAudioFrames = 0;
+        cancelPopupAutoHide();
+        if (!buffering) {
+          setPlaybackVisuals(false, false, "Paused");
+        }
+      }
+    } catch (_) {
+      // Ignore non-JSON postMessage frames
+    }
+  }
+
+  function setPlaybackVisuals(isNowPlaying, isNowBuffering = false, customStatus = "") {
+    playing = isNowPlaying;
+    buffering = isNowBuffering;
+    if (connectingTimeout) {
+      clearTimeout(connectingTimeout);
+      connectingTimeout = null;
+    }
+    if (isNowBuffering) {
+      connectingTimeout = setTimeout(() => {
+        if (buffering) {
+          if (mode === "mix") {
+            checkMixcloudPlayingState();
+            if (buffering) {
+              popupDismissedManually = false;
+              setPlaybackVisuals(false, false, "Tap play on the mini player");
+              showMixcloudPopup(
+                activeShow?.name || "BEAT Station",
+                isIOSDevice() ? "Tap Play on iPhone" : "Tap Play Below",
+                isIOSDevice()
+                  ? "iPhone Safari requires a tap inside the widget to start audio"
+                  : "Tap the ▶ button below to start audio",
+                false
+              );
+            }
+          } else {
+            setPlaybackVisuals(false, false, "Tap play to start live stream");
+          }
+        }
+      }, isIOSDevice() ? 2200 : 4500);
+    }
+
+    const eq = $("eq");
+    const heroPlay = $("hero-play");
+    const miniPlay = $("mini-play");
+    const subline = $("station-subline");
+    const miniSub = $("mini-sub");
+    const prompt = $("select-prompt");
+
+    if (eq) eq.classList.toggle("paused", !isNowPlaying || isNowBuffering);
+    if (heroPlay) {
+      if (isNowBuffering) {
+        heroPlay.innerHTML = `⏳ <span>Connecting…</span>`;
+      } else if (isNowPlaying) {
+        heroPlay.innerHTML = `Ⅱ <span>Pause</span>`;
+      } else {
+        heroPlay.innerHTML = `▶ <span>${mode === "live" ? "Listen live" : "Play station"}</span>`;
+      }
+    }
+    if (miniPlay) {
+      miniPlay.textContent = isNowBuffering ? "⏳" : (isNowPlaying ? "Ⅱ" : "▶");
+    }
+
+    const activeStatusText = customStatus || (
+      isNowBuffering
+        ? "Connecting audio stream…"
+        : (isNowPlaying
+            ? "Live Radio • Playing now"
+            : "Live Radio • Paused")
+    );
+    if (subline) subline.textContent = activeStatusText;
+    if (miniSub) miniSub.textContent = activeStatusText;
+    if (prompt) {
+      prompt.textContent = isNowPlaying
+        ? `Live on ${activeShow?.name || "BEAT North Wales"}`
+        : "Select a station to listen";
+    }
+
+    keepDialOpen();
     renderStreamsList();
   }
 
-  function normalize(item,category){
-    return {
-      key:item.key||item.url||"",
-      name:item.name||item.title||"Untitled station",
-      picture:item.pictures?.large||item.pictures?.medium||item.picture||ART,
-      category,
-      owner:item.user?.name||item.owner?.name||"BEAT",
-      url:item.url||"",
-      duration:item.audio_length||0
-    };
-  }
-
-  function setActiveStream(key){
-    document.querySelectorAll("[data-stream-key]").forEach(el=>el.classList.toggle("active",el.dataset.streamKey===key));
-    document.querySelectorAll('[data-station="live"]').forEach(el=>el.classList.toggle("active",key==="live"));
-  }
-
-  function renderStreamsList(){
-    const stripList = $("station-strip-list");
-    const sideList = $("streams-list");
-    if(!stripList || !sideList)return;
-
-    const activeKey = mode==="live" ? "live" : (activeShow?.key || "");
-    const livePillHtml = `<button class="pill-station ${activeKey==="live"?"active":""}" data-station="live"><img src="${escapeHtml(ART)}" alt=""><span>BEAT North Wales</span></button>`;
-    const showPillsHtml = shows.map(s=>`<button class="pill-station ${activeKey===s.key?"active":""}" data-stream-key="${escapeHtml(s.key)}"><img src="${escapeHtml(s.picture)}" alt=""><span>${escapeHtml(s.name)}</span></button>`).join("");
-    stripList.innerHTML = livePillHtml + showPillsHtml;
-
-    const getActionHtml = (isActive, label) => {
-      if(isActive){
-        return `<button class="station-action" aria-label="${escapeHtml(label)}"><span class="row-eq ${playing?"":"paused"}"><span></span><span></span><span></span></span></button>`;
-      }
-      return `<button class="station-action" aria-label="Play ${escapeHtml(label)}">▶</button>`;
-    };
-
-    const liveSideHtml = `<div class="station ${activeKey==="live"?"active":""}" data-station="live"><img class="station-art" src="${escapeHtml(ART)}" alt=""><div class="station-info"><b>BEAT North Wales</b><small>${activeKey==="live" && playing ? "Now playing" : "Live radio"}</small></div>${getActionHtml(activeKey==="live","BEAT North Wales")}</div>`;
-    const showSideHtml = shows.map(s=>{
-      const isRowActive = activeKey===s.key;
-      const metaText = isRowActive && playing ? "Now playing" : "Live radio";
-      return `<div class="station ${isRowActive?"active":""}" data-stream-key="${escapeHtml(s.key)}"><img class="station-art" src="${escapeHtml(s.picture)}" alt=""><div class="station-info"><b>${escapeHtml(s.name)}</b><small>${escapeHtml(metaText)}</small></div>${getActionHtml(isRowActive,s.name)}</div>`;
+  function renderStreamsList() {
+    const ring = $("orbital-ring");
+    if (!ring) return;
+    const focalDeg = getFocalAngleDeg();
+    const currentKey = mode === "live" ? "live" : (activeShow?.key || "live");
+    dialStations = buildDialStations();
+    const foundIdx = dialStations.findIndex(st => st.id === currentKey);
+    activeDialIndex = foundIdx !== -1 ? foundIdx : 0;
+    targetDialAngle = focalDeg - activeDialIndex * STEP_ANGLE_DEG;
+    if (!isDraggingDial && Math.abs(dialAngle - targetDialAngle) > 360) {
+      dialAngle = targetDialAngle;
+    }
+    ring.innerHTML = dialStations.map((st, idx) => {
+      const isFocal = idx === activeDialIndex;
+      return `
+        <button type="button" class="orb-node ${isFocal ? "is-focal" : ""}" data-dial-idx="${idx}" data-station-type="${st.type}" aria-label="${escapeHtml(st.name)} (Live Radio)">
+          <img class="orb-node-bg" src="${escapeHtml(st.picture)}" alt="">
+          <span class="orb-node-label">${escapeHtml(st.shortLabel)}</span>
+        </button>
+      `;
     }).join("");
-    sideList.innerHTML = liveSideHtml + showSideHtml;
-
-    document.querySelectorAll('[data-station="live"]').forEach(el=>el.addEventListener("click",()=>playLive()));
-    document.querySelectorAll("[data-stream-key]").forEach(el=>el.addEventListener("click",()=>{
-      const target = shows.find(s=>s.key===el.dataset.streamKey);
-      if(target)loadMix(target,true);
-    }));
+    ring.querySelectorAll(".orb-node").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.stopPropagation();
+        if (dragMoved) return;
+        const idx = Number(btn.dataset.dialIdx);
+        activateDialStation(idx, true);
+      });
+    });
   }
 
-  function getShowVersionSignature(show){
-    return `${show.key}|${show.name}|${show.picture}|${show.duration}`;
-  }
-
-  function applyUpdatedShowMetadata(updatedShow){
-    if(!updatedShow || mode!=="mix" || !activeShow || activeShow.key!==updatedShow.key)return;
-    const prevSignature = getShowVersionSignature(activeShow);
-    const nextSignature = getShowVersionSignature(updatedShow);
-    activeShow = {...activeShow, ...updatedShow};
-    if($("hero-cover").src !== updatedShow.picture)$("hero-cover").src = updatedShow.picture;
-    if($("mini-cover").src !== updatedShow.picture)$("mini-cover").src = updatedShow.picture;
-    if($("hero-title").textContent !== updatedShow.name)$("hero-title").textContent = updatedShow.name;
-    if($("mini-title").textContent !== updatedShow.name)$("mini-title").textContent = updatedShow.name;
-    $("hero-subtitle").textContent = "Live Radio";
-    if(prevSignature !== nextSignature){
-      delete randomizedShowsMap[updatedShow.key];
-      loadMix(updatedShow, playing);
-      notify("Updated station stream & artwork");
-    }
-  }
-
-  async function fetchFeedPages(feed){
-    let next=feed.url+(feed.url.includes("?")?"&":"?")+"limit=100&offset=0";
-    const items=[];
-    const visited=new Set();
-    while(next && items.length<500 && !visited.has(next)){
-      visited.add(next);
-      const response=await fetch(next,{cache:"no-store"});
-      if(!response.ok)throw Error("Station feed returned "+response.status);
-      const data=await response.json();
-      items.push(...(data.data||[]).map(x=>normalize(x,feed.key)));
-      next=data.paging?.next||null;
-    }
-    return items;
-  }
-
-  async function fetchShows({quiet=false}={}){
-    if(catalogueRefreshing)return;
-    catalogueRefreshing=true;
-    if(!quiet && !shows.length)$("status").textContent="Loading streams…";
-    try{
-      const results=await Promise.all(API_FEEDS.map(async feed=>{
-        try{return await fetchFeedPages(feed)}
-        catch(error){
-          console.warn("Station feed unavailable:",feed.key,error);
-          const existing=shows.filter(x=>x.category===feed.key);
-          return existing.length?existing:fallback.filter(x=>x.category===feed.key);
-        }
-      }));
-      const merged=results.flat();
-      const unique=new Map();
-      merged.forEach(show=>{if(show.key)unique.set(show.key,show)});
-      if(unique.size){
-        shows=[...unique.values()];
-        renderStreamsList();
-        const newestShow = shows[0];
-        if(activeShow){
-          const refreshedMatch = shows.find(s=>s.key===activeShow.key);
-          if(refreshedMatch)applyUpdatedShowMetadata(refreshedMatch);
-        }
-        if(newestShow){
-          const newestSig = getShowVersionSignature(newestShow);
-          if(latestShowKey && latestShowKey !== newestShow.key){
-            if(mode==="mix")loadMix(newestShow, playing);
-          }else if(latestShowKey === newestShow.key && latestShowStamp && latestShowStamp !== newestSig){
-            if(mode==="mix")loadMix(newestShow, playing);
-          }
-          latestShowKey = newestShow.key;
-          latestShowStamp = newestSig;
-        }
-      }
-      if(!quiet){
-        if(mode==="live")$("status").textContent="Press play to start listening";
-      }
-    }catch(error){
-      console.warn("Could not refresh station catalogue:",error);
-      if(!shows.length)shows=fallback;
-      if(mode==="live")$("status").textContent="Press play to start listening";
-    }finally{catalogueRefreshing=false}
-  }
-
-  function getEmbedUrl(show){return "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&mini=1&light=0&autoplay=0&feed="+encodeURIComponent(show.key)}
-
-  function mountWidgetInstance(show,token,onReadyCallback){
-    $("widget-slot").innerHTML=`<iframe title="BEAT station player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" src="${getEmbedUrl(show)}"></iframe>`;
-    const frame=$("widget-slot").querySelector("iframe");
-    if(!window.Mixcloud?.PlayerWidget||!frame){
-      $("status").textContent="Use the station controls to start listening.";
+  function updateOrbitalLayout() {
+    const corner = $("orbital-corner");
+    const hub = $("orbital-hub");
+    const ring = $("orbital-ring");
+    if (!corner || !hub || !ring || !dialStations.length) {
+      requestAnimationFrame(updateOrbitalLayout);
       return;
     }
-    try{
-      const instance=Mixcloud.PlayerWidget(frame);
-      instance.ready.then(()=>{
-        if(token!==widgetLoadToken)return;
-        widget=instance;widgetReady=true;
-        if(typeof instance.setVolume==="function")Promise.resolve(instance.setVolume(volume)).catch(()=>{});
-        if(instance.events?.play?.on)instance.events.play.on(()=>onStationPlaying(token));
-        if(instance.events?.pause?.on)instance.events.pause.on(()=>{if(token===widgetLoadToken && !simStartPending)setPlaying(false,"Paused")});
-        if(instance.events?.ended?.on)instance.events.ended.on(()=>{if(token===widgetLoadToken)setPlaying(false,"Stream ended")});
-        if(typeof onReadyCallback==="function")onReadyCallback(instance);
-      }).catch(()=>{$("status").textContent="Use the station controls to start listening."});
-    }catch(e){
-      console.warn(e);
-      $("status").textContent="Station player could not initialise.";
+    const domeMode = isCompactDomeViewport();
+    const focalDeg = domeMode ? 90 : 0;
+    dialAngle += (targetDialAngle - dialAngle) * 0.14;
+
+    const safeTopPx = domeMode
+      ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--safe-top")) || 0
+      : 0;
+    const radius = domeMode
+      ? Math.max(80, (hub.offsetHeight || 152) - safeTopPx)
+      : (hub.offsetWidth || 360);
+    const originX = domeMode ? (corner.offsetWidth / 2) : 0;
+    const originY = domeMode ? safeTopPx : (corner.offsetHeight / 2);
+    const total = dialStations.length;
+    const cycleSpan = total * STEP_ANGLE_DEG;
+    const nodes = ring.children;
+
+    const visibleSlots = new Set([
+      (((activeDialIndex - 1) % total) + total) % total,
+      activeDialIndex,
+      (activeDialIndex + 1) % total
+    ]);
+
+    for (let i = 0; i < nodes.length; i++) {
+      const node = nodes[i];
+      let angleDeg = dialAngle + i * STEP_ANGLE_DEG;
+      let diff = (angleDeg - focalDeg) % cycleSpan;
+      if (diff > cycleSpan / 2) diff -= cycleSpan;
+      if (diff < -cycleSpan / 2) diff += cycleSpan;
+      angleDeg = focalDeg + diff;
+      const rad = (angleDeg * Math.PI) / 180;
+      const distFromFocal = Math.abs(diff);
+      const isVisible = visibleSlots.has(i) && distFromFocal <= STEP_ANGLE_DEG * 1.45;
+      const scale = distFromFocal < 14 ? 1.16 : 0.92;
+      const radialOffset = radius + (domeMode ? 6 : 18);
+      const x = originX + Math.cos(rad) * radialOffset;
+      const y = originY + Math.sin(rad) * radialOffset;
+      const isFocal = distFromFocal < 14;
+
+      node.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(3)})`;
+      node.style.opacity = isVisible ? "1" : "0";
+      node.style.pointerEvents = isVisible ? "auto" : "none";
+      node.style.zIndex = isFocal ? "12" : "8";
+      node.classList.toggle("is-focal", isFocal);
+      node.classList.toggle("is-satellite", false);
+      node.classList.toggle("is-void", false);
+    }
+    requestAnimationFrame(updateOrbitalLayout);
+  }
+
+  function syncNearestDialStation() {
+    const total = dialStations.length;
+    if (!total) return;
+    const focalDeg = getFocalAngleDeg();
+    const rawIdx = Math.round((focalDeg - targetDialAngle) / STEP_ANGLE_DEG);
+    const normIdx = ((rawIdx % total) + total) % total;
+    activateDialStation(normIdx, true);
+  }
+
+  function getPointerDialAngle(clientX, clientY) {
+    const corner = $("orbital-corner");
+    const rect = corner ? corner.getBoundingClientRect() : { left: 0, top: 0, width: 0, height: 0 };
+    if (isCompactDomeViewport()) {
+      const originX = rect.left + rect.width / 2;
+      const originY = rect.top;
+      return Math.atan2(clientY - originY, clientX - originX) * (180 / Math.PI);
+    } else {
+      const originX = rect.left;
+      const originY = rect.top + rect.height / 2;
+      return Math.atan2(clientY - originY, clientX - originX) * (180 / Math.PI);
     }
   }
 
-  function loadMix(show,autoplay=true){
-    if(!show)return;
-    mode="mix";activeShow=show;playing=false;widgetReady=false;widget=null;
-    delete randomizedShowsMap[show.key];
-    simOffsetApplied=false;simStartPending=false;
-    audio.pause();audio.src="";
-    setActiveStream(show.key);
-    renderStreamsList();
-    $("widget-slot").classList.add("active");
-    $("hero-cover").src=show.picture;$("mini-cover").src=show.picture;$("hero-title").textContent=show.name;$("mini-title").textContent=show.name;$("mini-sub").textContent="Live radio";$("hero-subtitle").textContent="Live Radio";$("mode-tag").textContent="Live Radio Broadcast";$("hero-live").innerHTML='<i></i> Live';$("feature-foot-left").textContent="BEAT Radio Network";$("feature-foot-right").textContent="On Air";$("status").textContent="Tuning into station…";
+  function setupOrbitalInteractions() {
+    const corner = $("orbital-corner");
+    if (!corner) return;
 
-    const token=++widgetLoadToken;
-    mountWidgetInstance(show,token,(instance)=>{
-      $("status").textContent="Tuning into station…";
-      if(autoplay){
-        randomStart(instance,show.key,token);
+    keepDialOpen();
+
+    window.addEventListener("resize", () => {
+      keepDialOpen();
+      snapDialToIndex(activeDialIndex);
+    });
+
+    corner.addEventListener("wheel", e => {
+      e.preventDefault();
+      const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      targetDialAngle -= delta * 0.22;
+      clearTimeout(wheelTuneTimer);
+      wheelTuneTimer = setTimeout(syncNearestDialStation, 160);
+    }, { passive: false });
+
+    corner.addEventListener("pointerdown", e => {
+      if (e.target.closest("a")) return;
+      isDraggingDial = true;
+      dragMoved = false;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      dragStartPointerAngle = getPointerDialAngle(e.clientX, e.clientY);
+      dragStartDialAngle = targetDialAngle;
+      corner.setPointerCapture?.(e.pointerId);
+    });
+
+    window.addEventListener("pointermove", e => {
+      if (!isDraggingDial) return;
+      const distPx = Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY);
+      if (distPx > 8) dragMoved = true;
+      if (isCompactDomeViewport()) {
+        const dx = e.clientX - dragStartX;
+        targetDialAngle = dragStartDialAngle - dx * 0.36;
+      } else {
+        const currentPointerAngle = getPointerDialAngle(e.clientX, e.clientY);
+        let diff = currentPointerAngle - dragStartPointerAngle;
+        if (diff > 180) diff -= 360;
+        if (diff < -180) diff += 360;
+        if (Math.abs(diff) > 4) dragMoved = true;
+        targetDialAngle = dragStartDialAngle + diff * 1.15;
       }
     });
-    if(!autoplay)setPlaying(false,"Station ready to play");
-    syncMini();
-  }
 
-  function onStationPlaying(token){
-    if(token!==widgetLoadToken||mode!=="mix")return;
-    setPlaying(true,"Streaming live radio");
-  }
-
-  function getClockLoopOffset(durationSeconds, fallbackDurationSeconds=0){
-    const effectiveDuration = Number(durationSeconds) > 0
-      ? Number(durationSeconds)
-      : Number(fallbackDurationSeconds) || 0;
-    if(effectiveDuration <= 0)return 0;
-    const elapsedSeconds = Math.floor((Date.now() - BROADCAST_EPOCH_MS) / 1000);
-    const wrappedElapsed = ((elapsedSeconds % effectiveDuration) + effectiveDuration) % effectiveDuration;
-    return Math.floor(wrappedElapsed);
-  }
-
-  async function randomStart(instance,key,token){
-    if(!instance||token!==widgetLoadToken||simStartPending)return;
-    simStartPending=true;
-    try{
-      if(typeof instance.setVolume==="function")await Promise.resolve(instance.setVolume(0)).catch(()=>{});
-      await Promise.resolve(instance.play());
-      if(token!==widgetLoadToken)return;
-      await new Promise(resolve=>setTimeout(resolve,STATION_START_DELAY_MS));
-      if(token!==widgetLoadToken)return;
-      const widgetDuration=Number(await instance.getDuration())||0;
-      if(widgetDuration > 0 && activeShow?.key === key && !activeShow.duration){
-        activeShow.duration = widgetDuration;
+    window.addEventListener("pointerup", e => {
+      if (!isDraggingDial) return;
+      const wasDrag = dragMoved;
+      isDraggingDial = false;
+      if (wasDrag) {
+        const total = dialStations.length;
+        if (total) {
+          const focalDeg = getFocalAngleDeg();
+          const rawIdx = Math.round((focalDeg - targetDialAngle) / STEP_ANGLE_DEG);
+          const normIdx = ((rawIdx % total) + total) % total;
+          activeDialIndex = normIdx;
+          snapDialToIndex(normIdx);
+          const station = dialStations[normIdx];
+          if (station) {
+            if (station.type === "live" && mode !== "live") playLive(true);
+            else if (station.show && (mode !== "mix" || activeShow?.key !== station.show.key)) loadMix(station.show, true);
+          }
+        }
+        setTimeout(() => { dragMoved = false; }, 80);
+      } else {
+        const tappedNode = document.elementFromPoint(e.clientX, e.clientY)?.closest(".orb-node");
+        if (tappedNode) {
+          const idx = Number(tappedNode.dataset.dialIdx);
+          activateDialStation(idx, true);
+        }
       }
-      const fallbackDuration=activeShow?.key===key ? Number(activeShow?.duration)||0 : 0;
-      const targetSecond=getClockLoopOffset(widgetDuration, fallbackDuration);
-      if(targetSecond>5){
-        await instance.seek(targetSecond);
-        if(token!==widgetLoadToken)return;
-      }
-      randomizedShowsMap[key]=true;simOffsetApplied=true;
-      if(typeof instance.setVolume==="function")await Promise.resolve(instance.setVolume(volume)).catch(()=>{});
-      await Promise.resolve(instance.play());
-      if(token===widgetLoadToken){
-        onStationPlaying(token);
-      }
-    }catch(error){
-      console.warn("Station start/seek failed:",error);
-      if(token!==widgetLoadToken)return;
-      setPlaying(false,"Press play to start listening");
-    }finally{if(token===widgetLoadToken)simStartPending=false}
+    });
+
+    window.addEventListener("pointercancel", () => {
+      isDraggingDial = false;
+      dragMoved = false;
+    });
   }
 
-  function playLive(){
-    mode="live";activeShow=null;widgetLoadToken++;widget=null;widgetReady=false;
-    $("widget-slot").classList.remove("active");$("widget-slot").innerHTML="";
-    if(audio.src !== LIVE_URL)audio.src=LIVE_URL;
-    audio.volume=volume;
+  // =========================================================
+  // SHOW CATALOGUE FETCHING
+  // =========================================================
+  async function fetchShows({ quiet = false } = {}) {
+    if (catalogueRefreshing) return;
+    catalogueRefreshing = true;
+    const statusEl = $("status");
+    if (!quiet && !shows.length && statusEl) statusEl.textContent = "Loading streams…";
+    const fetched = [];
+    for (const feed of API_FEEDS) {
+      try {
+        const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timeoutId = controller ? setTimeout(() => controller.abort(), 4500) : null;
+        const res = await fetch(feed.url, controller ? { signal: controller.signal } : {});
+        if (timeoutId) clearTimeout(timeoutId);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && Array.isArray(data.data)) {
+            data.data.forEach(item => {
+              if (item && item.key) fetched.push(normalize(item, feed.key));
+            });
+          }
+        }
+      } catch (err) {
+        console.warn("Mixcloud API feed warning:", feed.key, err);
+      }
+    }
+    const unique = new Map();
+    fetched.forEach(s => { if (s.key) unique.set(s.key, s); });
+    if (unique.size > 0) {
+      shows = [...unique.values()];
+    } else if (!shows.length) {
+      shows = fallback;
+    }
+    renderStreamsList();
+    catalogueRefreshing = false;
+  }
+
+  // =========================================================
+  // PLAYBACK SWITCHING (Live Stream vs Mixcloud Station with Popup)
+  // =========================================================
+  function playLive(autoplay = true) {
+    mode = "live";
+    activeShow = null;
+    popupDismissedManually = false;
+    confirmedAudioFrames = 0;
+    cancelPopupAutoHide();
+    mixcloudLoadToken++;
+    if (mixcloudWidget && mixcloudReady) {
+      try { mixcloudWidget.pause(); } catch (e) {}
+    }
+    const shell = $("mc-iframe-shell");
+    if (shell) shell.innerHTML = "";
+    mixcloudWidget = null;
+    mixcloudReady = false;
+    hideMixcloudPopup(0);
     setActiveStream("live");
     renderStreamsList();
-    $("hero-cover").src=ART;$("mini-cover").src=ART;$("hero-title").textContent="BEAT North Wales";$("mini-title").textContent="BEAT North Wales";$("mini-sub").textContent="Live radio";$("hero-subtitle").textContent="Live Radio";$("mode-tag").textContent="Live Radio Broadcast";$("hero-live").innerHTML='<i></i> Live';$("feature-foot-left").textContent="BEAT Radio Network";$("feature-foot-right").textContent="On Air";
-    setPlaying(true,"Streaming live radio");
-    audio.play().catch(()=>{setPlaying(false,"Tap play to start the live stream")});syncMini();
-  }
-
-  function syncMini(){$("mini-sub").textContent="Live radio"}
-  function pauseCurrent(){if(mode==="live"){audio.pause();setPlaying(false,"Paused")}else if(widget){widget.pause();setPlaying(false,"Paused")}else setPlaying(false,"Paused")}
-  function togglePlay(){
-    if(playing){pauseCurrent();return}
-    if(mode==="live"){
-      if(!audio.src)audio.src=LIVE_URL;
-      audio.volume=volume;
-      setPlaying(true,"Streaming live radio");
-      audio.play().catch(()=>{});
-    }else if(widget){
-      randomStart(widget,activeShow?.key,widgetLoadToken);
-    }else if(activeShow){
-      loadMix(activeShow,true);
+    $("hero-cover").src = ART;
+    $("mini-cover").src = ART;
+    $("hero-title").textContent = "BEAT North Wales";
+    $("mini-title").textContent = "BEAT North Wales";
+    $("mini-sub").textContent = "Live Radio • Ready";
+    $("hero-live").classList.remove("is-show");
+    $("hero-live").innerHTML = "<i></i> Live";
+    $("feature-foot-left").textContent = "BEAT Radio Network • Live Broadcast";
+    $("feature-foot-right").textContent = "On Air";
+    audio.muted = false;
+    audio.volume = volume;
+    if (autoplay) {
+      setPlaybackVisuals(true, true, "Connecting live stream…");
+      audio.src = LIVE_URL + "?_=" + Date.now();
+      audio.load();
+      audio.play().then(() => {
+        setPlaybackVisuals(true, false, "Live Radio • Playing now");
+      }).catch(() => {
+        setPlaybackVisuals(false, false, "Tap play to start the live stream");
+      });
+    } else {
+      setPlaybackVisuals(false, false, "Select a station to listen");
     }
   }
-  function nextMix(){if(!shows.length)return;const idx=shows.findIndex(s=>s.key===activeShow?.key);const next=shows[(idx+1)%shows.length];loadMix(next,true)}
 
-  $("hero-play").addEventListener("click",togglePlay);$("mini-play").addEventListener("click",togglePlay);$("mini-next").addEventListener("click",nextMix);
-  $("strip-prev").addEventListener("click",()=>$("station-strip-list").scrollBy({left:-220,behavior:"smooth"}));
-  $("strip-next").addEventListener("click",()=>$("station-strip-list").scrollBy({left:220,behavior:"smooth"}));
-  document.querySelectorAll('[data-station="live"]').forEach(el=>el.addEventListener("click",()=>playLive()));
-  $("volume").addEventListener("input",e=>{volume=Number(e.target.value);audio.volume=volume;$("volume-label").textContent=Math.round(volume*100)+"%";if(widget&&typeof widget.setVolume==="function")widget.setVolume(volume).catch(()=>{})});
-  audio.addEventListener("playing",()=>{if(mode==="live")setPlaying(true,"Streaming live radio")});
-  audio.addEventListener("pause",()=>{if(mode==="live"&&audio.src)setPlaying(false,"Paused")});
-  audio.addEventListener("waiting",()=>{if(mode==="live"&&playing)$("status").textContent="Buffering live radio…"});
-  audio.addEventListener("ended",()=>{if(mode==="live")setPlaying(false,"Stream ended")});
+  function loadMix(show, autoplay = true) {
+    if (!show) return;
+    audio.pause();
+    mode = "mix";
+    activeShow = show;
+    popupDismissedManually = false;
+    confirmedAudioFrames = 0;
+    cancelPopupAutoHide();
+    const token = ++mixcloudLoadToken;
+    setActiveStream(show.key);
+    renderStreamsList();
+    $("hero-cover").src = show.picture;
+    $("mini-cover").src = show.picture;
+    $("hero-title").textContent = show.name;
+    $("mini-title").textContent = show.name;
+    $("mini-sub").textContent = "Live Radio • Tuning";
+    $("hero-live").classList.remove("is-show");
+    $("hero-live").innerHTML = "<i></i> Live";
+    $("feature-foot-left").textContent = "BEAT Radio Network • Live Stream";
+    $("feature-foot-right").textContent = "On Air";
+    setPlaybackVisuals(false, autoplay, autoplay ? "Tuning into live stream…" : "Press play to start listening");
+    if (autoplay) {
+      showMixcloudPopup(
+        show.name,
+        "Tuning In",
+        (isIOSDevice() || isStandaloneMode())
+          ? "Tap ▶ inside the player below to start audio"
+          : "Starting live stream…",
+        false
+      );
+    }
+    mountFreshMixcloudIframe(show.key, autoplay, token);
+  }
 
+  function togglePlay() {
+    audio.muted = false;
+    audio.volume = volume;
+    if (mode === "live") {
+      if (playing || buffering) {
+        audio.pause();
+        setPlaybackVisuals(false, false, "Paused");
+      } else {
+        playLive(true);
+      }
+      return;
+    }
+
+    // Mixcloud station mode
+    if (playing || buffering) {
+      if (mixcloudWidget) {
+        try { mixcloudWidget.pause(); } catch (e) {}
+      }
+      confirmedAudioFrames = 0;
+      cancelPopupAutoHide();
+      hideMixcloudPopup(0);
+      setPlaybackVisuals(false, false, "Paused");
+    } else {
+      popupDismissedManually = false;
+      confirmedAudioFrames = 0;
+      cancelPopupAutoHide();
+      showMixcloudPopup(
+        activeShow?.name || "BEAT Station",
+        "Tuning In",
+        (isIOSDevice() || isStandaloneMode())
+          ? "Tap ▶ inside the player below to start audio"
+          : "Starting live stream…",
+        false
+      );
+      setPlaybackVisuals(false, true, "Tuning into live stream…");
+      if (mixcloudWidget && mixcloudReady) {
+        handleContinuousLoopSeekAndPlay(mixcloudWidget, activeShow?.key, mixcloudLoadToken);
+      } else if (activeShow) {
+        loadMix(activeShow, true);
+      }
+    }
+  }
+
+  // =========================================================
+  // EVENT LISTENERS & INITIALIZATION
+  // =========================================================
+  $("hero-play").addEventListener("click", togglePlay);
+  $("mini-play").addEventListener("click", togglePlay);
+  $("mini-next").addEventListener("click", () => stepDial(1));
+  $("volume").addEventListener("input", e => {
+    volume = Number(e.target.value);
+    audio.volume = volume;
+    $("volume-label").textContent = Math.round(volume * 100) + "%";
+    if (mixcloudWidget && typeof mixcloudWidget.setVolume === "function") {
+      mixcloudWidget.setVolume(volume).catch(() => {});
+    }
+  });
+  audio.addEventListener("playing", () => {
+    if (mode === "live") setPlaybackVisuals(true, false, "Streaming live radio");
+  });
+  audio.addEventListener("pause", () => {
+    if (mode === "live" && audio.src) setPlaybackVisuals(false, false, "Paused");
+  });
+  audio.addEventListener("error", () => {
+    if (mode === "live") setPlaybackVisuals(false, false, "Stream connection paused — tap play");
+  });
+  window.addEventListener("message", handleMixcloudPostMessage);
+
+  // =========================================================
+  // IPHONE / HOME SCREEN APP INSTALLER
+  // =========================================================
+  let deferredInstallPrompt = null;
+  function setupHomeScreenInstaller() {
+    if (isStandaloneMode()) return;
+    const banner = $("ios-install-banner");
+    const openBtn = $("ios-install-open");
+    const dismissBtn = $("ios-install-dismiss");
+    const sheet = $("ios-guide-sheet");
+    const closeSheetBtn = $("ios-guide-close");
+    const subtitleEl = $("ios-install-subtitle");
+    const stepsEl = $("ios-guide-steps");
+    try {
+      const manifest = {
+        name: "BEAT Player",
+        short_name: "BEAT Player",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#0c0c0e",
+        theme_color: "#d42b24",
+        icons: [
+          {
+            src: APP_ICON,
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "any maskable"
+          }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      const manifestUrl = URL.createObjectURL(blob);
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = manifestUrl;
+      document.head.appendChild(link);
+    } catch (_) {}
+
+    const showSheet = () => {
+      if (!sheet) return;
+      sheet.classList.add("is-visible");
+      sheet.setAttribute("aria-hidden", "false");
+    };
+    const hideSheet = () => {
+      if (!sheet) return;
+      sheet.classList.remove("is-visible");
+      sheet.setAttribute("aria-hidden", "true");
+    };
+    const showBanner = () => {
+      if (!banner || isStandaloneMode()) return;
+      banner.classList.add("is-visible");
+    };
+    const hideBanner = () => {
+      if (!banner) return;
+      banner.classList.remove("is-visible");
+    };
+
+    if (isIOSDevice()) {
+      if (subtitleEl) subtitleEl.textContent = "Tap Get App to pin to iPhone Home Screen";
+      setTimeout(showBanner, 900);
+    }
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (subtitleEl) subtitleEl.textContent = "Install BEAT Player on your device";
+      showBanner();
+    });
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      hideBanner();
+      hideSheet();
+      showToast("BEAT Player installed");
+    });
+    if (openBtn) {
+      openBtn.addEventListener("click", async () => {
+        if (deferredInstallPrompt) {
+          try {
+            deferredInstallPrompt.prompt();
+            await deferredInstallPrompt.userChoice;
+          } catch (_) {}
+          deferredInstallPrompt = null;
+          hideBanner();
+          return;
+        }
+        if (stepsEl && !isIOSDevice()) {
+          stepsEl.innerHTML = `
+            <div class="ios-guide-step">
+              <span class="ios-step-badge">1</span>
+              <div>Open your browser menu (<b>⋮</b> or <b>⋯</b>).</div>
+            </div>
+            <div class="ios-guide-step">
+              <span class="ios-step-badge">2</span>
+              <div>Select <b>Install app</b> or <b>Add to Home screen</b>.</div>
+            </div>
+          `;
+        }
+        showSheet();
+      });
+    }
+    if (dismissBtn) {
+      dismissBtn.addEventListener("click", () => {
+        hideBanner();
+        hideSheet();
+      });
+    }
+    if (closeSheetBtn) {
+      closeSheetBtn.addEventListener("click", hideSheet);
+    }
+    if (sheet) {
+      sheet.addEventListener("click", e => {
+        if (e.target === sheet) hideSheet();
+      });
+    }
+  }
+
+  setupHomeScreenInstaller();
+  renderStreamsList();
+  keepDialOpen();
+  setupOrbitalInteractions();
+  requestAnimationFrame(updateOrbitalLayout);
   fetchShows();
-  setInterval(()=>fetchShows({quiet:true}), CATALOGUE_REFRESH_MS);
+  setInterval(() => fetchShows({ quiet: true }), CATALOGUE_REFRESH_MS);
 })();
 </script>
 </body>
