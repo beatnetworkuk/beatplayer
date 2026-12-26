@@ -300,9 +300,6 @@
   <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
     <button type="button" data-page-link="home" class="flex items-center gap-3 shrink-0 group">
       <img src="https://i.ibb.co/TBf0XtWG/2010s-1.png" alt="BEAT Player" class="h-8 w-auto object-contain brightness-0 invert group-hover:scale-105 transition-transform">
-      <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-teal-300 bg-teal-500/10 border border-teal-400/30 px-2.5 py-0.5 rounded-full">
-        <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span> On Air
-      </span>
     </button>
 
     <nav class="flex items-center gap-1 sm:gap-1.5 bg-white/5 border border-white/10 p-1 rounded-full overflow-x-auto" aria-label="Main navigation">
@@ -310,9 +307,7 @@
       <button type="button" data-page-link="about" class="nav-btn px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-zinc-300 border border-transparent hover:text-white transition whitespace-nowrap">About</button>
     </nav>
 
-    <div class="hidden md:flex items-center shrink-0">
-      <img src="https://i.ibb.co/Kz2WM6kL/Untitled-design.png" alt="Sponsor" class="h-7 w-auto rounded-lg object-contain border border-white/10 bg-[#141418] px-2 py-0.5">
-    </div>
+    <div class="hidden md:flex w-8 shrink-0"></div>
   </div>
 </header>
 
@@ -349,10 +344,6 @@
               <span>▶</span> <span id="home-play-label">Listen Live</span>
             </button>
             <button type="button" id="np-next-btn" class="w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white grid place-items-center transition" aria-label="Next station">⏭</button>
-          </div>
-          <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-center md:justify-between gap-2 text-xs text-zinc-400">
-            <span id="feature-foot-left">BEAT Radio Network • Live Broadcast</span>
-            <span id="feature-foot-right" class="text-teal-300 font-semibold">On Air</span>
           </div>
         </div>
       </div>
@@ -532,7 +523,8 @@
     {
       id: "live",
       name: "BEAT North Wales",
-      tag: "FM / Live Stream",
+      tag: "LIVE",
+      subtitle: "North Wales' Biggest Hits + Anthems",
       picture: ART,
       type: "live",
       show: null
@@ -540,7 +532,8 @@
     {
       id: "/beatdancedigital/beat-dance-non-stop/",
       name: "BEAT Dance",
-      tag: "Digital • Non-Stop",
+      tag: "",
+      subtitle: "The biggest dance tracks - 24/7",
       picture: DANCE_ART,
       type: "mix",
       show: {
@@ -554,7 +547,8 @@
     {
       id: "/beatdancedigital/beat-hits/",
       name: "BEAT Hits",
-      tag: "Digital • Non-Stop",
+      tag: "",
+      subtitle: "Selected Station",
       picture: HITS_ART,
       type: "mix",
       show: {
@@ -576,13 +570,26 @@
     { start: 22, end: 6, slot: "22:00 – 06:00", name: "Nights on BEAT Dance", description: "The biggest dance tracks keep you company through the night, with music to see you through the early hours." }
   ];
 
-  // Returns true on Friday/Saturday nights from 19:00 to 04:00 (when BEAT Dance is live on BEAT North Wales)
+  // Time-of-day schedule for BEAT Hits (uses user's local clock)
+  const BEAT_HITS_SCHEDULE = [
+    { start: 6, end: 10, slot: "06:00 – 10:00", name: "BEAT Hits Breakfast", description: "Wake up with the biggest hits and feel-good favourites." },
+    { start: 10, end: 16, slot: "10:00 – 16:00", name: "Daytimes on BEAT Hits", description: "Non-stop hits to keep you going through the day." },
+    { start: 16, end: 19, slot: "16:00 – 19:00", name: "Drive on BEAT Hits", description: "The biggest chart hits for the journey home." },
+    { start: 19, end: 22, slot: "19:00 – 22:00", name: "Evenings on BEAT Hits", description: "Back-to-back hits to carry you through the evening." },
+    { start: 22, end: 6, slot: "22:00 – 06:00", name: "BEAT Hits Through the Night", description: "The biggest hits all night long." }
+  ];
+
+  function getCurrentHitsShow(date = new Date()) {
+    const h = date.getHours();
+    return BEAT_HITS_SCHEDULE.find(s =>
+      s.start < s.end ? (h >= s.start && h < s.end) : (h >= s.start || h < s.end)
+    ) || BEAT_HITS_SCHEDULE[0];
+  }
+
   function isBeatDanceSimulcastTime(date = new Date()) {
     const day = date.getDay(); // 0=Sun, 5=Fri, 6=Sat
     const h = date.getHours();
-    const isFriNight = (day === 5 && h >= 19) || (day === 6 && h < 4);
-    const isSatNight = (day === 6 && h >= 19) || (day === 0 && h < 4);
-    return isFriNight || isSatNight;
+    return (day === 5 && h >= 19) || (day === 6 && h < 4) || (day === 6 && h >= 19) || (day === 0 && h < 4);
   }
 
   function getCurrentDanceShow(date = new Date()) {
@@ -773,6 +780,9 @@
       npText.textContent = isSimulcastingDance
         ? `${show.name} (${show.slot}) • Simulcast`
         : `${show.name} • ${show.slot}`;
+    } else if (/hits/i.test(activeShow?.key || activeShow?.name || "")) {
+      const show = getCurrentHitsShow();
+      npText.textContent = `${show.name} • ${show.slot}`;
     } else {
       const show = getCurrentDanceShow();
       npText.textContent = `${show.name} • ${show.slot}`;
@@ -904,6 +914,10 @@
   }
 
   function createStationCardHtml(st, idx, isCurrent) {
+    const badgeHtml = st.tag
+      ? `<span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${st.type === "live" ? "bg-teal-500/15 text-teal-300" : "bg-orange-500/15 text-orange-300"}">${escapeHtml(st.tag)}</span>`
+      : "";
+    const subText = st.subtitle || (isCurrent ? "Selected Station" : "Tap to tune in");
     return `
       <button type="button" data-station-idx="${idx}" class="station-card ${isCurrent ? "is-current" : ""} text-left group rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 p-4 flex items-center gap-4 transition">
         <div class="relative w-16 h-16 rounded-xl overflow-hidden shrink-0 border border-white/10 bg-[#141418]">
@@ -913,9 +927,9 @@
           </div>
         </div>
         <div class="min-w-0 flex-1">
-          <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${st.type === "live" ? "bg-teal-500/15 text-teal-300" : "bg-orange-500/15 text-orange-300"}">${escapeHtml(st.tag)}</span>
-          <h3 class="font-display text-xl uppercase text-white truncate mt-1">${escapeHtml(st.name)}</h3>
-          <p class="text-xs text-zinc-400 mt-0.5">${isCurrent ? "Selected Station" : "Tap to tune in"}</p>
+          ${badgeHtml}
+          <h3 class="font-display text-xl uppercase text-white truncate ${badgeHtml ? "mt-1" : ""}">${escapeHtml(st.name)}</h3>
+          <p class="text-xs text-zinc-400 mt-0.5 truncate">${escapeHtml(subText)}</p>
         </div>
       </button>
     `;
