@@ -7,533 +7,195 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="BEAT Player">
 <meta name="theme-color" content="#d42b24">
+<title>BEAT Player — Radio Network</title>
 <link rel="icon" type="image/png" href="https://i.ibb.co/yc1tRcrT/dance.png">
 <link rel="shortcut icon" type="image/png" href="https://i.ibb.co/yc1tRcrT/dance.png">
 <link rel="apple-touch-icon" sizes="180x180" href="https://i.ibb.co/yc1tRcrT/dance.png">
-<link rel="apple-touch-icon" href="https://i.ibb.co/yc1tRcrT/dance.png">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
 <style>
   :root {
-    --bg: #0c0c0e;
-    --surface: rgba(22, 22, 26, 0.78);
-    --surface-elevated: rgba(30, 30, 36, 0.92);
+    --bg: #0a0a0c;
+    --surface: rgba(20, 20, 25, 0.82);
     --border: rgba(255, 255, 255, 0.09);
-    --border-bright: rgba(255, 255, 255, 0.2);
+    --border-bright: rgba(255, 255, 255, 0.18);
     --text: #f7f7f9;
     --text-secondary: #b6b5c2;
-    --text-muted: #8a8998;
     --primary: #c84b28;
     --primary-bright: #e55a32;
     --secondary: #1e9e9a;
-    --accent-purple: #7c5cff;
-    --accent: #c84b28;
-    --accent-alt: #e55a32;
     --accent-glow: rgba(229, 90, 50, 0.36);
-    --accent-soft: rgba(200, 75, 40, 0.16);
-    --radius-xl: 26px;
-    --radius-lg: 20px;
-    --radius-md: 14px;
-    --dial-radius: 300px;
   }
   * {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
   }
   html, body {
     min-height: 100%;
-    overflow-x: hidden;
-    overflow-y: auto;
-  }
-  body {
     background-color: var(--bg);
-    background-image:
-      radial-gradient(circle at 14% 48%, rgba(200, 75, 40, 0.15) 0%, transparent 45%),
-      radial-gradient(circle at 82% 24%, rgba(30, 158, 154, 0.08) 0%, transparent 44%),
-      radial-gradient(circle at 64% 88%, rgba(124, 92, 255, 0.07) 0%, transparent 48%),
-      linear-gradient(rgba(255, 255, 255, 0.016) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.016) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
-    background-attachment: fixed;
     color: var(--text);
     font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-    display: flex;
-    flex-direction: column;
+    overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
-  button, input {
-    font: inherit;
-  }
-  button {
-    cursor: pointer;
-    color: inherit;
-  }
-  button:focus-visible, input:focus-visible, a:focus-visible {
-    outline: 2px solid var(--primary-bright);
-    outline-offset: 2px;
-  }
-  a {
-    color: inherit;
-    text-decoration: none;
+  body {
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(212, 43, 36, 0.16) 0%, transparent 42%),
+      radial-gradient(circle at 86% 24%, rgba(30, 158, 154, 0.1) 0%, transparent 40%),
+      radial-gradient(circle at 60% 92%, rgba(200, 75, 40, 0.1) 0%, transparent 46%);
+    background-attachment: fixed;
+    transition: background-image 0.35s ease;
   }
 
-  /* =========================================================
-     BALANCED STATION SELECTOR HUB (Left-Edge on Desktop, Top-Center on Mobile)
-     ========================================================= */
-  .orbital-corner {
-    position: fixed;
-    top: 50%;
-    left: 0;
-    transform: translateY(-50%);
-    width: calc(var(--dial-radius) + 120px);
-    height: calc(var(--dial-radius) * 2 + 150px);
-    z-index: 25;
-    pointer-events: none;
-    user-select: none;
-    touch-action: none;
+  /* Dynamic BEAT Dance Electric Cyan Theme */
+  body.theme-dance {
+    --primary: #00b8cc;
+    --primary-bright: #00eeff;
+    --accent-glow: rgba(0, 238, 255, 0.38);
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(0, 238, 255, 0.18) 0%, transparent 44%),
+      radial-gradient(circle at 86% 24%, rgba(0, 184, 204, 0.14) 0%, transparent 42%),
+      radial-gradient(circle at 60% 92%, rgba(0, 238, 255, 0.1) 0%, transparent 48%);
   }
-  .orbital-hub {
-    position: absolute;
-    top: 50%;
-    left: 0;
-    transform: translateY(-50%);
-    width: var(--dial-radius);
-    height: calc(var(--dial-radius) * 2);
-    background:
-      radial-gradient(circle at 28% 50%, rgba(255, 112, 64, 0.42) 0%, rgba(235, 58, 38, 0.16) 44%, transparent 72%),
-      radial-gradient(circle at 86% 24%, rgba(255, 68, 56, 0.28) 0%, transparent 48%),
-      radial-gradient(circle at 84% 78%, rgba(168, 22, 28, 0.45) 0%, transparent 52%),
-      linear-gradient(148deg, #ef442f 0%, #d42b24 44%, #9c181a 82%, #680d12 100%);
-    border-radius: 0 calc(var(--dial-radius) * 2) calc(var(--dial-radius) * 2) 0;
-    border-right: 2px solid rgba(255, 168, 148, 0.42);
-    box-shadow:
-      22px 0 64px rgba(224, 42, 34, 0.34),
-      0 0 28px rgba(255, 64, 48, 0.16),
-      inset -6px 0 26px rgba(28, 4, 8, 0.48),
-      inset 0 1px 0 rgba(255, 204, 192, 0.36);
-    pointer-events: auto;
-    cursor: grab;
-    overflow: hidden;
+  body.theme-dance #mini-play,
+  body.theme-dance #home-play-btn,
+  body.theme-dance #hero-play,
+  body.theme-dance #detail-play-btn {
+    background: linear-gradient(135deg, #00eeff, #00b8cc) !important;
+    color: #041316 !important;
+    box-shadow: 0 8px 24px rgba(0, 238, 255, 0.36) !important;
   }
-  .orbital-hub:active {
-    cursor: grabbing;
+  body.theme-dance .nav-btn.is-active {
+    background: linear-gradient(135deg, #00eeff, #00b8cc) !important;
+    color: #041316 !important;
+    border-color: rgba(180, 252, 255, 0.5) !important;
+    box-shadow: 0 6px 20px rgba(0, 238, 255, 0.36) !important;
   }
-  .orbital-hub::before {
-    content: "";
-    position: absolute;
-    top: 7%;
-    left: -86%;
-    width: 170%;
-    height: 86%;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 232, 224, 0.18);
-    pointer-events: none;
+  body.theme-dance #station-detail-glow {
+    background: rgba(0, 238, 255, 0.25) !important;
   }
-  .orbital-hub::after {
-    content: "";
-    position: absolute;
-    top: 16%;
-    left: -76%;
-    width: 148%;
-    height: 68%;
-    border-radius: 50%;
-    border: 1px dashed rgba(255, 232, 224, 0.2);
-    pointer-events: none;
+  body.theme-dance #detail-tagline,
+  body.theme-dance #mini-title:hover {
+    color: #00eeff !important;
   }
-  .hub-brand-stack {
-    position: absolute;
-    top: 50%;
-    left: 20px;
-    transform: translateY(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 11px;
-    z-index: 3;
-    max-width: 68%;
+  body.theme-dance .station-card.is-current {
+    border-color: #00eeff;
+    box-shadow: 0 0 0 1px #00eeff, 0 20px 44px rgba(0, 238, 255, 0.16);
   }
-  .brand-link {
-    display: inline-flex;
-    align-items: center;
-    transition: transform 0.22s ease;
+
+  /* Dynamic BEAT Hits Electric Yellow Theme */
+  body.theme-hits {
+    --primary: #d4b800;
+    --primary-bright: #ffe600;
+    --accent-glow: rgba(255, 230, 0, 0.36);
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(255, 230, 0, 0.16) 0%, transparent 44%),
+      radial-gradient(circle at 86% 24%, rgba(212, 184, 0, 0.12) 0%, transparent 42%),
+      radial-gradient(circle at 60% 92%, rgba(255, 230, 0, 0.08) 0%, transparent 48%);
   }
-  .brand-link:hover {
-    transform: scale(1.02);
+  body.theme-hits #mini-play,
+  body.theme-hits #home-play-btn,
+  body.theme-hits #hero-play,
+  body.theme-hits #detail-play-btn {
+    background: linear-gradient(135deg, #ffe600, #d4b800) !important;
+    color: #161300 !important;
+    box-shadow: 0 8px 24px rgba(255, 230, 0, 0.32) !important;
   }
-  .brand-logo {
-    height: 44px;
-    width: auto;
-    max-width: 100%;
+  body.theme-hits .nav-btn.is-active {
+    background: linear-gradient(135deg, #ffe600, #d4b800) !important;
+    color: #161300 !important;
+    border-color: rgba(255, 248, 170, 0.5) !important;
+    box-shadow: 0 6px 20px rgba(255, 230, 0, 0.32) !important;
+  }
+  body.theme-hits #station-detail-glow {
+    background: rgba(255, 230, 0, 0.22) !important;
+  }
+  body.theme-hits #detail-tagline,
+  body.theme-hits #mini-title:hover {
+    color: #ffe600 !important;
+  }
+  body.theme-hits .station-card.is-current {
+    border-color: #ffe600;
+    box-shadow: 0 0 0 1px #ffe600, 0 20px 44px rgba(255, 230, 0, 0.14);
+  }
+  .font-display {
+    font-family: "Anton", "Space Grotesk", sans-serif;
+    letter-spacing: 0.02em;
+  }
+
+  /* Page Transitions */
+  .page-view {
+    display: none;
+    animation: fadeSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .page-view.is-active {
     display: block;
-    object-fit: contain;
-    filter: brightness(0) invert(1) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.38));
   }
-  .sponsor-pill {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: #141418;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 12px;
-    padding: 4px 10px;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
-    overflow: hidden;
-  }
-  .sponsor-logo {
-    max-height: 28px;
-    max-width: 150px;
-    width: auto;
-    height: auto;
-    border-radius: 9px;
-    display: block;
-    object-fit: contain;
-  }
-  .dial-guide-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    max-width: 165px;
-  }
-  .dial-hint {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    width: fit-content;
-    font-size: 12px;
-    font-weight: 600;
-    color: #ffffff;
-    background: rgba(12, 12, 15, 0.42);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    padding: 5px 11px;
-    border-radius: 999px;
-  }
-  .dial-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    font-size: 11px;
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.92);
-  }
-  .legend-chip {
-    display: none;
-    align-items: center;
-    gap: 5px;
-    background: rgba(12, 12, 15, 0.36);
-    padding: 2px 8px;
-    border-radius: 999px;
-  }
-  .legend-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-  }
-  .legend-dot.live { background: #1e9e9a; }
-  .legend-dot.channel { background: var(--primary-bright); }
-
-  /* Orbiting Station Nodes Ring */
-  .orbital-ring {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-  }
-  .orb-node {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 118px;
-    height: 118px;
-    margin-left: -59px;
-    margin-top: -59px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 25%, #191920 0%, #0a0a0d 84%);
-    border: 2px solid rgba(255, 255, 255, 0.16);
-    box-shadow:
-      0 14px 32px rgba(0, 0, 0, 0.72),
-      inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 10px;
-    pointer-events: auto;
-    cursor: pointer;
-    overflow: visible;
-    will-change: transform, opacity;
-    transition: border-color 0.24s ease, box-shadow 0.24s ease, opacity 0.28s ease;
-  }
-  .orb-node[data-station-type="live"] {
-    border-color: rgba(30, 158, 154, 0.55);
-  }
-  .orb-node[data-station-type="mix"] {
-    border-color: rgba(229, 90, 50, 0.55);
-  }
-  .orb-node:hover {
-    border-color: #ffffff;
-    box-shadow:
-      0 18px 38px rgba(0, 0, 0, 0.85),
-      0 0 22px rgba(229, 90, 50, 0.36);
-  }
-  .orb-node.is-focal {
-    border-width: 3.5px;
-    border-color: #ffffff;
-    box-shadow:
-      0 0 0 4px var(--primary-bright),
-      0 22px 48px rgba(0, 0, 0, 0.92),
-      0 0 34px rgba(229, 90, 50, 0.65),
-      inset 0 1px 0 rgba(255, 255, 255, 0.45);
-  }
-  .orb-node.is-focal::before {
-    content: "";
-    position: absolute;
-    inset: -9px;
-    border-radius: 50%;
-    border: 2px solid rgba(255, 214, 198, 0.72);
-    pointer-events: none;
-  }
-  .orb-node-bg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-    opacity: 0.92;
-    transition: opacity 0.25s ease, transform 0.35s ease;
-    pointer-events: none;
-  }
-  .orb-node:hover .orb-node-bg,
-  .orb-node.is-focal .orb-node-bg {
-    opacity: 1;
-    transform: scale(1.04);
-  }
-  .orb-node-label {
-    display: none;
-  }
-  .orb-node-tag {
-    display: none;
-  }
-  .orb-node.is-void {
-    border-color: rgba(255, 255, 255, 0.08);
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.9);
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
-  /* Layout Shell — Main Player Centered as Clear Focal Point */
-  .shell {
-    width: 100%;
-    min-height: 100vh;
-    margin: 0 auto;
-    padding: 36px 32px 128px calc(var(--dial-radius) + 84px);
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
-
-  /* Live Status Pill */
-  .live-pill {
-    border: 1px solid rgba(30, 158, 154, 0.5);
-    color: #7ee7e3;
-    background: rgba(30, 158, 154, 0.14);
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-  }
-  .live-pill.is-show {
-    border-color: rgba(124, 92, 255, 0.52);
-    color: #c6b8ff;
-    background: rgba(124, 92, 255, 0.15);
-  }
-  .live-pill i {
-    width: 7px;
-    height: 7px;
+  /* Live Dot Pulse */
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
     background: var(--secondary);
-    border-radius: 50%;
-    box-shadow: 0 0 8px rgba(30, 158, 154, 0.7);
-    animation: pulse-dot 2s infinite ease-in-out;
+    box-shadow: 0 0 10px rgba(30, 158, 154, 0.8);
+    animation: pulse-anim 1.9s infinite ease-in-out;
   }
-  .live-pill.is-show i {
-    background: var(--accent-purple);
-    box-shadow: 0 0 8px rgba(124, 92, 255, 0.7);
-  }
-  @keyframes pulse-dot {
+  @keyframes pulse-anim {
     0%, 100% { opacity: 1; transform: scale(1); }
     50% { opacity: 0.45; transform: scale(0.8); }
   }
 
-  /* Main Hero Stage */
-  main {
-    width: 100%;
-    max-width: 740px;
-    margin: 0 auto;
-  }
-  .feature {
-    position: relative;
-    background:
-      radial-gradient(circle at 88% 14%, rgba(200, 75, 40, 0.15), transparent 54%),
-      linear-gradient(160deg, rgba(24, 24, 29, 0.9), rgba(14, 14, 18, 0.95));
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-    border: 1px solid var(--border-bright);
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-    box-shadow:
-      0 24px 64px rgba(0, 0, 0, 0.56),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  }
-  .feature-inner {
-    padding: 32px;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-  .feature-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-  .select-prompt {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text-secondary);
-  }
-  .feature-content {
-    display: grid;
-    grid-template-columns: minmax(165px, 216px) 1fr;
-    gap: 28px;
-    align-items: center;
-  }
-  .cover-wrap {
-    position: relative;
-    aspect-ratio: 1;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    background: #17171d;
-    border: 1px solid var(--border-bright);
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.62);
-  }
-  .cover-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.4s ease;
-  }
-  .feature:hover .cover-wrap img {
-    transform: scale(1.03);
-  }
-  .feature-copy h2 {
-    font-family: "Anton", "Space Grotesk", sans-serif;
-    font-weight: 400;
-    font-size: clamp(32px, 3.8vw, 48px);
-    line-height: 1.04;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    margin: 0;
-    color: #ffffff;
-  }
-  .station-subline {
-    margin-top: 8px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text-secondary);
-  }
-  .controls {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 22px;
-    flex-wrap: wrap;
-  }
-  .primary {
-    background: linear-gradient(135deg, var(--primary-bright) 0%, var(--primary) 100%);
-    color: #ffffff;
-    border: 1px solid rgba(255, 210, 196, 0.28);
-    border-radius: 999px;
-    padding: 13px 28px;
-    min-height: 46px;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    box-shadow: 0 10px 26px var(--accent-glow);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-  }
-  .primary:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 14px 32px rgba(229, 90, 50, 0.48);
-    filter: brightness(1.05);
-  }
-  .primary:active {
-    transform: translateY(0);
-  }
-  .dial-step-btns {
-    display: none;
-  }
-  .dial-step-btn {
-    height: 44px;
-    padding: 0 14px;
-    border-radius: 999px;
-    border: 1px solid var(--border-bright);
-    background: rgba(255, 255, 255, 0.06);
-    color: var(--text);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 600;
-    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-  }
-  .dial-step-btn:hover {
-    background: rgba(255, 255, 255, 0.13);
-    border-color: var(--primary-bright);
-    transform: translateY(-1px);
-  }
-  .feature-foot {
-    border-top: 1px solid var(--border);
-    padding-top: 14px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    color: var(--text-secondary);
-    font-size: 12px;
-    font-weight: 500;
-  }
-  .foot-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: #d7d6e2;
-  }
-  .foot-right::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--secondary);
-    box-shadow: 0 0 8px rgba(30, 158, 154, 0.65);
+  /* Active Nav Pill */
+  .nav-btn.is-active {
+    background: linear-gradient(135deg, var(--primary-bright), var(--primary));
+    color: #fff;
+    border-color: rgba(255, 210, 196, 0.3);
+    box-shadow: 0 6px 20px var(--accent-glow);
   }
 
-  /* =========================================================
-     MIXCLOUD COMPACT CORNER POPUP
-     ========================================================= */
+  /* Station Card Active State */
+  .station-card.is-current {
+    border-color: rgba(255, 255, 255, 0.22);
+    box-shadow: none;
+  }
+
+  /* Volume Range Slider */
+  input[type="range"]#volume {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 88px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"]#volume::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--primary-bright);
+    box-shadow: 0 0 8px var(--accent-glow);
+    cursor: pointer;
+  }
+  input[type="range"]#volume::-moz-range-thumb {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--primary-bright);
+    box-shadow: 0 0 8px var(--accent-glow);
+    cursor: pointer;
+  }
+
+  /* Mixcloud Popup Backdrop (Exact working backend hook) */
   .mc-popup-backdrop {
     position: fixed;
     right: 24px;
@@ -544,10 +206,7 @@
     visibility: hidden;
     pointer-events: none;
     transform: translateY(14px) scale(0.95);
-    transition:
-      opacity 0.24s cubic-bezier(0.2, 0.8, 0.2, 1),
-      transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1),
-      visibility 0.24s ease;
+    transition: opacity 0.24s ease, transform 0.26s ease, visibility 0.24s ease;
   }
   .mc-popup-backdrop.is-visible {
     opacity: 1;
@@ -556,22 +215,19 @@
     transform: translateY(0) scale(1);
   }
   .mc-popup-card {
-    width: fit-content;
     background: rgba(18, 18, 22, 0.96);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--border-bright);
     border-radius: 18px;
     padding: 8px;
-    box-shadow:
-      0 18px 44px rgba(0, 0, 0, 0.78),
-      0 0 24px rgba(200, 75, 40, 0.2);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.78), 0 0 24px rgba(200, 75, 40, 0.2);
     display: flex;
     flex-direction: column;
     align-items: center;
   }
   .mc-iframe-shell {
-    width: 112px;
+    width: 320px;
     height: 60px;
     border-radius: 14px;
     overflow: hidden;
@@ -580,9 +236,9 @@
     position: relative;
   }
   .mc-iframe-shell iframe {
-    width: 340px;
+    width: 100%;
     height: 60px;
-    margin-left: -12px;
+    margin-left: 0;
     border: 0;
     display: block;
   }
@@ -599,8 +255,6 @@
   .mc-popup-backdrop.show-iphone-guide .mc-iphone-note {
     display: block;
   }
-
-  /* Full-Screen iPhone Play Overlay (Clears as soon as playback begins) */
   @media (max-width: 1020px) {
     .mc-popup-backdrop.is-iphone-fullscreen {
       inset: 0;
@@ -608,7 +262,7 @@
       bottom: 0;
       width: 100vw;
       height: 100dvh;
-      padding: max(24px, env(safe-area-inset-top, 24px)) 20px max(24px, env(safe-area-inset-bottom, 24px));
+      padding: 24px 20px;
       background: rgba(8, 8, 12, 0.9);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -620,715 +274,204 @@
     .mc-popup-backdrop.is-iphone-fullscreen.is-visible {
       transform: none;
     }
-    .mc-popup-backdrop.is-iphone-fullscreen .mc-popup-card {
-      width: min(360px, 100%);
-      padding: 22px 18px;
-      border-radius: 24px;
-      gap: 14px;
-      background: linear-gradient(165deg, rgba(28, 28, 35, 0.98), rgba(14, 14, 18, 0.99));
-    }
-    .mc-popup-backdrop.is-iphone-fullscreen .mc-iframe-shell {
-      width: 112px;
-      height: 60px;
-      border-radius: 14px;
-    }
-    .mc-popup-backdrop.is-iphone-fullscreen .mc-iphone-note {
-      display: block;
-      max-width: 260px;
-      margin-top: 0;
-      font-size: 13px;
-      line-height: 1.45;
-      color: #ffffff;
-    }
   }
 
-  /* Consolidated Floating Dock Player Bar (Single Volume Control) */
-  .playerbar {
-    position: fixed;
-    z-index: 40;
-    bottom: max(18px, env(safe-area-inset-bottom, 18px));
-    left: calc(50% + (var(--dial-radius) + 42px) * 0.5);
-    transform: translateX(-50%);
-    width: min(680px, calc(100vw - var(--dial-radius) - 130px));
-    min-width: 320px;
-    max-width: calc(100vw - 32px);
-    background: rgba(18, 18, 23, 0.94);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-    border: 1px solid var(--border-bright);
-    border-radius: 999px;
-    padding: 10px 22px 10px 12px;
-    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72);
-    overflow: hidden;
-  }
-  .playerbar-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, auto);
-    align-items: center;
-    gap: 14px;
-    width: 100%;
-  }
-  .mini-track {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 0;
-  }
-  .mini-track img {
-    width: 44px;
-    height: 44px;
-    object-fit: cover;
-    border-radius: 50%;
-    background: #22222a;
-    border: 1px solid var(--border-bright);
-    flex-shrink: 0;
-  }
-  .mini-track b {
-    font-family: "Anton", "Space Grotesk", sans-serif;
-    font-size: 16px;
-    font-weight: 400;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    display: block;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    color: #ffffff;
-  }
-  .mini-track small {
-    font-size: 12px;
-    color: var(--text-secondary);
-    display: block;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .mini-controls {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .mini-controls button {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid transparent;
-    font-size: 15px;
-    min-width: 44px;
-    min-height: 44px;
-    display: grid;
-    place-items: center;
-    color: var(--text-secondary);
-    border-radius: 50%;
-    transition: all 0.2s ease;
-  }
-  .mini-controls button:hover:not(.play-round) {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: var(--border-bright);
-    color: #ffffff;
-  }
-  .mini-controls .play-round {
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    background: var(--primary-bright);
-    color: #ffffff;
-    font-size: 14px;
-    display: grid;
-    place-items: center;
-    box-shadow: 0 4px 16px var(--accent-glow);
-  }
-  .mini-controls .play-round:hover {
-    transform: scale(1.05);
-    background: var(--primary-bright);
-  }
-  .volume {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 8px;
-    color: var(--text-secondary);
-    font-size: 12px;
-    font-weight: 600;
-    flex-shrink: 0;
-  }
-  .volume input[type="range"] {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 88px;
-    height: 5px;
-    background: rgba(255, 255, 255, 0.18);
-    border-radius: 999px;
-    outline: none;
-    cursor: pointer;
-  }
-  .volume input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: #ffffff;
-    border: 2px solid var(--primary-bright);
-    box-shadow: 0 0 8px var(--accent-glow);
-    cursor: pointer;
-  }
-  .volume input[type="range"]::-moz-range-thumb {
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: #ffffff;
-    border: 2px solid var(--primary-bright);
-    box-shadow: 0 0 8px var(--accent-glow);
-    cursor: pointer;
-  }
-  #volume-label {
-    min-width: 36px;
-    text-align: right;
-    color: #f7f7f9;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* Toast Notification */
+  /* Toast */
   .toast {
     position: fixed;
-    top: 20px;
+    top: 84px;
     right: 24px;
-    transform: translateY(-16px);
+    transform: translateY(-12px);
     opacity: 0;
     pointer-events: none;
-    background: rgba(22, 22, 28, 0.96);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--border-bright);
-    color: #ffffff;
-    padding: 10px 18px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 600;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-    z-index: 45;
+    z-index: 70;
     transition: all 0.25s ease;
   }
   .toast.show {
     opacity: 1;
     transform: translateY(0);
   }
-  .mobile-dial-toggle {
-    display: none;
-  }
-
-  /* iPhone / Mobile Home Screen Install Banner & Sheet */
-  .ios-install-banner {
-    position: fixed;
-    top: 12px;
-    left: 50%;
-    transform: translateX(-50%) translateY(-140%);
-    z-index: 65;
-    width: min(560px, calc(100vw - 24px));
-    background: rgba(20, 20, 26, 0.96);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 168, 148, 0.34);
-    border-radius: 18px;
-    padding: 10px 12px;
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    opacity: 0;
-    pointer-events: none;
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
-  }
-  .ios-install-banner.is-visible {
-    transform: translateX(-50%) translateY(0);
-    opacity: 1;
-    pointer-events: auto;
-  }
-  .ios-install-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-  }
-  .ios-install-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    object-fit: cover;
-    border: 1px solid var(--border-bright);
-    flex-shrink: 0;
-  }
-  .ios-install-copy {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-  .ios-install-copy b {
-    font-size: 13px;
-    font-weight: 700;
-    color: #ffffff;
-    line-height: 1.2;
-  }
-  .ios-install-copy small {
-    font-size: 11px;
-    color: var(--text-secondary);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .ios-install-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-  }
-  .ios-install-btn {
-    background: linear-gradient(135deg, #ef442f 0%, #c84b28 100%);
-    color: #ffffff;
-    border: 1px solid rgba(255, 210, 196, 0.28);
-    border-radius: 999px;
-    padding: 7px 12px;
-    min-height: 34px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-  }
-  .ios-install-dismiss {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.06);
-    color: var(--text-secondary);
-    display: grid;
-    place-items: center;
-    font-size: 12px;
-  }
-  .ios-guide-sheet {
-    position: fixed;
-    inset: 0;
-    z-index: 80;
-    background: rgba(6, 6, 9, 0.72);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    padding: 16px;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.22s ease, visibility 0.22s ease;
-  }
-  .ios-guide-sheet.is-visible {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-  }
-  .ios-guide-card {
-    width: min(460px, 100%);
-    background: #16161c;
-    border: 1px solid var(--border-bright);
-    border-radius: 22px;
-    padding: 18px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .ios-guide-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .ios-guide-head h3 {
-    font-family: "Anton", "Space Grotesk", sans-serif;
-    font-size: 22px;
-    font-weight: 400;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    color: #ffffff;
-  }
-  .ios-guide-steps {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    font-size: 13px;
-    color: var(--text-secondary);
-    line-height: 1.45;
-  }
-  .ios-guide-step {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 10px 12px;
-  }
-  .ios-step-badge {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: rgba(239, 68, 47, 0.2);
-    border: 1px solid rgba(239, 68, 47, 0.55);
-    color: #ff9d80;
-    font-size: 12px;
-    font-weight: 700;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-  }
-  .ios-guide-step b {
-    color: #ffffff;
-  }
-
-  /* Tablet & Medium Desktop Breakpoint */
-  @media (max-width: 1180px) {
-    :root {
-      --dial-radius: 250px;
-    }
-    .hub-brand-stack {
-      left: 16px;
-      gap: 8px;
-    }
-    .brand-logo {
-      height: 36px;
-    }
-    .sponsor-pill {
-      padding: 3px 8px;
-      border-radius: 10px;
-    }
-    .sponsor-logo {
-      max-height: 22px;
-      max-width: 122px;
-      border-radius: 7px;
-    }
-    .orb-node {
-      width: 102px;
-      height: 102px;
-      margin-left: -51px;
-      margin-top: -51px;
-    }
-    .shell {
-      padding: 28px 28px 124px calc(var(--dial-radius) + 74px);
-    }
-    .playerbar {
-      left: calc(50% + (var(--dial-radius) + 36px) * 0.5);
-      width: min(620px, calc(100vw - var(--dial-radius) - 110px));
-    }
-    .volume input[type="range"] {
-      width: 72px;
-    }
-  }
-
-  /* Stacked Top Selector + Main Player on Narrow / Split-Screen / Mobile */
-  @media (max-width: 1020px) {
-    :root {
-      --dial-radius: 152px;
-      --safe-top: max(22px, env(safe-area-inset-top, 22px));
-      --safe-bottom: max(14px, env(safe-area-inset-bottom, 14px));
-    }
-    body {
-      background-image:
-        radial-gradient(circle at 50% 6%, rgba(200, 75, 40, 0.2) 0%, transparent 46%),
-        radial-gradient(circle at 82% 35%, rgba(30, 158, 154, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 55% 100%, rgba(124, 92, 255, 0.08) 0%, transparent 52%),
-        linear-gradient(rgba(255, 255, 255, 0.016) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.016) 1px, transparent 1px);
-    }
-    .orbital-corner {
-      position: fixed;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(var(--dial-radius) * 2 + 110px);
-      height: calc(var(--dial-radius) + 68px + var(--safe-top));
-      z-index: 35;
-      transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1), height 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .orbital-hub {
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(var(--dial-radius) * 2);
-      height: calc(var(--dial-radius) + var(--safe-top));
-      background:
-        radial-gradient(circle at 50% 28%, rgba(255, 112, 64, 0.42) 0%, rgba(235, 58, 38, 0.16) 46%, transparent 74%),
-        radial-gradient(circle at 22% 84%, rgba(168, 22, 28, 0.42) 0%, transparent 52%),
-        radial-gradient(circle at 78% 84%, rgba(255, 68, 56, 0.28) 0%, transparent 52%),
-        linear-gradient(178deg, #ef442f 0%, #d42b24 46%, #9c181a 84%, #680d12 100%);
-      border-radius: 0 0 calc(var(--dial-radius) * 2) calc(var(--dial-radius) * 2);
-      border-right: 0;
-      border-bottom: 2px solid rgba(255, 168, 148, 0.44);
-      box-shadow:
-        0 20px 56px rgba(224, 42, 34, 0.36),
-        0 0 26px rgba(255, 64, 48, 0.16),
-        inset 0 -6px 22px rgba(28, 4, 8, 0.45),
-        inset 0 1px 0 rgba(255, 204, 192, 0.36);
-    }
-    .orbital-hub::before {
-      top: -82%;
-      left: 6%;
-      width: 88%;
-      height: 170%;
-    }
-    .orbital-hub::after {
-      top: -74%;
-      left: 13%;
-      width: 74%;
-      height: 152%;
-    }
-    .hub-brand-stack {
-      top: calc(10px + var(--safe-top));
-      left: 50%;
-      transform: translateX(-50%);
-      align-items: center;
-      text-align: center;
-      gap: 4px;
-      max-width: 88%;
-    }
-    .brand-logo {
-      height: 24px;
-    }
-    .sponsor-pill {
-      padding: 2px 7px;
-      border-radius: 8px;
-    }
-    .sponsor-logo {
-      max-height: 18px;
-      max-width: 112px;
-      border-radius: 6px;
-    }
-    .dial-guide-copy {
-      align-items: center;
-      max-width: none;
-    }
-    .dial-hint {
-      font-size: 11px;
-      padding: 3px 10px;
-    }
-    .dial-legend {
-      display: none;
-    }
-    .orb-node {
-      width: 74px;
-      height: 74px;
-      margin-left: -37px;
-      margin-top: -37px;
-    }
-    .orb-node-tag {
-      bottom: 5px;
-      font-size: 9px;
-      padding: 1px 7px;
-    }
-    .mobile-dial-toggle {
-      display: none !important;
-    }
-    .shell,
-    body.dial-open .shell {
-      padding: calc(246px + var(--safe-top)) 20px calc(116px + var(--safe-bottom));
-      align-items: center;
-      justify-content: flex-start;
-    }
-    main {
-      max-width: 640px;
-    }
-    .feature-inner {
-      padding: 20px;
-      gap: 16px;
-    }
-    .feature-content {
-      grid-template-columns: 112px 1fr;
-      gap: 18px;
-    }
-    .playerbar {
-      position: fixed;
-      left: 50%;
-      right: auto;
-      bottom: var(--safe-bottom);
-      width: min(640px, calc(100vw - 24px));
-      max-width: calc(100vw - 24px);
-      transform: translateX(-50%);
-      z-index: 40;
-    }
-  }
-
-  @media (max-width: 560px) {
-    :root {
-      --dial-radius: 144px;
-      --safe-top: max(22px, env(safe-area-inset-top, 22px));
-      --safe-bottom: max(12px, env(safe-area-inset-bottom, 12px));
-    }
-    .orbital-corner {
-      width: calc(var(--dial-radius) * 2 + 114px);
-      height: calc(var(--dial-radius) + 72px + var(--safe-top));
-    }
-    .orb-node {
-      width: 68px;
-      height: 68px;
-      margin-left: -34px;
-      margin-top: -34px;
-    }
-    .shell,
-    body.dial-open .shell {
-      padding: calc(232px + var(--safe-top)) 14px calc(112px + var(--safe-bottom));
-    }
-    .feature-inner {
-      padding: 16px;
-      gap: 14px;
-    }
-    .feature-content {
-      grid-template-columns: 92px 1fr;
-      gap: 14px;
-    }
-    .feature-copy h2 {
-      font-size: 24px;
-    }
-    .controls {
-      margin-top: 14px;
-      gap: 8px;
-    }
-    .primary {
-      padding: 11px 18px;
-      min-height: 44px;
-      font-size: 13px;
-    }
-    .dial-step-btn {
-      min-width: 44px;
-      min-height: 44px;
-      padding: 0 11px;
-    }
-    .playerbar {
-      position: fixed;
-      left: 12px;
-      right: 12px;
-      bottom: var(--safe-bottom);
-      padding: 8px 14px 8px 10px;
-      width: calc(100vw - 24px);
-      max-width: calc(100vw - 24px);
-      transform: none;
-      z-index: 40;
-    }
-    .mc-popup-backdrop {
-      right: 12px;
-      bottom: calc(74px + var(--safe-bottom));
-      width: min(280px, calc(100vw - 24px));
-    }
-    .playerbar-inner {
-      grid-template-columns: 1fr auto;
-      gap: 10px;
-    }
-    .mini-track img {
-      width: 38px;
-      height: 38px;
-    }
-    .volume {
-      display: none;
-    }
-  }
 </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col">
 
-<!-- iPhone / Mobile Get App Banner -->
-<div class="ios-install-banner" id="ios-install-banner" role="region" aria-label="Install BEAT Player App">
-  <div class="ios-install-left">
-    <img class="ios-install-icon" src="https://i.ibb.co/yc1tRcrT/dance.png" alt="BEAT Player icon">
-    <div class="ios-install-copy">
-      <b>BEAT Player App</b>
-      <small id="ios-install-subtitle">Add to your iPhone Home Screen</small>
+<!-- Sticky Top Navigation Bar -->
+<header class="sticky top-0 z-40 bg-[#0a0a0c]/80 backdrop-blur-xl border-b border-white/10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <button type="button" data-page-link="home" class="flex items-center gap-3 shrink-0 group">
+      <img src="https://i.ibb.co/TBf0XtWG/2010s-1.png" alt="BEAT Player" class="h-8 w-auto object-contain brightness-0 invert group-hover:scale-105 transition-transform">
+      <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-teal-300 bg-teal-500/10 border border-teal-400/30 px-2.5 py-0.5 rounded-full">
+        <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span> On Air
+      </span>
+    </button>
+
+    <nav class="flex items-center gap-1 sm:gap-1.5 bg-white/5 border border-white/10 p-1 rounded-full overflow-x-auto" aria-label="Main navigation">
+      <button type="button" data-page-link="home" class="nav-btn is-active px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-zinc-300 border border-transparent hover:text-white transition whitespace-nowrap">Listen</button>
+      <button type="button" data-page-link="about" class="nav-btn px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-zinc-300 border border-transparent hover:text-white transition whitespace-nowrap">About</button>
+    </nav>
+
+    <div class="hidden md:flex items-center shrink-0">
+      <img src="https://i.ibb.co/Kz2WM6kL/Untitled-design.png" alt="Sponsor" class="h-7 w-auto rounded-lg object-contain border border-white/10 bg-[#141418] px-2 py-0.5">
     </div>
   </div>
-  <div class="ios-install-actions">
-    <button type="button" class="ios-install-btn" id="ios-install-open">Get App</button>
-    <button type="button" class="ios-install-dismiss" id="ios-install-dismiss" title="Dismiss" aria-label="Dismiss app prompt">✕</button>
-  </div>
-</div>
+</header>
 
-<!-- iPhone Add to Home Screen Instructions Sheet -->
-<div class="ios-guide-sheet" id="ios-guide-sheet" role="dialog" aria-modal="true" aria-labelledby="ios-guide-title" aria-hidden="true">
-  <div class="ios-guide-card">
-    <div class="ios-guide-head">
-      <h3 id="ios-guide-title">Add to iPhone Home Screen</h3>
-      <button type="button" class="mc-popup-close" id="ios-guide-close" title="Close" aria-label="Close instructions">✕</button>
-    </div>
-    <div class="ios-guide-steps" id="ios-guide-steps">
-      <div class="ios-guide-step">
-        <span class="ios-step-badge">1</span>
-        <div>Tap the <b>Share</b> icon (box with up arrow) in Safari's toolbar.</div>
-      </div>
-      <div class="ios-guide-step">
-        <span class="ios-step-badge">2</span>
-        <div>Scroll down and tap <b>Add to Home Screen</b>.</div>
-      </div>
-      <div class="ios-guide-step">
-        <span class="ios-step-badge">3</span>
-        <div>Tap <b>Add</b> in the top-right corner to launch <b>BEAT Player</b> like an app.</div>
-      </div>
-    </div>
-  </div>
-</div>
+<!-- Main Multi-Page Content Container -->
+<main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-32">
 
-<!-- Balanced Station Selector Hub (Always Visible) -->
-<aside class="orbital-corner" id="orbital-corner" aria-label="Station selector wheel">
-  <div class="orbital-hub" id="orbital-hub">
-    <div class="hub-brand-stack">
-      <a class="brand-link" href="#" title="BEAT Player Home">
-        <img class="brand-logo" src="https://i.ibb.co/TBf0XtWG/2010s-1.png" alt="BEAT Player logo">
-      </a>
-      <div class="sponsor-pill">
-        <img class="sponsor-logo" src="https://i.ibb.co/Kz2WM6kL/Untitled-design.png" alt="Sponsor logo">
-      </div>
-      <div class="dial-guide-copy">
-        <span class="dial-hint">Click, drag or scroll stations</span>
-        <div class="dial-legend" aria-label="Station streams">
-          <span class="legend-chip"><span class="legend-dot live"></span>Live Stream</span>
-          <span class="legend-chip"><span class="legend-dot channel"></span>BEAT Channel</span>
+  <!-- PAGE 1: HOME (MERGED LISTEN + STATIONS + NOW PLAYING) -->
+  <section id="page-home" class="page-view is-active space-y-10">
+    <!-- Hero Featured Player Card -->
+    <div class="relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-[#191920]/95 via-[#121217]/95 to-[#0d0d11]/95 shadow-2xl p-6 sm:p-10">
+      <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#e55a32]/20 blur-3xl pointer-events-none"></div>
+      <div class="relative flex flex-col md:flex-row items-center gap-8">
+        <div class="w-44 h-44 sm:w-56 sm:h-56 shrink-0 rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-[#18181f]">
+          <img id="home-hero-cover" src="https://brstatic.broadcast.radio/api/image/e3effe26-1fc3-4077-968f-0e9fe106670d.png?g=center&w=600&h=600&c=true" alt="Station artwork" class="w-full h-full object-cover">
+        </div>
+        <div class="flex-1 text-center md:text-left space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-teal-400/40 bg-teal-500/15 text-teal-300 text-xs font-semibold uppercase tracking-wider">
+            <span class="pulse-dot"></span>
+            <span id="home-hero-badge">Live Broadcast</span>
+          </div>
+          <h1 id="home-hero-title" class="font-display text-4xl sm:text-6xl uppercase text-white leading-none">BEAT North Wales</h1>
+          <p id="home-hero-sub" class="text-zinc-300 text-sm sm:text-base max-w-xl">Live Radio • Ready to play. Switch seamlessly between BEAT North Wales and our continuous digital channels.</p>
+          <!-- Live Now Playing Bar (Visible when connected to BEAT North Wales) -->
+          <div id="live-now-playing-bar" class="hidden mx-auto md:mx-0 max-w-md items-center gap-3 rounded-2xl bg-white/5 border border-white/10 px-4 py-2.5 text-left">
+            <span class="pulse-dot shrink-0"></span>
+            <div class="min-w-0">
+              <span class="block text-[10px] font-bold uppercase tracking-widest text-teal-300">Now Playing</span>
+              <span id="live-now-playing-text" class="block text-sm font-semibold text-white truncate">BEAT North Wales • Live Broadcast</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-2">
+            <button type="button" id="np-prev-btn" class="w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white grid place-items-center transition" aria-label="Previous station">⏮</button>
+            <button type="button" id="home-play-btn" class="bg-gradient-to-br from-[#e55a32] to-[#c84b28] hover:brightness-110 text-white font-bold px-7 py-3.5 rounded-full shadow-lg shadow-orange-600/30 transition flex items-center gap-2.5">
+              <span>▶</span> <span id="home-play-label">Listen Live</span>
+            </button>
+            <button type="button" id="np-next-btn" class="w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white grid place-items-center transition" aria-label="Next station">⏭</button>
+          </div>
+          <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-center md:justify-between gap-2 text-xs text-zinc-400">
+            <span id="feature-foot-left">BEAT Radio Network • Live Broadcast</span>
+            <span id="feature-foot-right" class="text-teal-300 font-semibold">On Air</span>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-  <div class="orbital-ring" id="orbital-ring"></div>
-</aside>
 
-<!-- Main Layout Shell -->
-<div class="shell">
-  <main>
-    <section class="dashboard" id="listen">
-      <article class="feature">
-        <div class="feature-inner">
-          <div class="feature-top">
-            <span class="select-prompt" id="select-prompt">Select a station to listen</span>
-            <span class="live-pill" id="hero-live"><i></i> Live</span>
+    <!-- All Stations Grid -->
+    <div class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-display text-2xl sm:text-3xl uppercase text-white">Stations</h2>
+        <span id="stations-count-label" class="text-xs sm:text-sm text-zinc-400">Loading network stations…</span>
+      </div>
+      <div id="home-stations-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: ABOUT -->
+  <section id="page-about" class="page-view space-y-6">
+    <div class="rounded-3xl border border-white/15 bg-[#14141a]/90 p-6 sm:p-10 space-y-6">
+      <div class="space-y-2">
+        <span class="text-xs font-semibold uppercase tracking-widest text-[#e55a32]">About the Network</span>
+        <h1 class="font-display text-4xl sm:text-5xl uppercase text-white">BEAT Radio Network</h1>
+      </div>
+      <p class="text-zinc-300 leading-relaxed max-w-2xl">
+        BEAT Player brings together our live flagship station <b class="text-white">BEAT North Wales</b> and our continuous digital Mixcloud streams including <b class="text-white">BEAT Dance</b> and <b class="text-white">BEAT Anthems</b>. Every digital stream stays synced to our continuous broadcast loop so every listener hears the exact same moment in real time.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+          <h3 class="font-display text-xl uppercase text-white">Live &amp; Synced</h3>
+          <p class="text-sm text-zinc-400 mt-1">Continuous loop timing keeps digital channels sounding live across every device.</p>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+          <h3 class="font-display text-xl uppercase text-white">Mobile Ready</h3>
+          <p class="text-sm text-zinc-400 mt-1">Add BEAT Player directly to your iPhone or Android Home Screen as a standalone app.</p>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+          <h3 class="font-display text-xl uppercase text-white">Seamless Switching</h3>
+          <p class="text-sm text-zinc-400 mt-1">Browse between pages while your audio keeps playing in the persistent bottom dock.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 5: FULL-SCREEN STATION DETAIL PAGE -->
+  <section id="page-station-detail" class="page-view">
+    <div id="station-detail-hero" class="relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-[#191922]/95 via-[#121218]/95 to-[#0b0b0f]/95 shadow-2xl">
+      <div id="station-detail-glow" class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-[#e55a32]/25 blur-3xl pointer-events-none"></div>
+      <div class="relative p-6 sm:p-10 lg:p-12 space-y-8">
+        <!-- Top Action Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button type="button" data-page-link="home" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-zinc-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 px-4 py-2 rounded-full transition">
+            ← Back to Listen
+          </button>
+          <span id="detail-badge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-teal-400/40 bg-teal-500/15 text-teal-300 text-xs font-semibold uppercase tracking-wider">
+            <span class="pulse-dot"></span> <span id="detail-badge-text">Live Stream</span>
+          </span>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="flex flex-col lg:flex-row items-center lg:items-end gap-8 lg:gap-10">
+          <div class="w-56 h-56 sm:w-72 sm:h-72 shrink-0 rounded-3xl overflow-hidden border border-white/20 shadow-2xl bg-[#14141a]">
+            <img id="detail-cover" src="https://brstatic.broadcast.radio/api/image/e3effe26-1fc3-4077-968f-0e9fe106670d.png?g=center&w=600&h=600&c=true" alt="Station artwork" class="w-full h-full object-cover">
           </div>
-          <div class="feature-content">
-            <div class="cover-wrap">
-              <img id="hero-cover" src="https://brstatic.broadcast.radio/api/image/e3effe26-1fc3-4077-968f-0e9fe106670d.png?g=center&w=600&h=600&c=true" alt="BEAT North Wales artwork">
-            </div>
-            <div class="feature-copy">
-              <h2 id="hero-title">BEAT North Wales</h2>
-              <p class="station-subline" id="station-subline">Live Radio • Ready to play</p>
-              <div class="controls">
-                <button class="primary" id="hero-play" type="button">▶ <span>Listen live</span></button>
-              </div>
-            </div>
-          </div>
-          <div class="feature-foot">
-            <span id="feature-foot-left">BEAT Radio Network</span>
-            <div class="foot-right">
-              <span id="feature-foot-right">On Air</span>
+          <div class="flex-1 text-center lg:text-left space-y-4">
+            <p id="detail-tagline" class="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#ff8967]">BEAT Radio Network</p>
+            <h1 id="detail-title" class="font-display text-5xl sm:text-7xl uppercase text-white leading-none">BEAT Dance</h1>
+            <p id="detail-description" class="text-zinc-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+              Non-stop energy, floor-fillers, and club anthems synced continuously 24/7 so every listener hears the exact same drop live.
+            </p>
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+              <button type="button" id="detail-play-btn" class="bg-gradient-to-br from-[#e55a32] to-[#c84b28] hover:brightness-110 text-white font-bold px-8 py-4 rounded-full shadow-lg shadow-orange-600/35 transition flex items-center gap-2.5 text-sm sm:text-base">
+                <span>▶</span> <span id="detail-play-label">Play Station</span>
+              </button>
+              <button type="button" data-page-link="home" class="bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold px-6 py-4 rounded-full transition text-sm sm:text-base">
+                Back to Player
+              </button>
             </div>
           </div>
         </div>
-      </article>
-    </section>
-  </main>
-</div>
 
-<!-- Mixcloud Compact Corner Popup (Appears briefly on tune-in, disappears after ~2.4s of confirmed audio playback) -->
+        <!-- Station Details Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-white/10">
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Broadcast Format</span>
+            <p id="detail-format" class="font-display text-2xl uppercase text-white mt-1">24/7 Non-Stop</p>
+          </div>
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Stream Status</span>
+            <p id="detail-status" class="font-display text-2xl uppercase text-teal-300 mt-1">Ready</p>
+          </div>
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Network</span>
+            <p id="detail-owner" class="font-display text-2xl uppercase text-white mt-1">BEAT Radio</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEAT Dance Live Daily Schedule -->
+    <div id="detail-schedule-section" class="hidden mt-8 rounded-3xl border border-white/15 bg-[#14141a]/90 p-6 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-[#e55a32]">On Air Schedule</span>
+          <h2 class="font-display text-2xl sm:text-3xl uppercase text-white mt-0.5">Today on BEAT Dance</h2>
+        </div>
+        <span id="schedule-local-time" class="text-xs font-semibold text-teal-300 bg-teal-500/10 border border-teal-400/30 px-3 py-1 rounded-full"></span>
+      </div>
+      <div id="detail-schedule-list" class="grid grid-cols-1 gap-3"></div>
+    </div>
+
+    <!-- More Stations Strip -->
+    <div class="mt-8 space-y-4">
+      <h2 class="font-display text-2xl uppercase text-white">More from BEAT</h2>
+      <div id="detail-more-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Mixcloud Compact Corner Popup (Powered by your exact Mixcloud engine) -->
 <div class="mc-popup-backdrop" id="mc-popup-backdrop" aria-hidden="true">
   <div class="mc-popup-card" role="dialog" aria-label="Start Mixcloud Stream">
     <div class="mc-iframe-shell" id="mc-iframe-shell"></div>
@@ -1336,29 +479,30 @@
   </div>
 </div>
 
-<!-- Consolidated Floating Dock Player Bar -->
-<div class="playerbar" role="region" aria-label="Playback bar">
-  <div class="playerbar-inner">
-    <div class="mini-track">
-      <img id="mini-cover" src="https://brstatic.broadcast.radio/api/image/e3effe26-1fc3-4077-968f-0e9fe106670d.png?g=center&w=200&h=200&c=true" alt="">
-      <div style="min-width:0">
-        <b id="mini-title">BEAT North Wales</b>
-        <small id="mini-sub">Live Radio • Ready</small>
+<!-- Persistent Bottom Playback Dock -->
+<div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[min(720px,calc(100vw-24px))] bg-[#121217]/95 backdrop-blur-2xl border border-white/15 rounded-full px-3 sm:px-5 py-2.5 shadow-2xl" role="region" aria-label="Playback bar">
+  <div class="flex items-center justify-between gap-3">
+    <button type="button" data-page-link="home" class="flex items-center gap-3 min-w-0 text-left flex-1 group">
+      <img id="mini-cover" src="https://brstatic.broadcast.radio/api/image/e3effe26-1fc3-4077-968f-0e9fe106670d.png?g=center&w=200&h=200&c=true" alt="" class="w-11 h-11 rounded-full object-cover border border-white/15 shrink-0">
+      <div class="min-w-0">
+        <b id="mini-title" class="block font-display text-base uppercase text-white truncate group-hover:text-[#ff8f6e] transition">BEAT North Wales</b>
+        <small id="mini-sub" class="block text-xs text-zinc-400 truncate">Live Radio • Ready</small>
       </div>
+    </button>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="mini-play" type="button" class="w-11 h-11 rounded-full bg-[#e55a32] hover:brightness-110 text-white text-sm grid place-items-center shadow-lg shadow-orange-600/35 transition" aria-label="Play or pause">▶</button>
+      <button id="mini-next" type="button" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-zinc-200 grid place-items-center transition" aria-label="Next station">⏭</button>
     </div>
-    <div class="mini-controls">
-      <button class="play-round" id="mini-play" type="button" title="Play or pause current station" aria-label="Play or pause">▶</button>
-      <button id="mini-next" type="button" title="Switch to next station" aria-label="Next station">⏭</button>
-    </div>
-    <div class="volume">
-      <label for="volume">Volume</label>
+
+    <div class="hidden sm:flex items-center gap-2 shrink-0 text-xs text-zinc-400">
       <input id="volume" type="range" min="0" max="1" step=".01" value=".8" aria-label="Master volume">
-      <span id="volume-label">80%</span>
+      <span id="volume-label" class="w-9 text-right text-white font-semibold tabular-nums">80%</span>
     </div>
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast bg-[#16161c]/95 backdrop-blur-xl border border-white/15 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl" id="toast"></div>
 <audio id="live-audio" preload="none"></audio>
 
 <script src="https://widget.mixcloud.com/media/js/widgetApi.js"></script>
@@ -1367,6 +511,8 @@
   "use strict";
   const LIVE_URL = "https://stream.rcs.revma.com/2h8r7b5mqtpwv";
   const ART = "https://brstatic.broadcast.radio/api/image/e3effe26-1fc3-4077-968f-0e9fe106670d.png?g=center&w=600&h=600&c=true";
+  const DANCE_ART = "https://i.ibb.co/b5bX49qY/DANCE-ICON.png";
+  const HITS_ART = "https://i.ibb.co/kgXgPxw4/HITS-ICON.png";
   const APP_ICON = "https://i.ibb.co/yc1tRcrT/dance.png";
 
   const API_FEEDS = [
@@ -1381,10 +527,111 @@
   // Continuous broadcast loop anchor: 00:00:00 UTC on Friday 11 December 2026
   const BROADCAST_EPOCH_MS = Date.UTC(2026, 11, 11, 0, 0, 0);
 
-  const fallback = [
-    { key: "/beatdancedigital/beat-dance/", name: "BEAT Dance", picture: ART, category: "dance", owner: "BEAT Dance" },
-    { key: "/beatdancedigital/beat-anthems/", name: "BEAT Anthems", picture: ART, category: "anthems", owner: "BEAT Anthems" }
+  // Regular station library — add more Mixcloud or direct stream stations here
+  const MANUAL_STATIONS = [
+    {
+      id: "live",
+      name: "BEAT North Wales",
+      tag: "FM / Live Stream",
+      picture: ART,
+      type: "live",
+      show: null
+    },
+    {
+      id: "/beatdancedigital/beat-dance-non-stop/",
+      name: "BEAT Dance",
+      tag: "Digital • Non-Stop",
+      picture: DANCE_ART,
+      type: "mix",
+      show: {
+        key: "/beatdancedigital/beat-dance-non-stop/",
+        name: "BEAT Dance",
+        picture: DANCE_ART,
+        category: "dance",
+        owner: "BEAT Dance"
+      }
+    },
+    {
+      id: "/beatdancedigital/beat-hits/",
+      name: "BEAT Hits",
+      tag: "Digital • Non-Stop",
+      picture: HITS_ART,
+      type: "mix",
+      show: {
+        key: "/beatdancedigital/beat-hits/",
+        name: "BEAT Hits",
+        picture: HITS_ART,
+        category: "hits",
+        owner: "BEAT Hits"
+      }
+    }
   ];
+
+  // Time-of-day fake schedule for BEAT Dance (uses user's local clock)
+  const BEAT_DANCE_SCHEDULE = [
+    { start: 6, end: 10, slot: "06:00 – 10:00", name: "BEAT Dance Breakfast", description: "Start the day with the biggest dance tracks to get you moving." },
+    { start: 10, end: 16, slot: "10:00 – 16:00", name: "Daytimes on BEAT Dance", description: "Dance tracks to keep you company through the day." },
+    { start: 16, end: 19, slot: "16:00 – 19:00", name: "Drive on BEAT Dance", description: "Big dance anthems for the journey home." },
+    { start: 19, end: 22, slot: "19:00 – 22:00", name: "Evenings on BEAT Dance", description: "Dance music to carry you through the evening." },
+    { start: 22, end: 6, slot: "22:00 – 06:00", name: "Nights on BEAT Dance", description: "The biggest dance tracks keep you company through the night, with music to see you through the early hours." }
+  ];
+
+  // Returns true on Friday/Saturday nights from 19:00 to 04:00 (when BEAT Dance is live on BEAT North Wales)
+  function isBeatDanceSimulcastTime(date = new Date()) {
+    const day = date.getDay(); // 0=Sun, 5=Fri, 6=Sat
+    const h = date.getHours();
+    const isFriNight = (day === 5 && h >= 19) || (day === 6 && h < 4);
+    const isSatNight = (day === 6 && h >= 19) || (day === 0 && h < 4);
+    return isFriNight || isSatNight;
+  }
+
+  function getCurrentDanceShow(date = new Date()) {
+    if (isBeatDanceSimulcastTime(date)) {
+      return {
+        start: 19,
+        end: 4,
+        slot: "19:00 – 04:00",
+        name: "BEAT Dance Live with Rio Davies",
+        description: "Broadcasting live across both BEAT Dance and BEAT North Wales with Rio Davies."
+      };
+    }
+    const h = date.getHours();
+    return BEAT_DANCE_SCHEDULE.find(s =>
+      s.start < s.end ? (h >= s.start && h < s.end) : (h >= s.start || h < s.end)
+    ) || BEAT_DANCE_SCHEDULE[0];
+  }
+
+  function renderDanceSchedule() {
+    const section = $("detail-schedule-section");
+    const list = $("detail-schedule-list");
+    const timeEl = $("schedule-local-time");
+    if (!section || !list) return;
+    const now = new Date();
+    const isSimulcast = isBeatDanceSimulcastTime(now);
+    const activeShowSlot = getCurrentDanceShow(now);
+    if (timeEl) {
+      timeEl.textContent = (isSimulcast ? "LIVE on BEAT North Wales • " : "Local time: ") +
+        now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+    const items = isSimulcast ? [activeShowSlot, ...BEAT_DANCE_SCHEDULE] : BEAT_DANCE_SCHEDULE;
+    list.innerHTML = items.map(s => {
+      const isNow = s.name === activeShowSlot.name;
+      return `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-6 p-4 rounded-2xl border ${isNow ? "bg-orange-500/15 border-[#e55a32]" : "bg-white/5 border-white/10"}">
+          <div class="shrink-0 sm:w-36">
+            <span class="text-xs font-bold tracking-wider ${isNow ? "text-[#ff9c7e]" : "text-zinc-400"}">${escapeHtml(s.slot)}</span>
+            ${isNow ? `<div class="inline-flex items-center gap-1.5 ml-2 sm:ml-0 sm:mt-1 text-[10px] font-bold uppercase text-teal-300"><span class="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse"></span> On Air</div>` : ""}
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-display text-lg uppercase text-white">${escapeHtml(s.name)}</h3>
+            <p class="text-xs sm:text-sm text-zinc-300 mt-0.5">${escapeHtml(s.description)}</p>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  const fallback = MANUAL_STATIONS.filter(s => s.type === "mix").map(s => s.show);
 
   const $ = id => document.getElementById(id);
   const audio = $("live-audio");
@@ -1392,7 +639,10 @@
 
   // Core Player State
   let shows = [];
+  let dialStations = [];
+  let activeDialIndex = 0;
   let mode = "live";
+  let isSimulcastingDance = false;
   let playing = false;
   let buffering = false;
   let activeShow = null;
@@ -1400,7 +650,7 @@
   let toastTimer = null;
   let catalogueRefreshing = false;
 
-  // Mixcloud Engine State
+  // Mixcloud Engine State (Preserved from working backend)
   let mixcloudWidget = null;
   let mixcloudReady = false;
   let mixcloudSyncInterval = null;
@@ -1416,32 +666,12 @@
     return /iPhone|iPad|iPod/i.test(navigator.userAgent || "") ||
       (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   }
-
   function isStandaloneMode() {
     return Boolean(window.navigator.standalone) ||
       window.matchMedia("(display-mode: standalone)").matches;
   }
-
-  // Orbital Dial State
-  const STEP_ANGLE_DEG = 34;
-  let dialStations = [];
-  let dialAngle = 0;
-  let targetDialAngle = 0;
-  let activeDialIndex = 0;
-  let wheelTuneTimer = null;
-  let isDraggingDial = false;
-  let dragStartPointerAngle = 0;
-  let dragStartDialAngle = 0;
-  let dragStartX = 0;
-  let dragStartY = 0;
-  let dragMoved = false;
-
-  function isCompactDomeViewport() {
-    return window.matchMedia("(max-width: 1080px)").matches;
-  }
-
-  function getFocalAngleDeg() {
-    return isCompactDomeViewport() ? 90 : 0;
+  function isIphoneFullscreenMode() {
+    return (isIOSDevice() || isStandaloneMode()) && window.matchMedia("(max-width: 1020px)").matches;
   }
 
   function escapeHtml(str) {
@@ -1462,6 +692,199 @@
     toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
   }
 
+  // =========================================================
+  // LIVE SCHEDULE (BEAT NORTH WALES & BEAT DANCE)
+  // =========================================================
+  function getCurrentNorthWalesShow(date = new Date()) {
+    const day = date.getDay(); // 0=Sun, 1=Mon ... 5=Fri, 6=Sat
+    const h = date.getHours();
+    const isMonThu = day >= 1 && day <= 4;
+    const isFri = day === 5;
+    const isSat = day === 6;
+    const isSun = day === 0;
+
+    if (h >= 6 && h < 7) {
+      if (isSat || isSun) return { slot: "06:00 – 07:00", name: "Max on BEAT" };
+      return { slot: "06:00 – 07:00", name: "BEAT Non-Stop" };
+    }
+    if (h >= 7 && h < 9) {
+      if (isSat || isSun) return { slot: "07:00 – 09:00", name: "Max on BEAT" };
+      return { slot: "07:00 – 09:00", name: "Rio on BEAT" };
+    }
+    if (h >= 9 && h < 12) {
+      if (isSat) return { slot: "09:00 – 12:00", name: "Rylee on BEAT" };
+      if (isSun) return { slot: "09:00 – 12:00", name: "Luke on BEAT" };
+      return { slot: "09:00 – 12:00", name: "Rio on BEAT" };
+    }
+    if (h >= 12 && h < 16) {
+      if (isSat || isSun) return { slot: "12:00 – 16:00", name: "Zack on BEAT" };
+      return { slot: "12:00 – 16:00", name: "Ben on BEAT" };
+    }
+    if (h >= 16 && h < 19) {
+      if (isSat) return { slot: "16:00 – 19:00", name: "Robert on BEAT" };
+      if (isSun) return { slot: "16:00 – 19:00", name: "The BEAT Chart with Rio" };
+      return { slot: "16:00 – 19:00", name: "Eamonn on BEAT" };
+    }
+    if (h >= 19 && h < 22) {
+      if (isFri || isSat) return { slot: "19:00 – 22:00", name: "BEAT Dance with Rio" };
+      return { slot: "19:00 – 22:00", name: "BEAT Non-Stop" };
+    }
+    if (h >= 22 || h < 4) {
+      // Fri night into Sat morning (day===5 && h>=22 || day===6 && h<4)
+      // Sat night into Sun morning (day===6 && h>=22 || day===0 && h<4)
+      const isFriOrSatOvernight = (isFri && h >= 22) || (isSat && h < 4) || (isSat && h >= 22) || (isSun && h < 4);
+      if (isFriOrSatOvernight) return { slot: "22:00 – 04:00", name: "BEAT Dance Non-Stop" };
+      return { slot: "22:00 – 04:00", name: "BEAT Non-Stop" };
+    }
+    return { slot: "04:00 – 06:00", name: "BEAT Non-Stop" };
+  }
+
+  let nowPlayingTimer = null;
+
+  function fetchNowPlayingSong() {
+    updateLiveNowPlayingBar(playing, buffering);
+  }
+
+  function startNowPlayingPolling() {
+    stopNowPlayingPolling();
+    fetchNowPlayingSong();
+    nowPlayingTimer = setInterval(fetchNowPlayingSong, 30000);
+  }
+
+  function stopNowPlayingPolling() {
+    if (nowPlayingTimer) {
+      clearInterval(nowPlayingTimer);
+      nowPlayingTimer = null;
+    }
+  }
+
+  // Show the current scheduled show in the Now Playing bar
+  function updateLiveNowPlayingBar(isNowPlaying, isNowBuffering) {
+    const npBar = $("live-now-playing-bar");
+    const npText = $("live-now-playing-text");
+    if (!npBar || !npText) return;
+    const showBar = isNowPlaying || isNowBuffering;
+    npBar.classList.toggle("hidden", !showBar);
+    npBar.classList.toggle("flex", showBar);
+    if (!showBar) return;
+
+    if (mode === "live") {
+      const show = getCurrentNorthWalesShow();
+      npText.textContent = isSimulcastingDance
+        ? `${show.name} (${show.slot}) • Simulcast`
+        : `${show.name} • ${show.slot}`;
+    } else {
+      const show = getCurrentDanceShow();
+      npText.textContent = `${show.name} • ${show.slot}`;
+    }
+  }
+
+  // =========================================================
+  // PLAYBACK VISUALS & LIVE/MIX CONTROLS
+  // =========================================================
+  let selectedDetailIndex = 0;
+
+  function navigateTo(pageId) {
+    const validPages = ["home", "about", "station-detail"];
+    const target = validPages.includes(pageId) ? pageId : "home";
+    document.querySelectorAll(".page-view").forEach(el => {
+      el.classList.toggle("is-active", el.id === `page-${target}`);
+    });
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.classList.toggle("is-active", btn.dataset.pageLink === target || (target === "station-detail" && btn.dataset.pageLink === "home"));
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function getStationDetails(st) {
+    if (!st) return { tagline: "BEAT Radio Network", description: "", format: "Live Stream", owner: "BEAT Radio" };
+    if (st.type === "live") {
+      return {
+        tagline: "Flagship Live Broadcast",
+        description: "BEAT North Wales brings you the biggest hits, local news, traffic, and live presenters broadcasting across North Wales and online 24/7.",
+        format: "FM / Live Audio",
+        owner: "BEAT North Wales"
+      };
+    }
+    const isAnthems = /anthem/i.test(st.name || "") || st.show?.category === "anthems";
+    if (isAnthems) {
+      return {
+        tagline: "Digital Channel • Anthems",
+        description: "Wall-to-wall classic anthems, massive sing-alongs, and timeless dancefloor favourites—synced continuously so every listener hears the same moment live.",
+        format: "24/7 Synced Loop",
+        owner: st.show?.owner || "BEAT Anthems"
+      };
+    }
+    return {
+      tagline: "Digital Channel • Dance",
+      description: "Non-stop dance music, upbeat mixes, and fresh club energy. Powered by our continuous broadcast loop so it plays live across every device.",
+      format: "24/7 Non-Stop",
+      owner: st.show?.owner || "BEAT Dance"
+    };
+  }
+
+  function openStationDetailPage(index) {
+    const st = dialStations[index];
+    if (!st) return;
+    selectedDetailIndex = index;
+    const info = getStationDetails(st);
+    const isCurrentAndPlaying = (st.type === "live" && mode === "live" && playing) ||
+      (st.type === "mix" && mode === "mix" && activeShow?.key === st.show?.key && playing);
+
+    if ($("detail-cover")) $("detail-cover").src = st.picture || ART;
+    if ($("detail-title")) $("detail-title").textContent = st.name;
+    if ($("detail-tagline")) $("detail-tagline").textContent = info.tagline;
+    if ($("detail-description")) $("detail-description").textContent = info.description;
+    if ($("detail-badge-text")) $("detail-badge-text").textContent = st.tag || "Live Stream";
+    if ($("detail-format")) $("detail-format").textContent = info.format;
+    if ($("detail-owner")) $("detail-owner").textContent = info.owner;
+
+    const isDance = /dance/i.test(st.name || "") && st.type === "mix";
+    const scheduleSection = $("detail-schedule-section");
+    if (scheduleSection) {
+      scheduleSection.classList.toggle("hidden", !isDance);
+      if (isDance) {
+        const currentSlot = getCurrentDanceShow();
+        if ($("detail-tagline")) $("detail-tagline").textContent = `On Air Now • ${currentSlot.slot}`;
+        if ($("detail-description")) $("detail-description").textContent = `${currentSlot.name} — ${currentSlot.description}`;
+        renderDanceSchedule();
+      }
+    }
+    if ($("detail-status")) $("detail-status").textContent = isCurrentAndPlaying ? "Playing Now" : "On Air";
+    if ($("detail-play-btn")) {
+      $("detail-play-btn").innerHTML = isCurrentAndPlaying
+        ? `<span>Ⅱ</span> <span>Pause Station</span>`
+        : `<span>▶</span> <span>Play ${escapeHtml(st.name)}</span>`;
+    }
+
+    const moreGrid = $("detail-more-grid");
+    if (moreGrid) {
+      moreGrid.innerHTML = dialStations
+        .map((other, idx) => idx === index ? "" : createStationCardHtml(other, idx, idx === activeDialIndex))
+        .join("");
+      moreGrid.querySelectorAll("[data-station-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.stationIdx);
+          activateDialStation(idx, true);
+          openStationDetailPage(idx);
+        });
+      });
+    }
+
+    navigateTo("station-detail");
+  }
+
+  document.addEventListener("click", e => {
+    const trigger = e.target.closest("[data-page-link]");
+    if (trigger) {
+      e.preventDefault();
+      navigateTo(trigger.dataset.pageLink);
+    }
+  });
+
+  // =========================================================
+  // STATION CATALOGUE & RENDERING
+  // =========================================================
   function normalize(item, category = "dance") {
     const pictures = item?.pictures || {};
     const pic = pictures.extra_large || pictures.large || pictures.medium || pictures.thumbnail || ART;
@@ -1477,62 +900,59 @@
   }
 
   function buildDialStations() {
-    const list = [
-      {
-        id: "live",
-        name: "BEAT North Wales",
-        shortLabel: "BEAT",
-        picture: ART,
-        type: "live",
-        show: null
-      }
-    ];
-    const sourceShows = Array.isArray(shows) && shows.length ? shows : fallback;
-    sourceShows.forEach((show, i) => {
-      if (!show || !show.key) return;
-      const isAnthems = show.category === "anthems" || /anthem/i.test(show.name || "");
-      list.push({
-        id: show.key,
-        name: show.name || (isAnthems ? "BEAT Anthems" : "BEAT Dance"),
-        shortLabel: isAnthems ? "ANTHEMS" : `DANCE ${i + 1}`,
-        picture: show.picture || ART,
-        type: "mix",
-        show
-      });
-    });
-    return list;
+    return [...MANUAL_STATIONS];
   }
 
-  function setActiveStream(id) {
-    const ring = $("orbital-ring");
-    if (!ring) return;
-    ring.querySelectorAll(".orb-node").forEach(btn => {
-      const idx = Number(btn.dataset.dialIdx);
-      const st = dialStations[idx];
-      btn.classList.toggle("is-active-stream", Boolean(st && st.id === id));
-    });
+  function createStationCardHtml(st, idx, isCurrent) {
+    return `
+      <button type="button" data-station-idx="${idx}" class="station-card ${isCurrent ? "is-current" : ""} text-left group rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 p-4 flex items-center gap-4 transition">
+        <div class="relative w-16 h-16 rounded-xl overflow-hidden shrink-0 border border-white/10 bg-[#141418]">
+          <img src="${escapeHtml(st.picture)}" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+          <div class="absolute inset-0 bg-black/35 grid place-items-center opacity-0 group-hover:opacity-100 transition">
+            <span class="w-8 h-8 rounded-full bg-[#e55a32] text-white text-xs grid place-items-center shadow-lg">▶</span>
+          </div>
+        </div>
+        <div class="min-w-0 flex-1">
+          <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${st.type === "live" ? "bg-teal-500/15 text-teal-300" : "bg-orange-500/15 text-orange-300"}">${escapeHtml(st.tag)}</span>
+          <h3 class="font-display text-xl uppercase text-white truncate mt-1">${escapeHtml(st.name)}</h3>
+          <p class="text-xs text-zinc-400 mt-0.5">${isCurrent ? "Selected Station" : "Tap to tune in"}</p>
+        </div>
+      </button>
+    `;
   }
 
-  function keepDialOpen() {
-    const corner = $("orbital-corner");
-    if (corner) {
-      corner.classList.remove("is-retracted");
+  function renderStreamsList() {
+    dialStations = buildDialStations();
+    const currentKey = mode === "live" ? "live" : (activeShow?.key || "live");
+    const foundIdx = dialStations.findIndex(st => st.id === currentKey);
+    activeDialIndex = foundIdx !== -1 ? foundIdx : 0;
+
+    const homeGrid = $("home-stations-grid");
+    const allGrid = $("all-stations-grid");
+    const countLabel = $("stations-count-label");
+
+    if (countLabel) {
+      countLabel.textContent = `${dialStations.length} station${dialStations.length === 1 ? "" : "s"} available`;
     }
-    document.body.classList.add("dial-open");
-  }
 
-  function snapDialToIndex(index) {
-    const total = dialStations.length;
-    if (!total) return;
-    const normIdx = ((index % total) + total) % total;
-    activeDialIndex = normIdx;
-    const focalDeg = getFocalAngleDeg();
-    targetDialAngle = focalDeg - normIdx * STEP_ANGLE_DEG;
-    const ring = $("orbital-ring");
-    if (ring) {
-      ring.querySelectorAll(".orb-node").forEach((btn, idx) => {
-        btn.classList.toggle("is-focal", idx === normIdx);
+    const bindCards = (container, openDetail = true) => {
+      if (!container) return;
+      container.querySelectorAll("[data-station-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.stationIdx);
+          activateDialStation(idx, true);
+          if (openDetail) openStationDetailPage(idx);
+        });
       });
+    };
+
+    if (homeGrid) {
+      homeGrid.innerHTML = dialStations.slice(0, 6).map((st, idx) => createStationCardHtml(st, idx, st.id === currentKey)).join("");
+      bindCards(homeGrid, false);
+    }
+    if (allGrid) {
+      allGrid.innerHTML = dialStations.map((st, idx) => createStationCardHtml(st, idx, st.id === currentKey)).join("");
+      bindCards(allGrid, true);
     }
   }
 
@@ -1540,13 +960,11 @@
     const total = dialStations.length;
     if (!total) return;
     const normIdx = ((index % total) + total) % total;
-    snapDialToIndex(normIdx);
+    activeDialIndex = normIdx;
     const station = dialStations[normIdx];
     if (!station) return;
     if (station.type === "live") {
-      if (mode !== "live" || !playing) {
-        playLive(shouldPlay);
-      }
+      if (mode !== "live" || isSimulcastingDance || !playing) playLive(shouldPlay);
       showToast(station.name);
     } else if (station.show) {
       if (mode !== "mix" || activeShow?.key !== station.show.key || !playing) {
@@ -1557,12 +975,13 @@
   }
 
   function stepDial(delta) {
-    const total = dialStations.length;
-    if (!total) return;
-    const nextIdx = (((activeDialIndex + delta) % total) + total) % total;
-    activateDialStation(nextIdx, true);
+    if (!dialStations.length) return;
+    activateDialStation(activeDialIndex + delta, true);
   }
 
+  // =========================================================
+  // CONTINUOUS LIVE-LOOP SEEKING & MIXCLOUD BACKEND
+  // =========================================================
   function getContinuousSeekSeconds(durationSeconds) {
     const dur = Number(durationSeconds);
     if (!Number.isFinite(dur) || dur <= 0) return 0;
@@ -1623,9 +1042,7 @@
       if (didStart || token !== mixcloudLoadToken || !widget) return;
       didStart = true;
       try {
-        if (typeof widget.setVolume === "function") {
-          widget.setVolume(volume).catch(() => {});
-        }
+        if (typeof widget.setVolume === "function") widget.setVolume(volume).catch(() => {});
       } catch (e) {}
       try {
         if (typeof widget.play === "function") {
@@ -1642,11 +1059,7 @@
       if (isIOSDevice()) {
         setTimeout(() => {
           if (token !== mixcloudLoadToken || !widget) return;
-          try {
-            if (typeof widget.play === "function") {
-              widget.play().catch(() => {});
-            }
-          } catch (e) {}
+          try { if (typeof widget.play === "function") widget.play().catch(() => {}); } catch (e) {}
         }, 280);
       }
     };
@@ -1688,11 +1101,8 @@
           }
         }, () => {
           if (token !== mixcloudLoadToken) return;
-          if (attemptsLeft > 0) {
-            setTimeout(() => resolveDurationAndSeek(attemptsLeft - 1), 350);
-          } else {
-            startPlay();
-          }
+          if (attemptsLeft > 0) setTimeout(() => resolveDurationAndSeek(attemptsLeft - 1), 350);
+          else startPlay();
         });
       } else {
         startPlay();
@@ -1701,16 +1111,11 @@
     resolveDurationAndSeek(6);
   }
 
-  function isIphoneFullscreenMode() {
-    return (isIOSDevice() || isStandaloneMode()) && window.matchMedia("(max-width: 1020px)").matches;
-  }
-
-  function showMixcloudPopup(showName = "BEAT Station", statusLabel = "Tuning In", hintText = "Starting stream…", isLiveAudio = false) {
+  function showMixcloudPopup() {
     if (popupDismissedManually) return;
     const backdrop = $("mc-popup-backdrop");
     if (!backdrop) return;
-    const useIphoneFullscreen = isIphoneFullscreenMode();
-    backdrop.classList.toggle("is-iphone-fullscreen", useIphoneFullscreen);
+    backdrop.classList.toggle("is-iphone-fullscreen", isIphoneFullscreenMode());
     backdrop.classList.toggle("show-iphone-guide", isIOSDevice());
     backdrop.classList.add("is-visible");
     backdrop.setAttribute("aria-hidden", "false");
@@ -1718,8 +1123,7 @@
 
   function clearIphonePopupGuide() {
     const backdrop = $("mc-popup-backdrop");
-    if (!backdrop) return;
-    backdrop.classList.remove("show-iphone-guide");
+    if (backdrop) backdrop.classList.remove("show-iphone-guide");
   }
 
   function cancelPopupAutoHide() {
@@ -1734,9 +1138,7 @@
       popupAutoHideScheduled = false;
       const backdrop = $("mc-popup-backdrop");
       if (!backdrop) return;
-      backdrop.classList.remove("is-visible");
-      backdrop.classList.remove("is-iphone-fullscreen");
-      backdrop.classList.remove("show-iphone-guide");
+      backdrop.classList.remove("is-visible", "is-iphone-fullscreen", "show-iphone-guide");
       backdrop.setAttribute("aria-hidden", "true");
     }, delayMs);
   }
@@ -1746,14 +1148,10 @@
     if (popupDismissedManually || popupAutoHideScheduled || mode !== "mix") return;
     const backdrop = $("mc-popup-backdrop");
     if (!backdrop || !backdrop.classList.contains("is-visible")) return;
-
     popupAutoHideScheduled = true;
-
     const dismissDelay = backdrop.classList.contains("is-iphone-fullscreen")
       ? 0
-      : ((isIOSDevice() || isStandaloneMode())
-          ? IOS_POPUP_DISMISS_AFTER_PLAY_MS
-          : DESKTOP_POPUP_DISMISS_AFTER_PLAY_MS);
+      : ((isIOSDevice() || isStandaloneMode()) ? IOS_POPUP_DISMISS_AFTER_PLAY_MS : DESKTOP_POPUP_DISMISS_AFTER_PLAY_MS);
     hideMixcloudPopup(dismissDelay);
   }
 
@@ -1763,15 +1161,9 @@
       confirmedAudioFrames += 1;
       clearIphonePopupGuide();
     }
-    if (!playing || buffering) {
-      setPlaybackVisuals(true, false, "Live Radio • Playing now");
-    }
-    const requiredFrames = isIphoneFullscreenMode()
-      ? 1
-      : ((isIOSDevice() || isStandaloneMode()) ? 2 : 1);
-    if (confirmedAudioFrames >= requiredFrames) {
-      schedulePopupDismissAfterConfirmedAudio();
-    }
+    if (!playing || buffering) setPlaybackVisuals(true, false, "Live Radio • Playing now");
+    const requiredFrames = isIphoneFullscreenMode() ? 1 : ((isIOSDevice() || isStandaloneMode()) ? 2 : 1);
+    if (confirmedAudioFrames >= requiredFrames) schedulePopupDismissAfterConfirmedAudio();
   }
 
   function checkMixcloudPlayingState() {
@@ -1780,12 +1172,8 @@
       mixcloudWidget.isPlaying().then(isNow => {
         if (mode !== "mix") return;
         if (isNow) {
-          if (!playing || buffering) {
-            setPlaybackVisuals(true, false, "Live Radio • Playing now");
-          }
-          if (!isIOSDevice() && !isStandaloneMode()) {
-            schedulePopupDismissAfterConfirmedAudio();
-          }
+          if (!playing || buffering) setPlaybackVisuals(true, false, "Live Radio • Playing now");
+          if (!isIOSDevice() && !isStandaloneMode()) schedulePopupDismissAfterConfirmedAudio();
         }
       }).catch(() => {});
     } catch (e) {}
@@ -1802,9 +1190,7 @@
     mixcloudReady = false;
     mixcloudWidget = null;
 
-    const cleanKey = String(showKey || "").startsWith("/")
-      ? String(showKey)
-      : "/" + String(showKey || "");
+    const cleanKey = String(showKey || "").startsWith("/") ? String(showKey) : "/" + String(showKey || "");
     const encodedFeed = encodeURIComponent(cleanKey);
     const iframe = document.createElement("iframe");
     iframe.src = `https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&mini=1&light=0&autoplay=${autoplay ? 1 : 0}&feed=${encodedFeed}`;
@@ -1814,9 +1200,7 @@
     shell.innerHTML = "";
     shell.appendChild(iframe);
 
-    const initApiWidget = () => {
-      if (token !== mixcloudLoadToken) return;
-      if (!window.Mixcloud || typeof window.Mixcloud.PlayerWidget !== "function") return;
+    if (window.Mixcloud && typeof window.Mixcloud.PlayerWidget === "function") {
       try {
         const widget = window.Mixcloud.PlayerWidget(iframe);
         mixcloudWidget = widget;
@@ -1826,41 +1210,32 @@
           triggeredInitialSeek = true;
           mixcloudReady = true;
           setTimeout(() => {
-            if (token === mixcloudLoadToken) {
-              handleContinuousLoopSeekAndPlay(widget, cleanKey, token);
-            }
+            if (token === mixcloudLoadToken) handleContinuousLoopSeekAndPlay(widget, cleanKey, token);
           }, STATION_START_DELAY_MS);
         };
-
-        if (widget && widget.events && typeof widget.events.ready?.on === "function") {
+        if (widget?.events?.ready?.on) {
           widget.events.ready.on(() => {
             if (token !== mixcloudLoadToken) return;
             mixcloudReady = true;
             triggerSeekOnce();
           });
         }
-
         setTimeout(() => {
-          if (token === mixcloudLoadToken && autoplay && !triggeredInitialSeek) {
-            triggerSeekOnce();
-          }
+          if (token === mixcloudLoadToken && autoplay && !triggeredInitialSeek) triggerSeekOnce();
         }, 1400);
 
-        if (widget && widget.events && typeof widget.events.progress?.on === "function") {
-          widget.events.progress.on((seconds) => {
+        if (widget?.events?.progress?.on) {
+          widget.events.progress.on(seconds => {
             if (token !== mixcloudLoadToken || mode !== "mix") return;
             const numericPos = Number(seconds);
             if (Number.isFinite(numericPos) && numericPos >= 0) {
               const delta = lastMixcloudPosition >= 0 ? (numericPos - lastMixcloudPosition) : 0;
               lastMixcloudPosition = numericPos;
-              if (delta > 0.08 && delta < 5) {
-                confirmRealMixcloudAudioProgress(delta);
-              }
+              if (delta > 0.08 && delta < 5) confirmRealMixcloudAudioProgress(delta);
             }
           });
         }
-
-        if (widget && widget.events && typeof widget.events.play?.on === "function") {
+        if (widget?.events?.play?.on) {
           widget.events.play.on(() => {
             if (token !== mixcloudLoadToken || mode !== "mix") return;
             clearIphonePopupGuide();
@@ -1873,19 +1248,15 @@
             }
           });
         }
-
-        if (widget && widget.events && typeof widget.events.pause?.on === "function") {
+        if (widget?.events?.pause?.on) {
           widget.events.pause.on(() => {
             if (token !== mixcloudLoadToken || mode !== "mix") return;
             confirmedAudioFrames = 0;
             cancelPopupAutoHide();
-            if (!buffering) {
-              setPlaybackVisuals(false, false, "Paused");
-            }
+            if (!buffering) setPlaybackVisuals(false, false, "Paused");
           });
         }
-
-        if (widget && widget.events && typeof widget.events.ended?.on === "function") {
+        if (widget?.events?.ended?.on) {
           widget.events.ended.on(() => {
             if (token !== mixcloudLoadToken || mode !== "mix") return;
             confirmedAudioFrames = 0;
@@ -1896,33 +1267,22 @@
       } catch (err) {
         console.warn("Mixcloud widget init warning:", err);
       }
-    };
-
-    initApiWidget();
+    }
 
     mixcloudSyncInterval = setInterval(() => {
       if (token !== mixcloudLoadToken || mode !== "mix") return;
       if (mixcloudWidget && typeof mixcloudWidget.getPosition === "function") {
         Promise.all([
           mixcloudWidget.getPosition().catch(() => null),
-          typeof mixcloudWidget.getDuration === "function"
-            ? mixcloudWidget.getDuration().catch(() => null)
-            : Promise.resolve(null)
+          typeof mixcloudWidget.getDuration === "function" ? mixcloudWidget.getDuration().catch(() => null) : Promise.resolve(null)
         ]).then(([pos, dur]) => {
           if (token !== mixcloudLoadToken || mode !== "mix") return;
           const numericPos = Number(pos);
           const numericDur = Number(dur);
           if (Number.isFinite(numericPos) && numericPos >= 0) {
             const delta = lastMixcloudPosition >= 0 ? (numericPos - lastMixcloudPosition) : 0;
-            if (delta > 0.08 && delta < 5) {
-              confirmRealMixcloudAudioProgress(delta);
-            }
-            if (
-              Number.isFinite(numericDur) &&
-              numericDur > 5 &&
-              numericPos >= numericDur - 0.75 &&
-              lastMixcloudPosition < numericDur - 0.75
-            ) {
+            if (delta > 0.08 && delta < 5) confirmRealMixcloudAudioProgress(delta);
+            if (Number.isFinite(numericDur) && numericDur > 5 && numericPos >= numericDur - 0.75 && lastMixcloudPosition < numericDur - 0.75) {
               lastMixcloudPosition = numericPos;
               stepDial(1);
               return;
@@ -1951,9 +1311,7 @@
         if (Number.isFinite(pos) && pos >= 0) {
           const delta = lastMixcloudPosition >= 0 ? (pos - lastMixcloudPosition) : 0;
           lastMixcloudPosition = pos;
-          if (delta > 0.08 && delta < 5) {
-            confirmRealMixcloudAudioProgress(delta);
-          }
+          if (delta > 0.08 && delta < 5) confirmRealMixcloudAudioProgress(delta);
         }
       } else if (evtName.includes("play") && !evtName.includes("pause")) {
         clearIphonePopupGuide();
@@ -1967,13 +1325,9 @@
       } else if (evtName.includes("pause")) {
         confirmedAudioFrames = 0;
         cancelPopupAutoHide();
-        if (!buffering) {
-          setPlaybackVisuals(false, false, "Paused");
-        }
+        if (!buffering) setPlaybackVisuals(false, false, "Paused");
       }
-    } catch (_) {
-      // Ignore non-JSON postMessage frames
-    }
+    } catch (_) {}
   }
 
   function setPlaybackVisuals(isNowPlaying, isNowBuffering = false, customStatus = "") {
@@ -1991,14 +1345,7 @@
             if (buffering) {
               popupDismissedManually = false;
               setPlaybackVisuals(false, false, "Tap play on the mini player");
-              showMixcloudPopup(
-                activeShow?.name || "BEAT Station",
-                isIOSDevice() ? "Tap Play on iPhone" : "Tap Play Below",
-                isIOSDevice()
-                  ? "iPhone Safari requires a tap inside the widget to start audio"
-                  : "Tap the ▶ button below to start audio",
-                false
-              );
+              showMixcloudPopup();
             }
           } else {
             setPlaybackVisuals(false, false, "Tap play to start live stream");
@@ -2007,281 +1354,58 @@
       }, isIOSDevice() ? 2200 : 4500);
     }
 
-    const eq = $("eq");
-    const heroPlay = $("hero-play");
-    const miniPlay = $("mini-play");
-    const subline = $("station-subline");
-    const miniSub = $("mini-sub");
-    const prompt = $("select-prompt");
-
-    if (eq) eq.classList.toggle("paused", !isNowPlaying || isNowBuffering);
-    if (heroPlay) {
-      if (isNowBuffering) {
-        heroPlay.innerHTML = `⏳ <span>Connecting…</span>`;
-      } else if (isNowPlaying) {
-        heroPlay.innerHTML = `Ⅱ <span>Pause</span>`;
-      } else {
-        heroPlay.innerHTML = `▶ <span>${mode === "live" ? "Listen live" : "Play station"}</span>`;
-      }
-    }
-    if (miniPlay) {
-      miniPlay.textContent = isNowBuffering ? "⏳" : (isNowPlaying ? "Ⅱ" : "▶");
-    }
-
     const activeStatusText = customStatus || (
-      isNowBuffering
-        ? "Connecting audio stream…"
-        : (isNowPlaying
-            ? "Live Radio • Playing now"
-            : "Live Radio • Paused")
+      isNowBuffering ? "Connecting audio stream…" : (isNowPlaying ? "Live Radio • Playing now" : "Live Radio • Paused")
     );
-    if (subline) subline.textContent = activeStatusText;
-    if (miniSub) miniSub.textContent = activeStatusText;
-    if (prompt) {
-      prompt.textContent = isNowPlaying
-        ? `Live on ${activeShow?.name || "BEAT North Wales"}`
-        : "Select a station to listen";
+
+    const heroPlay = $("hero-play");
+    const homePlayBtn = $("home-play-btn");
+    const miniPlay = $("mini-play");
+
+    const playHtml = isNowBuffering
+      ? `<span>⏳</span> <span>Connecting…</span>`
+      : (isNowPlaying ? `<span>Ⅱ</span> <span>Pause</span>` : `<span>▶</span> <span>${mode === "live" ? "Listen Live" : "Play Station"}</span>`);
+
+    if (heroPlay) heroPlay.innerHTML = playHtml;
+    if (homePlayBtn) homePlayBtn.innerHTML = playHtml;
+    if (miniPlay) miniPlay.textContent = isNowBuffering ? "⏳" : (isNowPlaying ? "Ⅱ" : "▶");
+
+    if ($("station-subline")) $("station-subline").textContent = activeStatusText;
+    if ($("home-hero-sub")) $("home-hero-sub").textContent = activeStatusText;
+    if ($("mini-sub")) $("mini-sub").textContent = activeStatusText;
+
+    updateLiveNowPlayingBar(isNowPlaying, isNowBuffering);
+
+    const detailStation = dialStations[selectedDetailIndex];
+    if (detailStation && $("detail-play-btn")) {
+      const isDetailCurrent = (detailStation.type === "live" && mode === "live") ||
+        (detailStation.type === "mix" && mode === "mix" && activeShow?.key === detailStation.show?.key);
+      if (isDetailCurrent) {
+        $("detail-play-btn").innerHTML = isNowBuffering
+          ? `<span>⏳</span> <span>Connecting…</span>`
+          : (isNowPlaying ? `<span>Ⅱ</span> <span>Pause Station</span>` : `<span>▶</span> <span>Play ${escapeHtml(detailStation.name)}</span>`);
+        if ($("detail-status")) $("detail-status").textContent = isNowBuffering ? "Connecting" : (isNowPlaying ? "Playing Now" : "Paused");
+      }
     }
 
-    keepDialOpen();
     renderStreamsList();
   }
 
-  function renderStreamsList() {
-    const ring = $("orbital-ring");
-    if (!ring) return;
-    const focalDeg = getFocalAngleDeg();
-    const currentKey = mode === "live" ? "live" : (activeShow?.key || "live");
-    dialStations = buildDialStations();
-    const foundIdx = dialStations.findIndex(st => st.id === currentKey);
-    activeDialIndex = foundIdx !== -1 ? foundIdx : 0;
-    targetDialAngle = focalDeg - activeDialIndex * STEP_ANGLE_DEG;
-    if (!isDraggingDial && Math.abs(dialAngle - targetDialAngle) > 360) {
-      dialAngle = targetDialAngle;
-    }
-    ring.innerHTML = dialStations.map((st, idx) => {
-      const isFocal = idx === activeDialIndex;
-      return `
-        <button type="button" class="orb-node ${isFocal ? "is-focal" : ""}" data-dial-idx="${idx}" data-station-type="${st.type}" aria-label="${escapeHtml(st.name)} (Live Radio)">
-          <img class="orb-node-bg" src="${escapeHtml(st.picture)}" alt="">
-          <span class="orb-node-label">${escapeHtml(st.shortLabel)}</span>
-        </button>
-      `;
-    }).join("");
-    ring.querySelectorAll(".orb-node").forEach(btn => {
-      btn.addEventListener("click", e => {
-        e.stopPropagation();
-        if (dragMoved) return;
-        const idx = Number(btn.dataset.dialIdx);
-        activateDialStation(idx, true);
-      });
-    });
+  function syncStationMetadataUI(title, cover, footLeft) {
+    if ($("hero-title")) $("hero-title").textContent = title;
+    if ($("home-hero-title")) $("home-hero-title").textContent = title;
+    if ($("mini-title")) $("mini-title").textContent = title;
+    if ($("hero-cover")) $("hero-cover").src = cover;
+    if ($("home-hero-cover")) $("home-hero-cover").src = cover;
+    if ($("mini-cover")) $("mini-cover").src = cover;
+    if ($("feature-foot-left")) $("feature-foot-left").textContent = footLeft;
+    document.body.classList.toggle("theme-dance", /dance/i.test(title || ""));
+    document.body.classList.toggle("theme-hits", /hits/i.test(title || ""));
   }
 
-  function updateOrbitalLayout() {
-    const corner = $("orbital-corner");
-    const hub = $("orbital-hub");
-    const ring = $("orbital-ring");
-    if (!corner || !hub || !ring || !dialStations.length) {
-      requestAnimationFrame(updateOrbitalLayout);
-      return;
-    }
-    const domeMode = isCompactDomeViewport();
-    const focalDeg = domeMode ? 90 : 0;
-    dialAngle += (targetDialAngle - dialAngle) * 0.14;
-
-    const safeTopPx = domeMode
-      ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--safe-top")) || 0
-      : 0;
-    const radius = domeMode
-      ? Math.max(80, (hub.offsetHeight || 152) - safeTopPx)
-      : (hub.offsetWidth || 360);
-    const originX = domeMode ? (corner.offsetWidth / 2) : 0;
-    const originY = domeMode ? safeTopPx : (corner.offsetHeight / 2);
-    const total = dialStations.length;
-    const cycleSpan = total * STEP_ANGLE_DEG;
-    const nodes = ring.children;
-
-    const visibleSlots = new Set([
-      (((activeDialIndex - 1) % total) + total) % total,
-      activeDialIndex,
-      (activeDialIndex + 1) % total
-    ]);
-
-    for (let i = 0; i < nodes.length; i++) {
-      const node = nodes[i];
-      let angleDeg = dialAngle + i * STEP_ANGLE_DEG;
-      let diff = (angleDeg - focalDeg) % cycleSpan;
-      if (diff > cycleSpan / 2) diff -= cycleSpan;
-      if (diff < -cycleSpan / 2) diff += cycleSpan;
-      angleDeg = focalDeg + diff;
-      const rad = (angleDeg * Math.PI) / 180;
-      const distFromFocal = Math.abs(diff);
-      const isVisible = visibleSlots.has(i) && distFromFocal <= STEP_ANGLE_DEG * 1.45;
-      const scale = distFromFocal < 14 ? 1.16 : 0.92;
-      const radialOffset = radius + (domeMode ? 6 : 18);
-      const x = originX + Math.cos(rad) * radialOffset;
-      const y = originY + Math.sin(rad) * radialOffset;
-      const isFocal = distFromFocal < 14;
-
-      node.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(3)})`;
-      node.style.opacity = isVisible ? "1" : "0";
-      node.style.pointerEvents = isVisible ? "auto" : "none";
-      node.style.zIndex = isFocal ? "12" : "8";
-      node.classList.toggle("is-focal", isFocal);
-      node.classList.toggle("is-satellite", false);
-      node.classList.toggle("is-void", false);
-    }
-    requestAnimationFrame(updateOrbitalLayout);
-  }
-
-  function syncNearestDialStation() {
-    const total = dialStations.length;
-    if (!total) return;
-    const focalDeg = getFocalAngleDeg();
-    const rawIdx = Math.round((focalDeg - targetDialAngle) / STEP_ANGLE_DEG);
-    const normIdx = ((rawIdx % total) + total) % total;
-    activateDialStation(normIdx, true);
-  }
-
-  function getPointerDialAngle(clientX, clientY) {
-    const corner = $("orbital-corner");
-    const rect = corner ? corner.getBoundingClientRect() : { left: 0, top: 0, width: 0, height: 0 };
-    if (isCompactDomeViewport()) {
-      const originX = rect.left + rect.width / 2;
-      const originY = rect.top;
-      return Math.atan2(clientY - originY, clientX - originX) * (180 / Math.PI);
-    } else {
-      const originX = rect.left;
-      const originY = rect.top + rect.height / 2;
-      return Math.atan2(clientY - originY, clientX - originX) * (180 / Math.PI);
-    }
-  }
-
-  function setupOrbitalInteractions() {
-    const corner = $("orbital-corner");
-    if (!corner) return;
-
-    keepDialOpen();
-
-    window.addEventListener("resize", () => {
-      keepDialOpen();
-      snapDialToIndex(activeDialIndex);
-    });
-
-    corner.addEventListener("wheel", e => {
-      e.preventDefault();
-      const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-      targetDialAngle -= delta * 0.22;
-      clearTimeout(wheelTuneTimer);
-      wheelTuneTimer = setTimeout(syncNearestDialStation, 160);
-    }, { passive: false });
-
-    corner.addEventListener("pointerdown", e => {
-      if (e.target.closest("a")) return;
-      isDraggingDial = true;
-      dragMoved = false;
-      dragStartX = e.clientX;
-      dragStartY = e.clientY;
-      dragStartPointerAngle = getPointerDialAngle(e.clientX, e.clientY);
-      dragStartDialAngle = targetDialAngle;
-      corner.setPointerCapture?.(e.pointerId);
-    });
-
-    window.addEventListener("pointermove", e => {
-      if (!isDraggingDial) return;
-      const distPx = Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY);
-      if (distPx > 8) dragMoved = true;
-      if (isCompactDomeViewport()) {
-        const dx = e.clientX - dragStartX;
-        targetDialAngle = dragStartDialAngle - dx * 0.36;
-      } else {
-        const currentPointerAngle = getPointerDialAngle(e.clientX, e.clientY);
-        let diff = currentPointerAngle - dragStartPointerAngle;
-        if (diff > 180) diff -= 360;
-        if (diff < -180) diff += 360;
-        if (Math.abs(diff) > 4) dragMoved = true;
-        targetDialAngle = dragStartDialAngle + diff * 1.15;
-      }
-    });
-
-    window.addEventListener("pointerup", e => {
-      if (!isDraggingDial) return;
-      const wasDrag = dragMoved;
-      isDraggingDial = false;
-      if (wasDrag) {
-        const total = dialStations.length;
-        if (total) {
-          const focalDeg = getFocalAngleDeg();
-          const rawIdx = Math.round((focalDeg - targetDialAngle) / STEP_ANGLE_DEG);
-          const normIdx = ((rawIdx % total) + total) % total;
-          activeDialIndex = normIdx;
-          snapDialToIndex(normIdx);
-          const station = dialStations[normIdx];
-          if (station) {
-            if (station.type === "live" && mode !== "live") playLive(true);
-            else if (station.show && (mode !== "mix" || activeShow?.key !== station.show.key)) loadMix(station.show, true);
-          }
-        }
-        setTimeout(() => { dragMoved = false; }, 80);
-      } else {
-        const tappedNode = document.elementFromPoint(e.clientX, e.clientY)?.closest(".orb-node");
-        if (tappedNode) {
-          const idx = Number(tappedNode.dataset.dialIdx);
-          activateDialStation(idx, true);
-        }
-      }
-    });
-
-    window.addEventListener("pointercancel", () => {
-      isDraggingDial = false;
-      dragMoved = false;
-    });
-  }
-
-  // =========================================================
-  // SHOW CATALOGUE FETCHING
-  // =========================================================
-  async function fetchShows({ quiet = false } = {}) {
-    if (catalogueRefreshing) return;
-    catalogueRefreshing = true;
-    const statusEl = $("status");
-    if (!quiet && !shows.length && statusEl) statusEl.textContent = "Loading streams…";
-    const fetched = [];
-    for (const feed of API_FEEDS) {
-      try {
-        const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-        const timeoutId = controller ? setTimeout(() => controller.abort(), 4500) : null;
-        const res = await fetch(feed.url, controller ? { signal: controller.signal } : {});
-        if (timeoutId) clearTimeout(timeoutId);
-        if (res.ok) {
-          const data = await res.json();
-          if (data && Array.isArray(data.data)) {
-            data.data.forEach(item => {
-              if (item && item.key) fetched.push(normalize(item, feed.key));
-            });
-          }
-        }
-      } catch (err) {
-        console.warn("Mixcloud API feed warning:", feed.key, err);
-      }
-    }
-    const unique = new Map();
-    fetched.forEach(s => { if (s.key) unique.set(s.key, s); });
-    if (unique.size > 0) {
-      shows = [...unique.values()];
-    } else if (!shows.length) {
-      shows = fallback;
-    }
-    renderStreamsList();
-    catalogueRefreshing = false;
-  }
-
-  // =========================================================
-  // PLAYBACK SWITCHING (Live Stream vs Mixcloud Station with Popup)
-  // =========================================================
-  function playLive(autoplay = true) {
+  function playLive(autoplay = true, asSimulcastDance = false) {
     mode = "live";
+    isSimulcastingDance = asSimulcastDance;
     activeShow = null;
     popupDismissedManually = false;
     confirmedAudioFrames = 0;
@@ -2295,35 +1419,48 @@
     mixcloudWidget = null;
     mixcloudReady = false;
     hideMixcloudPopup(0);
-    setActiveStream("live");
-    renderStreamsList();
-    $("hero-cover").src = ART;
-    $("mini-cover").src = ART;
-    $("hero-title").textContent = "BEAT North Wales";
-    $("mini-title").textContent = "BEAT North Wales";
-    $("mini-sub").textContent = "Live Radio • Ready";
-    $("hero-live").classList.remove("is-show");
-    $("hero-live").innerHTML = "<i></i> Live";
-    $("feature-foot-left").textContent = "BEAT Radio Network • Live Broadcast";
-    $("feature-foot-right").textContent = "On Air";
+    if (!asSimulcastDance) {
+      syncStationMetadataUI("BEAT North Wales", ART, "BEAT Radio Network • Live Broadcast");
+      if ($("np-status-pill")) $("np-status-pill").textContent = "Live";
+      if ($("home-hero-badge")) $("home-hero-badge").textContent = "Live Broadcast";
+    }
     audio.muted = false;
     audio.volume = volume;
     if (autoplay) {
       setPlaybackVisuals(true, true, "Connecting live stream…");
       audio.src = LIVE_URL + "?_=" + Date.now();
       audio.load();
-      audio.play().then(() => {
-        setPlaybackVisuals(true, false, "Live Radio • Playing now");
-      }).catch(() => {
-        setPlaybackVisuals(false, false, "Tap play to start the live stream");
-      });
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise.then(() => {
+          setPlaybackVisuals(true, false, "Live Radio • Playing now");
+          startNowPlayingPolling();
+        }).catch(() => {
+          setPlaybackVisuals(false, false, "Tap play to start the live stream");
+        });
+      }
     } else {
+      stopNowPlayingPolling();
       setPlaybackVisuals(false, false, "Select a station to listen");
     }
   }
 
   function loadMix(show, autoplay = true) {
     if (!show) return;
+    stopNowPlayingPolling();
+    // Fri/Sat 19:00–04:00: BEAT Dance broadcasts live across both BEAT Dance and BEAT North Wales (Rio Davies)
+    if (/beat-dance/i.test(show.key || "") && isBeatDanceSimulcastTime()) {
+      playLive(autoplay, true);
+      activeShow = show;
+      syncStationMetadataUI("BEAT Dance", show.picture || ART, "Live with Rio Davies • Broadcasting on BEAT Dance & BEAT North Wales");
+      if ($("station-subline")) $("station-subline").textContent = "BEAT Dance Live with Rio Davies • Simulcasting on North Wales";
+      if ($("home-hero-sub")) $("home-hero-sub").textContent = "BEAT Dance Live with Rio Davies • Simulcasting on North Wales";
+      if ($("mini-sub")) $("mini-sub").textContent = "Live with Rio Davies • BEAT Dance & North Wales";
+      if ($("np-status-pill")) $("np-status-pill").textContent = "Live Simulcast";
+      if ($("home-hero-badge")) $("home-hero-badge").textContent = "Live Simulcast";
+      showToast("BEAT Dance Live with Rio Davies");
+      return;
+    }
     audio.pause();
     mode = "mix";
     activeShow = show;
@@ -2331,28 +1468,9 @@
     confirmedAudioFrames = 0;
     cancelPopupAutoHide();
     const token = ++mixcloudLoadToken;
-    setActiveStream(show.key);
-    renderStreamsList();
-    $("hero-cover").src = show.picture;
-    $("mini-cover").src = show.picture;
-    $("hero-title").textContent = show.name;
-    $("mini-title").textContent = show.name;
-    $("mini-sub").textContent = "Live Radio • Tuning";
-    $("hero-live").classList.remove("is-show");
-    $("hero-live").innerHTML = "<i></i> Live";
-    $("feature-foot-left").textContent = "BEAT Radio Network • Live Stream";
-    $("feature-foot-right").textContent = "On Air";
+    syncStationMetadataUI(show.name, show.picture, "BEAT Radio Network • Live Stream");
     setPlaybackVisuals(false, autoplay, autoplay ? "Tuning into live stream…" : "Press play to start listening");
-    if (autoplay) {
-      showMixcloudPopup(
-        show.name,
-        "Tuning In",
-        (isIOSDevice() || isStandaloneMode())
-          ? "Tap ▶ inside the player below to start audio"
-          : "Starting live stream…",
-        false
-      );
-    }
+    if (autoplay) showMixcloudPopup();
     mountFreshMixcloudIframe(show.key, autoplay, token);
   }
 
@@ -2368,8 +1486,6 @@
       }
       return;
     }
-
-    // Mixcloud station mode
     if (playing || buffering) {
       if (mixcloudWidget) {
         try { mixcloudWidget.pause(); } catch (e) {}
@@ -2382,14 +1498,7 @@
       popupDismissedManually = false;
       confirmedAudioFrames = 0;
       cancelPopupAutoHide();
-      showMixcloudPopup(
-        activeShow?.name || "BEAT Station",
-        "Tuning In",
-        (isIOSDevice() || isStandaloneMode())
-          ? "Tap ▶ inside the player below to start audio"
-          : "Starting live stream…",
-        false
-      );
+      showMixcloudPopup();
       setPlaybackVisuals(false, true, "Tuning into live stream…");
       if (mixcloudWidget && mixcloudReady) {
         handleContinuousLoopSeekAndPlay(mixcloudWidget, activeShow?.key, mixcloudLoadToken);
@@ -2399,12 +1508,25 @@
     }
   }
 
-  // =========================================================
-  // EVENT LISTENERS & INITIALIZATION
-  // =========================================================
-  $("hero-play").addEventListener("click", togglePlay);
+  async function fetchShows({ quiet = false } = {}) {
+    // Using the manual station library (MANUAL_STATIONS)
+    shows = fallback;
+    renderStreamsList();
+  }
+
+  // Event Listeners
+  if ($("hero-play")) $("hero-play").addEventListener("click", togglePlay);
+  $("home-play-btn").addEventListener("click", togglePlay);
+  $("detail-play-btn").addEventListener("click", () => {
+    const st = dialStations[selectedDetailIndex];
+    const isDetailCurrent = st && ((st.type === "live" && mode === "live") || (st.type === "mix" && mode === "mix" && activeShow?.key === st.show?.key));
+    if (isDetailCurrent) togglePlay();
+    else activateDialStation(selectedDetailIndex, true);
+  });
   $("mini-play").addEventListener("click", togglePlay);
   $("mini-next").addEventListener("click", () => stepDial(1));
+  $("np-next-btn").addEventListener("click", () => stepDial(1));
+  $("np-prev-btn").addEventListener("click", () => stepDial(-1));
   $("volume").addEventListener("input", e => {
     volume = Number(e.target.value);
     audio.volume = volume;
@@ -2424,128 +1546,15 @@
   });
   window.addEventListener("message", handleMixcloudPostMessage);
 
-  // =========================================================
-  // IPHONE / HOME SCREEN APP INSTALLER
-  // =========================================================
-  let deferredInstallPrompt = null;
-  function setupHomeScreenInstaller() {
-    if (isStandaloneMode()) return;
-    const banner = $("ios-install-banner");
-    const openBtn = $("ios-install-open");
-    const dismissBtn = $("ios-install-dismiss");
-    const sheet = $("ios-guide-sheet");
-    const closeSheetBtn = $("ios-guide-close");
-    const subtitleEl = $("ios-install-subtitle");
-    const stepsEl = $("ios-guide-steps");
-    try {
-      const manifest = {
-        name: "BEAT Player",
-        short_name: "BEAT Player",
-        start_url: "./",
-        display: "standalone",
-        background_color: "#0c0c0e",
-        theme_color: "#d42b24",
-        icons: [
-          {
-            src: APP_ICON,
-            sizes: "512x512",
-            type: "image/png",
-            purpose: "any maskable"
-          }
-        ]
-      };
-      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-      const manifestUrl = URL.createObjectURL(blob);
-      const link = document.createElement("link");
-      link.rel = "manifest";
-      link.href = manifestUrl;
-      document.head.appendChild(link);
-    } catch (_) {}
-
-    const showSheet = () => {
-      if (!sheet) return;
-      sheet.classList.add("is-visible");
-      sheet.setAttribute("aria-hidden", "false");
-    };
-    const hideSheet = () => {
-      if (!sheet) return;
-      sheet.classList.remove("is-visible");
-      sheet.setAttribute("aria-hidden", "true");
-    };
-    const showBanner = () => {
-      if (!banner || isStandaloneMode()) return;
-      banner.classList.add("is-visible");
-    };
-    const hideBanner = () => {
-      if (!banner) return;
-      banner.classList.remove("is-visible");
-    };
-
-    if (isIOSDevice()) {
-      if (subtitleEl) subtitleEl.textContent = "Tap Get App to pin to iPhone Home Screen";
-      setTimeout(showBanner, 900);
+  try { renderStreamsList(); } catch (e) { console.warn("Render streams error:", e); }
+  try { fetchShows(); } catch (e) { console.warn("Fetch shows error:", e); }
+  setInterval(() => { try { fetchShows({ quiet: true }); } catch (_) {} }, CATALOGUE_REFRESH_MS);
+  // Auto-switch to BEAT North Wales if listening to BEAT Dance when Fri/Sat 19:00–04:00 begins
+  setInterval(() => {
+    if (mode === "mix" && playing && /beat-dance/i.test(activeShow?.key || "") && isBeatDanceSimulcastTime()) {
+      loadMix(activeShow, true);
     }
-    window.addEventListener("beforeinstallprompt", e => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      if (subtitleEl) subtitleEl.textContent = "Install BEAT Player on your device";
-      showBanner();
-    });
-    window.addEventListener("appinstalled", () => {
-      deferredInstallPrompt = null;
-      hideBanner();
-      hideSheet();
-      showToast("BEAT Player installed");
-    });
-    if (openBtn) {
-      openBtn.addEventListener("click", async () => {
-        if (deferredInstallPrompt) {
-          try {
-            deferredInstallPrompt.prompt();
-            await deferredInstallPrompt.userChoice;
-          } catch (_) {}
-          deferredInstallPrompt = null;
-          hideBanner();
-          return;
-        }
-        if (stepsEl && !isIOSDevice()) {
-          stepsEl.innerHTML = `
-            <div class="ios-guide-step">
-              <span class="ios-step-badge">1</span>
-              <div>Open your browser menu (<b>⋮</b> or <b>⋯</b>).</div>
-            </div>
-            <div class="ios-guide-step">
-              <span class="ios-step-badge">2</span>
-              <div>Select <b>Install app</b> or <b>Add to Home screen</b>.</div>
-            </div>
-          `;
-        }
-        showSheet();
-      });
-    }
-    if (dismissBtn) {
-      dismissBtn.addEventListener("click", () => {
-        hideBanner();
-        hideSheet();
-      });
-    }
-    if (closeSheetBtn) {
-      closeSheetBtn.addEventListener("click", hideSheet);
-    }
-    if (sheet) {
-      sheet.addEventListener("click", e => {
-        if (e.target === sheet) hideSheet();
-      });
-    }
-  }
-
-  setupHomeScreenInstaller();
-  renderStreamsList();
-  keepDialOpen();
-  setupOrbitalInteractions();
-  requestAnimationFrame(updateOrbitalLayout);
-  fetchShows();
-  setInterval(() => fetchShows({ quiet: true }), CATALOGUE_REFRESH_MS);
+  }, 60 * 1000);
 })();
 </script>
 </body>
